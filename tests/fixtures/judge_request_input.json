@@ -1,0 +1,71 @@
+{
+  "claim": {
+    "id": "00000000-0000-0000-0000-000000000003",
+    "trace_id": "00000000-0000-0000-0000-000000000001",
+    "company_id": "00000000-0000-0000-0000-000000000002",
+    "source_url": "https://example.com/report.pdf",
+    "source_type": "ANNUAL_REPORT",
+    "raw_text": "We will reach net zero across all our operations by 2045, with a plan for every site.",
+    "normalised_text": null,
+    "claim_category": "NET_ZERO_TARGET",
+    "page_reference": null,
+    "publication_date": null,
+    "detected_at": "2026-11-06T17:00:00Z",
+    "status": "DETECTED",
+    "is_repeat": false,
+    "previous_claim_id": null,
+    "modified_after_scoring": false,
+    "original_scored_text": null
+  },
+  "context": {
+    "company": {
+      "id": "00000000-0000-0000-0000-000000000002",
+      "name": "Acme AB",
+      "lei": null,
+      "isin": null,
+      "ticker": null,
+      "country": "SE",
+      "sector": "Steel",
+      "sub_sector": null,
+      "eu_ets_installation_ids": [],
+      "transparency_register_id": null,
+      "ir_page_url": null,
+      "csrd_reporting": false,
+      "created_at": "2026-11-06T17:00:00Z",
+      "updated_at": "2026-11-06T17:00:00Z"
+    },
+    "total_claims_assessed": 0,
+    "repeat_claim_count": 0,
+    "average_greenwashing_score": null,
+    "worst_greenwashing_score": null,
+    "score_trend": "INSUFFICIENT_DATA",
+    "similar_historical_claim_ids": [],
+    "last_assessed_at": null,
+    "context_retrieved_at": "2026-11-06T17:00:00Z"
+  },
+  "verification": {
+    "claim_id": "00000000-0000-0000-0000-000000000003",
+    "trace_id": "00000000-0000-0000-0000-000000000001",
+    "evidence": [
+      {
+        "id": "00000000-0000-0000-0000-000000000004",
+        "claim_id": "00000000-0000-0000-0000-000000000003",
+        "trace_id": "00000000-0000-0000-0000-000000000001",
+        "source": "SOURCE_DOCUMENT",
+        "evidence_type": "SELF_REPORTED_EMISSIONS",
+        "source_url": "https://example.com/report.pdf",
+        "retrieved_at": "2026-11-06T17:00:00Z",
+        "raw_data": {},
+        "summary": "The source document states the figure.",
+        "data_year": 2025,
+        "supports_claim": null,
+        "confidence": 0.7
+      }
+    ],
+    "verified_at": "2026-11-06T17:00:00Z",
+    "overall_assessment": "Records gathered.",
+    "data_gaps": [],
+    "sources_queried": []
+  },
+  "lobbying": null
+}

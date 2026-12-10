@@ -57,6 +57,8 @@ __all__ = [
     "JudgeAgent",
     "JudgeInput",
     "JudgeResult",
+    "judge_request_params",
+    "verdict_from_response",
 ]
 
 logger = get_logger(__name__)
@@ -677,24 +679,13 @@ class JudgeAgent:
             :py:class:`~core.retry.LLMError`: On API failure, a refusal, a
                 truncated response, or no tool call after every attempt.
         """
-        user_message = _build_judge_prompt(input)
+        params = judge_request_params(input, self._model_id, self._max_tokens)
         tokens_used = 0
 
         for attempt in range(1, TOOL_CALL_ATTEMPTS + 1):
             try:
                 response = await self._client.messages.create(
-                    model=self._model_id,
-                    max_tokens=self._max_tokens,
-                    system=[
-                        {
-                            "type": "text",
-                            "text": _SYSTEM_PROMPT,
-                            "cache_control": CACHE_1H,
-                        }
-                    ],
-                    tools=[_JUDGE_TOOL],
-                    output_config={"effort": "high"},
-                    messages=[{"role": "user", "content": user_message}],
+                    **params,
                     extra_headers=fallback_headers(self._model_id),
                     extra_body=fallback_body(self._model_id),
                 )
@@ -706,29 +697,10 @@ class JudgeAgent:
                 ) from exc
 
             log_usage(response, agent=AgentName.JUDGE.value)
-            raise_if_refused(response, agent=AgentName.JUDGE.value, model_id=self._model_id)
+            verdict = verdict_from_response(response, self._model_id, self._max_tokens)
             tokens_used += response.usage.input_tokens + response.usage.output_tokens
-
-            if response.stop_reason == "max_tokens":
-                raise LLMError(
-                    message=(
-                        f"Judge response truncated at max_tokens={self._max_tokens}, "
-                        "the verdict tool call is incomplete. Increase max_tokens rather "
-                        "than retrying the same request."
-                    ),
-                    agent=AgentName.JUDGE.value,
-                    retryable=False,
-                    llm_model_id=self._model_id,
-                )
-
-            tool_block = next(
-                (b for b in response.content if b.type == "tool_use"),
-                None,
-            )
-            if tool_block is not None:
-                # Record the model that actually answered: a server-side fallback
-                # can serve the request from a different model than the one asked for.
-                return {**tool_block.input, "_served_model": response.model}, tokens_used
+            if verdict is not None:
+                return verdict, tokens_used
 
             logger.warning(
                 f"Judge answered without calling {_JUDGE_TOOL_NAME} "
@@ -860,6 +832,72 @@ class JudgeAgent:
 # ---------------------------------------------------------------------------
 # Prompt construction
 # ---------------------------------------------------------------------------
+
+
+def judge_request_params(input: JudgeInput, model_id: str, max_tokens: int) -> dict[str, Any]:
+    """Return the Messages API parameters of the judge's request for one claim.
+
+    The live judge sends exactly these, plus the server-side refusal fallback
+    (:py:func:`core.model_requests.fallback_headers` and
+    :py:func:`~core.model_requests.fallback_body`). scripts/test_retest.py sends
+    the same parameters through the Message Batches API, which does not accept
+    the fallback. No ``thinking`` field is sent: the model's default applies,
+    and ``effort`` sets its depth.
+
+    Args:
+        input: The complete evidence package for the claim.
+        model_id: The judge model.
+        max_tokens: The output limit, thinking included.
+
+    Returns:
+        The keyword arguments for ``messages.create``, without the fallback fields.
+    """
+    return {
+        "model": model_id,
+        "max_tokens": max_tokens,
+        "system": [{"type": "text", "text": _SYSTEM_PROMPT, "cache_control": CACHE_1H}],
+        "tools": [_JUDGE_TOOL],
+        "output_config": {"effort": "high"},
+        "messages": [{"role": "user", "content": _build_judge_prompt(input)}],
+    }
+
+
+def verdict_from_response(
+    response: anthropic.types.Message, model_id: str, max_tokens: int
+) -> dict[str, Any] | None:
+    """Read the judge's tool input from one response.
+
+    Args:
+        response: The API response.
+        model_id: The model the request was sent to, recorded on errors.
+        max_tokens: The output limit the request set, named in the error.
+
+    Returns:
+        The tool input with the model that answered under ``_served_model``,
+        or ``None`` when the model answered without calling the tool.
+
+    Raises:
+        :py:class:`~core.retry.LLMError`: On a refusal or a response cut off
+            at ``max_tokens``.
+    """
+    raise_if_refused(response, agent=AgentName.JUDGE.value, model_id=model_id)
+    if response.stop_reason == "max_tokens":
+        raise LLMError(
+            message=(
+                f"Judge response truncated at max_tokens={max_tokens}, "
+                "the verdict tool call is incomplete. Increase max_tokens rather "
+                "than retrying the same request."
+            ),
+            agent=AgentName.JUDGE.value,
+            retryable=False,
+            llm_model_id=model_id,
+        )
+    tool_block = next((b for b in response.content if b.type == "tool_use"), None)
+    if tool_block is None:
+        return None
+    # Record the model that actually answered: a server-side fallback can serve
+    # the request from a different model than the one asked for.
+    return {**tool_block.input, "_served_model": response.model}
 
 
 def _assessed_on(input: JudgeInput) -> date:
