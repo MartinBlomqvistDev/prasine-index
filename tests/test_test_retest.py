@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import subprocess
 import sys
 import uuid
 from datetime import UTC, date, datetime
@@ -356,6 +357,11 @@ class TestRequestParity:
     def test_refactor_renders_as_the_committed_judge(self, tmp_path: Path) -> None:
         # The code at 45fede7, the last commit before judge_request_params, run
         # from a git archive, builds the same request as the working tree.
+        found = subprocess.run(
+            ["git", "cat-file", "-e", "45fede7^{commit}"], capture_output=True, check=False
+        )
+        if found.returncode != 0:
+            pytest.skip("commit 45fede7 is not in this clone; CI checks out a single commit")
         entry = tr.ManifestEntry(
             claim_id="c1",
             company_slug="acme-ab",
