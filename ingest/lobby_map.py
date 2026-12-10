@@ -23,6 +23,7 @@ import os
 import time
 from pathlib import Path
 
+from core.evidence_scope import LOBBYMAP_OBSTRUCTIVE_BANDS
 from core.logger import get_logger
 from ingest.name_matching import contains_name, fold_name
 from models.claim import Claim
@@ -75,11 +76,8 @@ _COL_RETRIEVED = ("Retrieved", "retrieved")
 # Score classification
 # ---------------------------------------------------------------------------
 
-# Bands that indicate obstructive lobbying.
-# LobbyMap's own definition: "grades from D to F (i.e., below 50%) indicating
-# increasingly obstructive climate policy engagement". D+ is 50-55%, so it is not
-# in that range.
-_OBSTRUCTIVE_BANDS = frozenset({"d", "d-", "e+", "e", "e-", "f+", "f", "f-"})
+# Bands that indicate obstructive lobbying are LOBBYMAP_OBSTRUCTIVE_BANDS in
+# core/evidence_scope.py, the one definition of D or lower.
 
 # Bands that indicate supportive engagement.
 _SUPPORTIVE_BANDS = frozenset({"a+", "a", "a-", "b+", "b"})
@@ -133,7 +131,7 @@ class _LobbyMapRecord:
 
     @property
     def is_obstructive(self) -> bool:
-        return self.band_normalised in _OBSTRUCTIVE_BANDS
+        return self.band_normalised in LOBBYMAP_OBSTRUCTIVE_BANDS
 
     @property
     def is_supportive(self) -> bool:

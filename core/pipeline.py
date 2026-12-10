@@ -16,7 +16,7 @@ import json
 import os
 import re
 import uuid
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -577,6 +577,9 @@ class PipelineResult(BaseModel):
         report_markdown: The publication-ready report.
         traces: All AgentTrace records from each pipeline step.
         evidence: The verification evidence the judge saw.
+        assessed_on: The date of the assessment, the day its evidence was
+            gathered: the date the judge uses for the five-year window on
+            enforcement findings.
     """
 
     model_config = ConfigDict(from_attributes=True)
@@ -591,6 +594,10 @@ class PipelineResult(BaseModel):
     evidence: list[Evidence] = Field(
         default_factory=list,
         description="The verification evidence the judge saw, in the order it was numbered.",
+    )
+    assessed_on: date | None = Field(
+        default=None,
+        description="The date of the assessment, the day its evidence was gathered.",
     )
 
 
@@ -1067,6 +1074,7 @@ class Pipeline:
                 report_markdown=report_result.report_markdown,
                 traces=traces,
                 evidence=shown.evidence,
+                assessed_on=verification_result.verified_at.date(),
             )
 
         except Exception as exc:

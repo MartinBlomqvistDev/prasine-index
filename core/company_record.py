@@ -15,18 +15,20 @@ gives no score.
 from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
+from datetime import date
 from itertools import pairwise
 
 from core.evidence_scope import (
     HLEG_FOSSIL_SUPPLY,
     HLEG_LOBBYING,
     HLEG_URL,
+    LOBBYMAP_OBSTRUCTIVE_BANDS,
     is_recent_finding,
 )
 from ingest.ca100 import describe_indicators
 from ingest.coal_exit import _EXPANDING_VALUES as _GCEL_EXPANDING
 from ingest.gogel import _EXPANDING_VALUES as _GOGEL_EXPANDING
-from ingest.lobby_map import _OBSTRUCTIVE_BANDS, engagement_text
+from ingest.lobby_map import engagement_text
 from ingest.sbti import describe_targets
 from models.evidence import Evidence, EvidenceSource
 
@@ -150,7 +152,7 @@ def _lobbying(evidence: list[Evidence]) -> tuple[str, str]:
     when = f" ({year})" if year else f" (as of {retrieved})" if retrieved else ""
     intensity = engagement_text(record.raw_data.get("active_engagement"), subject="it")
     intensity = f" {intensity[:-1]}" if intensity else ""
-    if band.lower() in _OBSTRUCTIVE_BANDS:
+    if band.lower() in LOBBYMAP_OBSTRUCTIVE_BANDS:
         line = (
             f"LobbyMap band {band}{when}, within the range it defines as obstructive "
             f"(D and below, a score under 50%).{intensity}{_cite(record)}."
@@ -528,7 +530,7 @@ def _number(n: int) -> str:
     return _NUMBERS[n] if n < len(_NUMBERS) else str(n)
 
 
-def _track_record(evidence: list[Evidence]) -> str:
+def _track_record(evidence: list[Evidence], assessed_on: date | None = None) -> str:
     """Return the track record point: a rating, then every enforcement record.
 
     The rating counts findings against the company's environmental marketing,
@@ -536,6 +538,12 @@ def _track_record(evidence: list[Evidence]) -> str:
     they are, and then the records of commitments to change it. Warnings, open
     or closed cases without an outcome, complaints that were not upheld and
     annulled decisions are listed but are not findings.
+
+    Args:
+        evidence: The verification evidence from every claim in the run.
+        assessed_on: The date of the assessment. A finding counts as recent when
+            it is at most five years older than this date. Defaults to today,
+            the date of a run in progress.
     """
     records = [e for e in evidence if e.source == EvidenceSource.ENFORCEMENT]
     if not records:
@@ -547,7 +555,7 @@ def _track_record(evidence: list[Evidence]) -> str:
 
     findings = [e for e in records if e.raw_data.get("ruling_type") in _FINDINGS]
     commitments = [e for e in records if e.raw_data.get("ruling_type") == "COMMITMENTS"]
-    recent = [e for e in findings if is_recent_finding(e)]
+    recent = [e for e in findings if is_recent_finding(e, assessed_on)]
     counted = f"{_number(len(findings))} {'finding' if len(findings) == 1 else 'findings'}"
     if not findings:
         rating = "no findings against its environmental marketing"
@@ -585,11 +593,14 @@ def _track_record(evidence: list[Evidence]) -> str:
     )
 
 
-def render_company_record(evidence: Iterable[Evidence]) -> str:
+def render_company_record(evidence: Iterable[Evidence], assessed_on: date | None = None) -> str:
     """Render the Company Record section of a company assessment.
 
     Args:
         evidence: The verification evidence from every claim in the run.
+        assessed_on: The date of the assessment, for the five-year window on
+            enforcement findings. Pass the stored date when rendering a stored
+            assessment; defaults to today, the date of a run in progress.
 
     Returns:
         The section body in Markdown.
@@ -607,7 +618,7 @@ def render_company_record(evidence: Iterable[Evidence]) -> str:
         f'"{HLEG_FOSSIL_SUPPLY}" "{HLEG_LOBBYING}" On the first, {fossil_finding}. '
         f"On the second, {lobbying_finding.replace('LobbyMap', LOBBYMAP_CREDITED, 1)}.",
         "",
-        _track_record(records),
+        _track_record(records, assessed_on),
         "",
         f"- **Lobbying:** {lobbying_line}",
         f"- **New fossil fuel supply:** {fossil_line}",

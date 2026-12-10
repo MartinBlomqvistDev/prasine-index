@@ -374,7 +374,11 @@ async def run(
             results,
             failed_claims=pipeline.last_run_failed_claims,
             persist_failures=pipeline.last_run_persist_failures,
-            company_record=render_company_record(e for r in results for e in r.evidence),
+            # The date of the claim shown in full, whose report carries the
+            # "Assessed:" line; scripts/render_company_records.py reads it back.
+            company_record=render_company_record(
+                (e for r in results for e in r.evidence), assessed_on=best.assessed_on
+            ),
         )
         manifest = build_manifest()
         manifest_path = _REPORTS_DIR / f"{slug}-manifest.json"

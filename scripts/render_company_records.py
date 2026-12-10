@@ -22,6 +22,7 @@ import argparse
 import asyncio
 import sys
 import uuid
+from datetime import date
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any, cast
@@ -119,6 +120,34 @@ async def _evidence(company: SimpleNamespace) -> list[Evidence]:
     return evidence
 
 
+def assessed_on(markdown: str) -> date:
+    """Return the date of a stored assessment from its canonical report.
+
+    The report of the claim shown in full carries the line
+    ``*Assessed: YYYY-MM-DD | Prasine Index | Trace ID: ...*``. The five-year
+    window on enforcement findings is dated from it, never from the day the
+    record is rebuilt.
+
+    Args:
+        markdown: The canonical report.
+
+    Returns:
+        The assessment date.
+
+    Raises:
+        ValueError: If the report has no readable assessment date.
+    """
+    marker = "*Assessed: "
+    start = markdown.find(marker)
+    if start == -1:
+        raise ValueError("the report has no 'Assessed:' line")
+    text = markdown[start + len(marker) :].split("|", 1)[0].strip()
+    try:
+        return date.fromisoformat(text)
+    except ValueError as exc:
+        raise ValueError(f"the 'Assessed:' line holds no ISO date: {text!r}") from exc
+
+
 def _replace_section(markdown: str, body: str) -> str:
     """Put the company record into a canonical report, replacing any earlier one."""
     heading = "\n### Company Record\n"
@@ -135,11 +164,14 @@ async def main(names: list[str]) -> None:
     try:
         for name in names:
             path = _REPORTS_DIR / f"{_slug(name)}.md"
+            markdown = path.read_text(encoding="utf-8")
+            try:
+                day = assessed_on(markdown)
+            except ValueError as exc:
+                raise SystemExit(f"{name}: {path.name}: {exc}") from exc
             company = await _company(name)
-            body = render_company_record(await _evidence(company))
-            path.write_text(
-                _replace_section(path.read_text(encoding="utf-8"), body), encoding="utf-8"
-            )
+            body = render_company_record(await _evidence(company), assessed_on=day)
+            path.write_text(_replace_section(markdown, body), encoding="utf-8")
             print(f"{name}: company record written to {path.name}")
     finally:
         await teardown_db()

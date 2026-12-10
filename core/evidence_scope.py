@@ -47,12 +47,13 @@ __all__ = [
     "OFFICIAL_RECORD_SOURCES",
     "can_be_pledge",
     "is_claim_level",
+    "is_national_total",
     "is_recent_finding",
     "record_scope",
 ]
 
 # Sources whose records can speak to one specific claim. A Climate TRACE country
-# aggregate is the exception: it is a national total (see _is_national_total).
+# aggregate is the exception: it is a national total (see is_national_total).
 CLAIM_LEVEL_SOURCES = frozenset(
     {
         EvidenceSource.EU_ETS,
@@ -88,7 +89,8 @@ INTEGRITY_SOURCES = frozenset(
 
 # LobbyMap bands of D or lower: LobbyMap defines grades from D to F, below 50%, as
 # increasingly obstructive climate policy engagement. D+ is 50-55% and not in that
-# range. The same bands as ingest/lobby_map.py, lowercase.
+# range. Lowercase; the one definition, used by ingest/lobby_map.py and
+# core/company_record.py.
 LOBBYMAP_OBSTRUCTIVE_BANDS = frozenset({"d", "d-", "e+", "e", "e-", "f+", "f", "f-"})
 
 # Enforcement outcomes that are findings against the advertising itself.
@@ -199,7 +201,7 @@ def is_recent_finding(evidence: Evidence, assessed_on: date | None = None) -> bo
     return decided >= _years_before(on, FINDING_MAX_AGE_YEARS)
 
 
-def _is_national_total(evidence: Evidence) -> bool:
+def is_national_total(evidence: Evidence) -> bool:
     """Return whether a record from a claim-level source is a national total.
 
     Climate TRACE gives both estimates for individual installations and a
@@ -248,7 +250,7 @@ def is_claim_level(evidence: Evidence, claim: Claim | None = None, pledge: bool 
     is never claim-level.
     """
     if evidence.source in CLAIM_LEVEL_SOURCES:
-        return not _is_national_total(evidence)
+        return not is_national_total(evidence)
     return _can_count_for_pledge(evidence) and pledge and can_be_pledge(claim)
 
 
@@ -268,7 +270,7 @@ def record_scope(
         if is_recent_finding(evidence, assessed_on):
             return f"enforcement finding from the last five years ({outcome})"
         return f"enforcement record, context ({outcome})"
-    if evidence.source in CLAIM_LEVEL_SOURCES and not _is_national_total(evidence):
+    if evidence.source in CLAIM_LEVEL_SOURCES and not is_national_total(evidence):
         return "claim-level"
     if _can_count_for_pledge(evidence) and can_be_pledge(claim):
         return "integrity criterion, counts if the claim is a pledge"

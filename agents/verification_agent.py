@@ -900,8 +900,8 @@ async def _node_fetch_goget(state: VerificationState) -> dict[str, Any]:
     Checks whether the company owns O&G extraction fields in active development.
     For a climate pledge, a field in development counts against the pledge under
     the UN High-Level Expert Group's criterion on new fossil fuel supply
-    (HLEG_FOSSIL_SUPPLY in core/evidence_scope.py); for a claim about the same
-    fields it is a claim-level record.
+    (HLEG_FOSSIL_SUPPLY in core/evidence_scope.py). For any other claim,
+    including one about the same fields, it is context (INTEGRITY_SOURCES).
 
     Args:
         state: Current verification graph state.
@@ -935,8 +935,8 @@ async def _node_fetch_gcpt(state: VerificationState) -> dict[str, Any]:
     (Announced through Construction). For a climate pledge, such units count
     against the pledge under the judge's band rules, since the UN High-Level
     Expert Group's recommendations for businesses include ending coal plants
-    (Integrity Matters, p. 24); for a claim about the same units they are
-    claim-level records.
+    (Integrity Matters, p. 24). For any other claim, including one about the
+    same units, they are context (INTEGRITY_SOURCES in core/evidence_scope.py).
 
     Args:
         state: Current verification graph state.

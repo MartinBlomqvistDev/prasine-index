@@ -13,7 +13,7 @@ import pytest
 
 from core import data_manifest
 from core.data_manifest import build_manifest, manifest_to_markdown
-from ingest import eu_ets
+from ingest import eea_national, egt, eu_ets, gcpt, goget
 
 
 def _manifest_over(root: Path, monkeypatch: pytest.MonkeyPatch) -> data_manifest.DataManifest:
@@ -56,3 +56,43 @@ class TestEutlOperators:
             if key == "eutl_operators"
         ]
         assert [path.resolve() for path in hashed] == [read.resolve()]
+
+
+def _hashed(key: str) -> list[Path]:
+    """Return the paths the manifest entry for *key* can match, resolved."""
+    return [
+        (base / pattern).resolve() for name, base, pattern in data_manifest._PATTERNS if name == key
+    ]
+
+
+class TestManifestMatchesIngestPaths:
+    """Each tracker and the EEA inventory are hashed from the file their ingest reads."""
+
+    def test_gcpt(self) -> None:
+        assert _hashed("gcpt") == [gcpt._XLSX_PATH.resolve()]
+
+    def test_egt(self) -> None:
+        assert _hashed("egt") == [egt._XLSX_PATH.resolve()]
+
+    def test_goget(self) -> None:
+        assert _hashed("goget_tracker") == [goget._XLSX_PATH.resolve()]
+
+    def test_eea_national(self) -> None:
+        assert _hashed("eea_national") == [eea_national._EEA_CSV.resolve()]
+
+    def test_a_newer_download_beside_the_read_file_is_not_hashed(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        read = tmp_path / gcpt._XLSX_PATH.name
+        read.write_bytes(b"read")
+        newer = tmp_path / "Global-Coal-Plant-Tracker-July-2026.xlsx"
+        newer.write_bytes(b"newer")
+        os.utime(newer, (read.stat().st_mtime + 60, read.stat().st_mtime + 60))
+        monkeypatch.setattr(
+            data_manifest,
+            "_PATTERNS",
+            [data_manifest._exact("gcpt", read)],
+        )
+        monkeypatch.setattr(data_manifest, "_commit", lambda: "")
+        sources = build_manifest().sources
+        assert sources["gcpt"] == hashlib.sha256(b"read").hexdigest()[:16]

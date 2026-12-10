@@ -19,7 +19,7 @@ import anthropic
 from pydantic import BaseModel, ConfigDict, Field
 
 from core.company_record import LOBBYMAP_CREDITED, SBTI_FULL_NAME, tpi_attribution
-from core.evidence_scope import record_scope
+from core.evidence_scope import is_national_total, record_scope
 from core.logger import bind_trace_context, get_logger
 from core.model_requests import (
     CACHE_1H,
@@ -605,12 +605,7 @@ _NATIONAL_SOURCES = frozenset(
 
 def _is_national(evidence: Evidence) -> bool:
     """Return True for a record that describes a country rather than the company."""
-    if evidence.source in _NATIONAL_SOURCES:
-        return True
-    return (
-        evidence.source == EvidenceSource.CLIMATE_TRACE
-        and evidence.raw_data.get("type") == "country_aggregate"
-    )
+    return evidence.source in _NATIONAL_SOURCES or is_national_total(evidence)
 
 
 # A claim that states a share of a country's emissions, as in "around 10 percent of

@@ -7,13 +7,14 @@ attribution and development status.
 Complementary to the Urgewald GOGEL (company-level O&G expansion screening):
 GOGEL provides the company-level screen used by financial institutions; GOGET
 provides facility-level evidence with named fields and specific statuses,
-making it a more specific record for a claim-by-claim assessment.
+making it a more specific record of new supply than the company-level screen.
 
 Oil and gas fields in development (status "in-development", or "discovered"
 without being long stalled) are records of new fossil fuel supply. For a climate
 pledge they count against the pledge under the UN High-Level Expert Group's
-criterion on new fossil fuel supply (HLEG_FOSSIL_SUPPLY in core/evidence_scope.py);
-for a claim about the same fields they are claim-level records.
+criterion on new fossil fuel supply (HLEG_FOSSIL_SUPPLY in core/evidence_scope.py).
+GOGET is in INTEGRITY_SOURCES there: it counts only for a pledge and is context
+for any other claim, including one about the same fields.
 
 Status values:
   operating: currently producing
@@ -229,8 +230,8 @@ async def fetch_goget_data(claim: Claim, company: object) -> list[Evidence]:
     Finds all extraction fields operated or owned by the company and reports
     development pipeline, operating fields, and decommissioning activity.
     For a climate pledge, a field in development counts against the pledge as
-    new fossil fuel supply; for a claim about the same fields it is a
-    claim-level record.
+    new fossil fuel supply. For any other claim, including one about the same
+    fields, it is context (INTEGRITY_SOURCES in core/evidence_scope.py).
 
     Args:
         claim: The claim under assessment.

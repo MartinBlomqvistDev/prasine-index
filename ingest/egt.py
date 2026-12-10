@@ -6,8 +6,9 @@ pipelines, LNG import/export terminals, and oil & gas plants in Europe.
 Gas pipelines and LNG terminals in development (proposed or under construction,
 and not long stalled) are records of new fossil fuel supply. For a climate pledge
 they count against the pledge under the UN High-Level Expert Group's criterion on
-new fossil fuel supply (HLEG_FOSSIL_SUPPLY in core/evidence_scope.py); for a claim
-about the same assets they are claim-level records.
+new fossil fuel supply (HLEG_FOSSIL_SUPPLY in core/evidence_scope.py). EGT is in
+INTEGRITY_SOURCES there: it counts only for a pledge and is context for any other
+claim, including one about the same assets.
 
 Coverage (three sheets used):
   Gas Pipelines: proposed, under-construction, and operating gas pipelines

@@ -8,6 +8,7 @@ scripts/detect_changes.py (to diff against a later refresh).
 
 from __future__ import annotations
 
+import glob
 import hashlib
 import json
 import subprocess
@@ -15,10 +16,21 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 
+from ingest.eea_national import _EEA_CSV
+from ingest.egt import _XLSX_PATH as _EGT_XLSX
+from ingest.gcpt import _XLSX_PATH as _GCPT_XLSX
+from ingest.goget import _XLSX_PATH as _GOGET_XLSX
+
 __all__ = ["DataManifest", "build_manifest", "load_manifest", "manifest_to_markdown"]
 
 _PROJECT_ROOT = Path(__file__).parent.parent
 _DATA_DIR = _PROJECT_ROOT / "data"
+
+
+def _exact(key: str, path: Path) -> tuple[str, Path, str]:
+    """Return a manifest entry that matches exactly the file an ingest module reads."""
+    return (key, path.parent, glob.escape(path.name))
+
 
 # Each entry: (key, base_dir, glob_pattern).
 # base_dir is _DATA_DIR for everything in data/, _PROJECT_ROOT for EUTL
@@ -36,13 +48,14 @@ _PATTERNS: list[tuple[str, Path, str]] = [
     ("gcel", _DATA_DIR, "gcel_companies.csv"),
     ("gogel", _DATA_DIR, "gogel_companies.csv"),
     ("tpi", _DATA_DIR, "tpi_companies.csv"),
-    # eea_national: versioned subdirectory; glob matches regardless of version tag.
-    ("eea_national", _DATA_DIR, "eea_t_national-emissions-reported_*/UNFCCC_v28.csv"),
+    # eea_national, gcpt, egt and goget_tracker: the exact file the ingest module
+    # reads, so that a newer download beside it is not hashed in its place.
+    _exact("eea_national", _EEA_CSV),
     ("eu_innovation_fund", _DATA_DIR, "eu_innovation_fund_projects.csv"),
     ("eu_transparency_register", _DATA_DIR, "EU_Transparency register_searchExport.xlsx"),
-    ("gcpt", _DATA_DIR, "Global-Coal-Plant-Tracker-*.xlsx"),
-    ("egt", _DATA_DIR, "Europe-Gas-Tracker-*.xlsx"),
-    ("goget_tracker", _DATA_DIR, "Global-Oil-and-Gas-Extraction-Tracker-*.xlsx"),
+    _exact("gcpt", _GCPT_XLSX),
+    _exact("egt", _EGT_XLSX),
+    _exact("goget_tracker", _GOGET_XLSX),
     ("edgar_jrc", _DATA_DIR, "JRC/EDGAR_2025_GHG_booklet_2025.xlsx"),
     # eutl: daily snapshot lives outside data/ in EUTL24/ at project root.
     ("eutl", _PROJECT_ROOT, "EUTL24/operators_yearly_activity_daily.csv"),
@@ -122,7 +135,9 @@ def build_manifest() -> DataManifest:
         if not matches:
             sources[key] = "not_present"
         else:
-            # If multiple versions exist (e.g. dated GEM files), take the newest.
+            # If a pattern matches more than one file, take the newest. The GEM
+            # trackers and the EEA inventory are pinned by _exact to the file their
+            # ingest reads, so this applies only to the remaining wildcard entries.
             path = max(matches, key=lambda p: p.stat().st_mtime)
             sources[key] = _sha256_prefix(path)
     return DataManifest(generated_at=datetime.now(UTC), sources=sources, code_commit=_commit())

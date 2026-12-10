@@ -8,13 +8,14 @@ Coal units with status "Announced", "Pre-permit", "Permitted", or "Construction"
 are records of new coal capacity. For a climate pledge they count against the
 pledge under the judge's band rules (agents/judge_agent.py), since the UN
 High-Level Expert Group's recommendations for businesses include ending coal
-plants (Integrity Matters, p. 24); for a claim about the same units they are
-claim-level records.
+plants (Integrity Matters, p. 24). GCPT is in INTEGRITY_SOURCES in
+core/evidence_scope.py: it counts only for a pledge and is context for any
+other claim, including one about the same units.
 
 This source is complementary to the Urgewald Global Coal Exit List (GCEL):
 GCEL tracks company-level coal exposure for financial screening; GCPT provides
 facility-level evidence with named plants and specific statuses, making it
-a more specific record for a claim-by-claim assessment.
+a more specific record of new coal capacity than the company-level screen.
 
 Status values in the GCPT:
   Operating: currently generating power
@@ -216,8 +217,8 @@ async def fetch_gcpt_data(claim: Claim, company: object) -> list[Evidence]:
     Finds all coal units owned by the company and reports expansion pipeline,
     operating capacity, and retirement activity. For a climate pledge, units in
     development (Announced through Construction) count against the pledge under
-    the judge's band rules; for a claim about the same units they are
-    claim-level records.
+    the judge's band rules. For any other claim, including one about the same
+    units, they are context (INTEGRITY_SOURCES in core/evidence_scope.py).
 
     Args:
         claim: The claim under assessment.

@@ -10,6 +10,7 @@ step in a series.
 from __future__ import annotations
 
 import uuid
+from datetime import date, timedelta
 from typing import Any
 
 from core.company_record import _emissions, render_company_record, tpi_attribution
@@ -445,4 +446,43 @@ class TestLobbyingIntensity:
         )
         assert _build_summary("IKEA Group", record("")).startswith(
             "LobbyMap performance band for IKEA Group: B"
+        )
+
+
+class TestFiveYearWindowFromTheAssessment:
+    """The five-year count on findings is dated from the assessment, not the render day."""
+
+    @staticmethod
+    def _finding(decided: date) -> Evidence:
+        return _evidence(
+            EvidenceSource.ENFORCEMENT,
+            authority="ASA",
+            case_reference="A-1",
+            decision_date=decided.isoformat(),
+            ruling_type="BANNED",
+        )
+
+    def test_a_finding_within_five_years_of_the_assessment_counts(self) -> None:
+        # More than five years before today, two years before the assessment.
+        decided = date(2015, 3, 1)
+        assert decided < date.today().replace(year=date.today().year - 5)
+        record = render_company_record([self._finding(decided)], assessed_on=date(2017, 3, 1))
+        assert "one finding against its environmental marketing from the last five years" in (
+            record
+        )
+
+    def test_a_finding_older_than_five_years_before_the_assessment_does_not(self) -> None:
+        # Within five years of today, six years before the assessment date.
+        decided = date.today() - timedelta(days=365)
+        assessed = decided + timedelta(days=6 * 366)
+        record = render_company_record([self._finding(decided)], assessed_on=assessed)
+        assert "one finding against its environmental marketing, more than five years old" in (
+            record
+        )
+
+    def test_without_a_date_the_window_ends_today(self) -> None:
+        decided = date.today() - timedelta(days=365)
+        record = render_company_record([self._finding(decided)])
+        assert "one finding against its environmental marketing from the last five years" in (
+            record
         )
