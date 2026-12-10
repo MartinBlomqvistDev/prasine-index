@@ -252,9 +252,10 @@ out material context, or the only records against it describe the company as a \
 whole.
   61-80   LIKELY_GREENWASHING. A claim-level record about the claim's own subject, \
 scope and period contradicts it: verified emissions, the company's own source \
-document, asset-level data on the same assets, or a comparable record. For a \
-climate pledge, the integrity records described below also count. So does a \
-decision from the last five years that found this same claim misleading.
+document, installation-level verified or estimated emissions for the same \
+installations, or a comparable record. For a climate pledge, the integrity \
+records described below also count. So does a decision from the last five years \
+that found this same claim misleading.
   81-100  CONFIRMED_GREENWASHING. Only when an official record (EU ETS verified \
 emissions, E-PRTR releases, the SBTi target register) covering the same quantity, \
 scope and period as the claim shows the claim to be false under every reasonable \
