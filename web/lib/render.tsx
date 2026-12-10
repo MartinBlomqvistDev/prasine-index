@@ -118,7 +118,7 @@ export function aggregateNote(r: {
       ? ` A pledge stated in more than one claim counts once, ${pool}.`
       : ' A pledge stated in more than one claim counts once.'
     : ''
-  if (n <= 1) return `Score of the single claim${range ? ` · the model's range ${range}` : ''}`
+  if (n <= 1) return `Score of the single claim${range ? `, with the model's range of ${range}` : ''}.`
   const top = `${n === 2 ? 'higher-scoring' : 'highest-scoring'}${counted}`
   const claims =
     n === 2
@@ -135,6 +135,6 @@ export function aggregateNote(r: {
   }
   return (
     `Confidence-weighted mean of ${claims}, never below the band of the ${top} one` +
-    `${range ? ` · range ${range}` : ''}${once ? ` ·${once.slice(0, -1).toLowerCase()}` : ''}`
+    `${range ? `, with a range of ${range}` : ''}.${once}`
   )
 }

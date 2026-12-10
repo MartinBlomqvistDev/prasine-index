@@ -76,15 +76,11 @@ export default function ExampleAssessment({ reports }: { reports: PublishedRepor
         </p>
 
         <div className="example-frame">
-          <div className="report-meta">
-            <span className="report-label">Extract from the assessment</span>
-            {r.publishDate && <span className="report-date">{formatLongDate(r.publishDate)}</span>}
-          </div>
           <h3 className="example-company">
             <a href={`/reports/${slug}`}>{r.company}</a>
           </h3>
           <p className="report-details example-details">
-            {claimCountText(r)} · Prasine Index
+            Prasine Index, {r.publishDate && <>assessment of {formatLongDate(r.publishDate)}, </>}{claimCountText(r)}
           </p>
 
           <h4 className="example-label">Company score</h4>
@@ -138,7 +134,7 @@ export default function ExampleAssessment({ reports }: { reports: PublishedRepor
             <span className="verdict-score">{r.detailScore} / 100</span>
           </div>
           <p className="example-meta">
-            The model&apos;s range {r.detailRange} · Confidence {r.detailConfidence}%
+            The model&apos;s range {r.detailRange}, confidence {r.detailConfidence}%
           </p>
 
           <p className="example-meta example-records-caption">

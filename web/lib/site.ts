@@ -16,7 +16,7 @@ export function openGraphFor(title: string, description: string, path: string) {
         url: '/opengraph-image',
         width: 1200,
         height: 630,
-        alt: 'Prasine Index · Climate claims, checked against public records',
+        alt: 'Prasine Index: climate claims, checked against public records',
       },
     ],
   }

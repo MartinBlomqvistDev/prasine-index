@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og'
 
 export const runtime = 'edge'
-export const alt = 'Prasine Index · Climate claims, checked against public records'
+export const alt = 'Prasine Index: climate claims, checked against public records'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -20,22 +20,6 @@ export default function Image() {
           border: '14px solid #163820',
         }}
       >
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 14,
-            fontSize: 20,
-            fontWeight: 700,
-            letterSpacing: '0.14em',
-            color: '#1a4024',
-            marginBottom: 20,
-          }}
-        >
-          <div style={{ width: 36, height: 3, background: '#1a4024', display: 'flex' }} />
-          PRASINE INDEX
-        </div>
-
         <div
           style={{
             fontSize: 64,

@@ -29,9 +29,6 @@ export default function AboutPage() {
       </nav>
 
       <main className="doc-container" style={{ padding: '48px 24px 96px' }}>
-        <div className="report-meta">
-          <span className="report-label">About</span>
-        </div>
         <h1 className="report-company" style={{ marginBottom: '0.5rem' }}>About Prasine Index</h1>
         <p style={{ color: 'var(--muted)', fontSize: 15, marginBottom: '3rem', lineHeight: 1.6 }}>
           Who runs Prasine Index, how an assessment is made, where corrections are listed,
@@ -43,6 +40,14 @@ export default function AboutPage() {
           <p>
             Prasine Index is built and run by Martin Blomqvist, a data scientist based in
             Sweden.
+          </p>
+
+          <h2>Funding and independence</h2>
+          <p>
+            Prasine Index has no funders or advertisers.{' '}
+            <a href="https://www.linkedin.com/in/martin-blomqvist" target="_blank" rel="noopener">Martin Blomqvist</a>{' '}
+            pays for the model calls and hosting. He runs a consulting company, Katt &amp; Kod,
+            which has had no assignment from any of the companies assessed.
           </p>
 
           <h2>How an assessment is made</h2>
@@ -58,7 +63,9 @@ export default function AboutPage() {
           <h2>Corrections</h2>
           <p>
             Corrections to published assessments are listed on the{' '}
-            <a href="/corrections">corrections page</a>. To report an error, write to{' '}
+            <a href="/corrections">corrections page</a>. Each company assessed is sent its
+            assessment when it is published and invited to reply; replies are published there
+            too. To report an error, write to{' '}
             <a href="mailto:cm.blomqvist@gmail.com">cm.blomqvist@gmail.com</a>.
           </p>
 
@@ -121,7 +128,7 @@ export default function AboutPage() {
 
       <footer>
         <div className="footer-inner">
-          <span>© 2026 Prasine Index · Martin Blomqvist</span>
+          <span>© 2026 Prasine Index, Martin Blomqvist</span>
           <div style={{ display: 'flex', gap: 20 }}>
             <a href="https://github.com/MartinBlomqvistDev/prasine-index" target="_blank" rel="noopener">GitHub</a>
             <a href="mailto:cm.blomqvist@gmail.com">Contact</a>

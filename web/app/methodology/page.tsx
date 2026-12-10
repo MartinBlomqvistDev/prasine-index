@@ -17,14 +17,14 @@ const BANDS: [string, string, string][] = [
   ['21–40', 'Not covered by public records', 'The records needed to check the claim are not available.'],
   ['41–60', 'Not fully supported', 'The claim lacks the specifics needed to check it, leaves out material context, or only company-wide records cut against it.'],
   ['61–80', 'Conflicts with records', "A record about the claim's own subject, scope and period contradicts it."],
-  ['81–100', 'Contradicted by records', 'An official record (EU ETS, E-PRTR or the SBTi register) covering the same quantity, scope and period shows the claim to be false.'],
+  ['81–100', 'Contradicted by records', 'An official record (EU ETS, E-PRTR or the register of the Science Based Targets initiative, SBTi) covering the same quantity, scope and period shows the claim to be false.'],
 ]
 
 const SOURCES: [string, string][] = [
   ['Official records', 'EU Emissions Trading System verified emissions, the E-PRTR pollutant register, the SBTi target register.'],
   ['Independent estimates', 'Climate TRACE estimates of the emissions of individual installations, which count as records about a claim.'],
   ['Enforcement records', 'Decisions by advertising regulators, consumer authorities, courts and the European Commission on environmental marketing, each checked twice against its official page, in two separate passes made with language-model agents, and quoted verbatim.'],
-  ['Company conduct and assessments', 'LobbyMap, the EU Transparency Register, the Global Oil and Gas Exit List, the Global Coal Exit List, the Global Energy Monitor oil and gas, coal plant and gas infrastructure trackers, Banking on Climate Chaos, Climate Action 100+, TPI and CDP.'],
+  ['Company conduct and assessments', "LobbyMap (InfluenceMap.org), the EU Transparency Register, the Global Oil and Gas Exit List, the Global Coal Exit List, the Global Energy Monitor oil and gas, coal plant and gas infrastructure trackers, Banking on Climate Chaos, Climate Action 100+, TPI (data sourced from TPI Global Climate Transition Centre at the London School of Economics and Political Science, provided by LSEG, TPI's Data Partner) and CDP."],
   ['Context', 'EU law from EUR-Lex: the provisions of the Unfair Commercial Practices Directive as amended by Directive (EU) 2024/825, quoted with the date it applies from and its scope, and short summaries of the CSRD and the EU ETS Directive; national totals from the EEA national inventories, Eurostat, EDGAR and Climate TRACE, which appear in a report only when the score relies on them; the EU Innovation Fund.'],
   ["The company's own material", 'The page or document the claim comes from, and up to two reports the page links to, such as the newest sustainability report and a transition plan, read for baseline, scope, targets, plan and verification.'],
 ]
@@ -46,9 +46,6 @@ export default function MethodologyPage() {
       </nav>
 
       <main className="doc-container" style={{ padding: '48px 24px 96px' }}>
-        <div className="report-meta">
-          <span className="report-label">Documentation</span>
-        </div>
         <h1 className="report-company" style={{ marginBottom: '0.5rem' }}>Methodology</h1>
         <p style={{ color: 'var(--muted)', fontSize: 15, marginBottom: '3rem', lineHeight: 1.6 }}>
           How Prasine Index checks a company&apos;s climate claims: what it reads, how a claim is
@@ -254,7 +251,7 @@ export default function MethodologyPage() {
       <footer>
         <div className="footer-inner">
           <div>
-            <span>Prasine Index · Martin Blomqvist, 2026</span>
+            <span>Prasine Index, Martin Blomqvist, 2026</span>
           </div>
           <div style={{ display: 'flex', gap: 24 }}>
             <a href="https://github.com/MartinBlomqvistDev/prasine-index" target="_blank" rel="noopener">GitHub</a>

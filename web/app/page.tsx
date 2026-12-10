@@ -106,6 +106,10 @@ export default function HomePage() {
             {summaries.length === 1 ? 'company' : 'companies'}, assessed on {assessedText}. Each report sets out the claims, the evidence
             and the company record.
           </p>
+          <p className="index-sub">
+            Scores run from 0 to 100: the higher the score, the further the public records go
+            against what the company claims.
+          </p>
           <table className="assessments-table">
             <thead>
               <tr>
@@ -168,7 +172,7 @@ export default function HomePage() {
       <footer>
         <div className="footer-inner">
           <div>
-            <span>Prasine Index · Martin Blomqvist, 2026</span>
+            <span>Prasine Index, Martin Blomqvist, 2026</span>
           </div>
           <div style={{ display: 'flex', gap: 24 }}>
             <a href="https://github.com/MartinBlomqvistDev/prasine-index" target="_blank" rel="noopener">GitHub</a>

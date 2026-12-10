@@ -73,7 +73,7 @@ function ReportFooter() {
   return (
     <footer>
       <div className="footer-inner">
-        <span>© 2026 Prasine Index · Martin Blomqvist</span>
+        <span>© 2026 Prasine Index, Martin Blomqvist</span>
         <div style={{ display: 'flex', gap: 20 }}>
           <a href="https://github.com/MartinBlomqvistDev/prasine-index" target="_blank" rel="noopener">GitHub</a>
           <a href="mailto:cm.blomqvist@gmail.com">Contact</a>
@@ -88,11 +88,8 @@ function WithdrawnPage({ company, reason }: { company: string; reason: string })
     <>
       <ReportNav />
       <main className="doc-container" style={{ padding: '48px 24px 96px' }}>
-        <div className="report-meta">
-          <span className="report-label">Withdrawn</span>
-          <span className="report-date">{WITHDRAWN_ON}</span>
-        </div>
         <h1 className="report-company">{company}: assessment withdrawn</h1>
+        <p className="report-details">Withdrawn on {WITHDRAWN_ON}</p>
         <div className="report-body">
           <p>{reason}</p>
           <p>
@@ -140,16 +137,10 @@ export default async function ReportPage({ params }: { params: Promise<{ slug: s
 
       <main className="doc-container" style={{ padding: '48px 24px 96px' }}>
 
-        {/* ── Report meta ── */}
-        <div className="report-meta">
-          <span className="report-label">Assessment</span>
-          {r.publishDate && <span className="report-date">{formatLongDate(r.publishDate)}</span>}
-        </div>
-
         <h1 className="report-company">{r.company}</h1>
         <p className="report-details">
-          {claimCountText(r)} · Prasine Index
-          {r.traceId && <> · <span style={{ fontFamily: "var(--font-mono), ui-monospace, monospace", fontSize: 11 }}>trace {r.traceId.slice(0, 8)}</span></>}
+          Prasine Index, {r.publishDate && <>assessment of {formatLongDate(r.publishDate)}, </>}{claimCountText(r)}
+          {r.traceId && <>, <span style={{ fontFamily: "var(--font-mono), ui-monospace, monospace", fontSize: 11 }}>trace {r.traceId.slice(0, 8)}</span></>}
         </p>
 
         {/* ── Aggregate verdict ── */}
@@ -234,7 +225,7 @@ export default async function ReportPage({ params }: { params: Promise<{ slug: s
           <span className="verdict-score">{r.detailScore} / 100</span>
         </div>
         <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 4 }}>
-          The model&apos;s range {r.detailRange} · Confidence {r.detailConfidence}%
+          The model&apos;s range {r.detailRange}, confidence {r.detailConfidence}%
         </p>
 
         <div className="report-body">

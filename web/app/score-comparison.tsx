@@ -129,7 +129,7 @@ export default function ScoreComparison({
     <div className="compare">
       <div className="compare-head">
         <h3 className="compare-heading">Lowest and highest company scores</h3>
-        <span className="report-date">Prasine Index · {assessedOn}</span>
+        <span className="report-date">Prasine Index, {assessedOn}</span>
         <p className="compare-intro">
           {lowest === highest
             ? `Every company has a score of ${lowest} out of 100`

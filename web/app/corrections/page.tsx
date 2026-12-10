@@ -61,15 +61,37 @@ export default function CorrectionsPage() {
       </nav>
 
       <main className="doc-container" style={{ padding: '48px 24px 96px' }}>
-        <div className="report-meta">
-          <span className="report-label">Corrections</span>
-        </div>
         <h1 className="report-company" style={{ marginBottom: '0.5rem' }}>Corrections</h1>
         <p style={{ color: 'var(--muted)', fontSize: 15, marginBottom: '3rem', lineHeight: 1.6 }}>
           Corrections to assessments published on Prasine Index, newest first.
         </p>
 
         <div className="report-body">
+          <h2 id="right-of-reply">10 December 2026: right of reply</h2>
+          <p>
+            Each of the eight companies was sent its assessment on {PUBLISHED_ON}, the day of
+            publication, by email or, for Ryanair, through its investor relations contact form,
+            and invited to reply by 20 November 2026. By 10 December 2026, no company had replied
+            on the substance. A reply received later will be published here.
+          </p>
+
+          <h2 id="source-attribution">10 December 2026: source credits and quotations</h2>
+          <p>Four changes to the text of the published assessments. No score changed.</p>
+          <ul>
+            <li>
+              Every record from TPI ends with the attribution TPI asks for: “Data sourced from TPI
+              Global Climate Transition Centre at the London School of Economics and Political
+              Science, provided by LSEG, TPI&apos;s Data Partner.”
+            </li>
+            <li>LobbyMap is named with its publisher, InfluenceMap.</li>
+            <li>The Science Based Targets initiative is named in full.</li>
+            <li>
+              In quoted claims by BP, footnote markers are set as superscripts. In quoted claims
+              by Enel, hyphens and spaces carried over from the layout of the company&apos;s PDF
+              report were removed.
+            </li>
+          </ul>
+
           <h2 id="version-2">
             {PUBLISHED_ON}: {awaiting.length ? `${count} assessments` : `all ${count} assessments`}{' '}
             republished
@@ -226,7 +248,7 @@ export default function CorrectionsPage() {
 
       <footer>
         <div className="footer-inner">
-          <span>© 2026 Prasine Index · Martin Blomqvist</span>
+          <span>© 2026 Prasine Index, Martin Blomqvist</span>
           <div style={{ display: 'flex', gap: 20 }}>
             <a href="https://github.com/MartinBlomqvistDev/prasine-index" target="_blank" rel="noopener">GitHub</a>
             <a href="mailto:cm.blomqvist@gmail.com">Contact</a>
