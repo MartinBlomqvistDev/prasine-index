@@ -13,7 +13,7 @@ from __future__ import annotations
 import math
 import time
 import uuid
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from typing import Any
 
 import anthropic
@@ -417,19 +417,22 @@ def _records(numbers: Any, evidence: list[Evidence]) -> list[Evidence]:
 
 
 def _admitted(
-    verdict: dict[str, Any], evidence: list[Evidence], claim: Claim | None
+    verdict: dict[str, Any],
+    evidence: list[Evidence],
+    claim: Claim | None,
+    assessed_on: date | None = None,
 ) -> list[Evidence]:
     """Return the records the judge cited against the claim that the rules admit.
 
     A record counts when it can speak to this claim (see
     :py:func:`core.evidence_scope.is_claim_level`), or when it is an enforcement
-    finding from the last five years that the judge identified as a decision on
-    this same claim.
+    finding at most five years older than the assessment date that the judge
+    identified as a decision on this same claim.
     """
     same_claim = {
         e.id
         for e in _records(verdict.get("same_claim_decisions"), evidence)
-        if is_recent_finding(e)
+        if is_recent_finding(e, assessed_on)
     }
     return [
         e
@@ -455,7 +458,10 @@ def _claim_level_ids(
 
 
 def score_cap(
-    verdict: dict[str, Any], evidence: list[Evidence], claim: Claim | None = None
+    verdict: dict[str, Any],
+    evidence: list[Evidence],
+    claim: Claim | None = None,
+    assessed_on: date | None = None,
 ) -> tuple[float, str]:
     """Return the highest score the band rules allow, and why.
 
@@ -469,11 +475,13 @@ def score_cap(
         evidence: The evidence records in the order they were numbered.
         claim: The claim under assessment; it decides whether the integrity
             records of a climate pledge count as evidence about it.
+        assessed_on: The date of the assessment, for the five-year window on
+            enforcement findings. Defaults to today.
 
     Returns:
         A tuple of (cap, reason). The cap is 100.0 when no rule limits the score.
     """
-    if not _admitted(verdict, evidence, claim):
+    if not _admitted(verdict, evidence, claim, assessed_on):
         return _COMPANY_LEVEL_CAP, "no claim-level record contradicts the claim"
 
     if verdict.get("top_band_basis") != "OFFICIAL_RECORD":
@@ -754,7 +762,8 @@ class JudgeAgent:
         try:
             score_value = float(math.floor(float(verdict["score"]) + 0.5))
             evidence = input.verification.evidence
-            cap, cap_reason = score_cap(verdict, evidence, input.claim)
+            assessed_on = _assessed_on(input)
+            cap, cap_reason = score_cap(verdict, evidence, input.claim, assessed_on)
             if score_value > cap:
                 logger.warning(
                     f"Judge score {score_value:.1f} capped at {cap:.0f}: {cap_reason}",
@@ -774,7 +783,9 @@ class JudgeAgent:
                 score_value = cap
             else:
                 capped_note = ""
-            contradicting_ids = [e.id for e in _admitted(verdict, evidence, input.claim)]
+            contradicting_ids = [
+                e.id for e in _admitted(verdict, evidence, input.claim, assessed_on)
+            ]
             contradicting_ids = list(dict.fromkeys(contradicting_ids))
             supporting_ids = _claim_level_ids(
                 verdict.get("supporting_evidence"), evidence, input.claim, _pledge(verdict)
@@ -796,7 +807,7 @@ class JudgeAgent:
             # A dimension is published only where the rules let it bear on this claim.
             dropped = set()
             if not any(
-                is_recent_finding(e)
+                is_recent_finding(e, assessed_on)
                 for e in _records(verdict.get("same_claim_decisions"), evidence)
             ):
                 dropped.add(ScoreCategory.PRIOR_VIOLATIONS.value)
@@ -850,6 +861,16 @@ class JudgeAgent:
 # ---------------------------------------------------------------------------
 
 
+def _assessed_on(input: JudgeInput) -> date:
+    """Return the date of the assessment: the day its evidence was gathered.
+
+    A re-judged input keeps the date of the run that gathered its evidence, so
+    the five-year window on enforcement findings does not move with the day the
+    judge is run again.
+    """
+    return input.verification.verified_at.date()
+
+
 def _build_judge_prompt(input: JudgeInput) -> str:
     """Construct the user message for the judge LLM call.
 
@@ -869,6 +890,7 @@ def _build_judge_prompt(input: JudgeInput) -> str:
     company = input.context.company
     claim = input.claim
     vr = input.verification
+    assessed_on = _assessed_on(input)
 
     sections: list[str] = [
         "# CLAIM UNDER ASSESSMENT",
@@ -897,7 +919,8 @@ def _build_judge_prompt(input: JudgeInput) -> str:
     for i, ev in enumerate(vr.evidence, 1):
         sections += [
             "",
-            f"[{i}] {ev.source.value} | {ev.evidence_type.value} | {record_scope(ev, claim)} | "
+            f"[{i}] {ev.source.value} | {ev.evidence_type.value} | "
+            f"{record_scope(ev, claim, assessed_on)} | "
             f"year {ev.data_year or 'n/a'} | confidence {ev.confidence:.2f}",
             f"    {ev.summary}",
         ]

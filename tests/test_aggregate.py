@@ -187,3 +187,35 @@ class TestRounding:
         results = [_result(60.0, 0.6), _result(50.0, 0.6), _result(38.0, 0.55), _result(38.0, 0.6)]
         company = aggregate_claim_scores("X", _COMPANY_ID, results)
         assert company.confidence == pytest.approx(0.6)
+
+
+def _ranged(
+    score: float, low: float | None, high: float | None, confidence: float = 0.8
+) -> PipelineResult:
+    result = _result(score, confidence)
+    return PipelineResult(
+        claim=result.claim,
+        score=result.score.model_copy(update={"score_low": low, "score_high": high}),
+        report_markdown="# test",
+    )
+
+
+class TestRange:
+    """The company range is the weighted mean of the judge's low and high estimates."""
+
+    def test_a_low_estimate_of_zero_is_kept(self) -> None:
+        results = [_ranged(10.0, 0.0, 20.0), _ranged(10.0, 0.0, 20.0)]
+        company = aggregate_claim_scores("X", _COMPANY_ID, results)
+        assert company.score_low == 0.0
+        assert company.score_high == 20.0
+
+    def test_a_missing_estimate_falls_back_to_the_score(self) -> None:
+        results = [_ranged(10.0, None, None), _ranged(30.0, 20.0, 40.0)]
+        company = aggregate_claim_scores("X", _COMPANY_ID, results)
+        assert company.score_low == 15.0
+        assert company.score_high == 25.0
+
+    def test_zero_confidence_keeps_a_zero_too(self) -> None:
+        results = [_ranged(10.0, 0.0, 20.0, confidence=0.0)]
+        company = aggregate_claim_scores("X", _COMPANY_ID, results)
+        assert company.score_low == 0.0

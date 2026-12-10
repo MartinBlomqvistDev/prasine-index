@@ -18,6 +18,7 @@ from datetime import UTC, datetime
 import anthropic
 from pydantic import BaseModel, ConfigDict, Field
 
+from core.company_record import LOBBYMAP_CREDITED, SBTI_FULL_NAME, tpi_attribution
 from core.evidence_scope import record_scope
 from core.logger import bind_trace_context, get_logger
 from core.model_requests import (
@@ -502,7 +503,7 @@ def _build_report_prompt(input: ReportInput) -> str:
     for i, ev in enumerate(vr.evidence, 1):
         src = _source_label(ev)
         parts.append(
-            f"[{i}] {src} | {record_scope(ev, claim)} | "
+            f"[{i}] {src} | {record_scope(ev, claim, vr.verified_at.date())} | "
             f"Judge: {_JUDGE_RELATION[_relation(ev, score)]} | "
             f"Year: {ev.data_year or 'not specified'} | "
             f"Retrieved: {ev.retrieved_at.date().isoformat()}"
@@ -552,6 +553,14 @@ _SOURCE_LABELS = {
     "EGT": "Europe Gas Tracker",
     "GOGET": "Global Oil and Gas Extraction Tracker",
     "EDGAR": "EDGAR (JRC)",
+}
+
+
+# The names a published evidence list gives the sources whose terms ask for a credit:
+# InfluenceMap as LobbyMap's publisher and the SBTi by its full name.
+_CREDITED_LABELS = {
+    EvidenceSource.LOBBY_MAP: LOBBYMAP_CREDITED,
+    EvidenceSource.SBTI: SBTI_FULL_NAME,
 }
 
 
@@ -681,7 +690,8 @@ def render_evidence_section(
     misdescribed there. Each record carries how the judge read it for this
     claim, its confidence and its URL, in the form the site's parser reads.
     Records are numbered in the order the report model was given them, so its
-    citations by number match.
+    citations by number match. A source whose terms ask for a credit is named as
+    they ask, and a TPI record ends with TPI's attribution statement.
 
     Args:
         evidence: The verification evidence, in the order passed to the model.
@@ -702,9 +712,12 @@ def render_evidence_section(
             ending = f" ({year})."
         else:
             ending = "" if summary.rstrip(_CLOSERS).endswith((".", "!", "?")) else "."
+        if ev.source == EvidenceSource.TPI:
+            ending += f" {tpi_attribution(ev.raw_data)}"
         url = f" {ev.source_url}" if ev.source_url else ""
+        label = _CREDITED_LABELS.get(ev.source) or _source_label(ev)
         paragraphs.append(
-            f"**[{i}] {_source_label(ev)}** {summary}{ending} "
+            f"**[{i}] {label}** {summary}{ending} "
             f"Supports claim: {_SUPPORT_LABELS[_relation(ev, score)]}. "
             f"(confidence {ev.confidence:.2f}){url}"
         )

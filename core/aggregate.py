@@ -116,6 +116,16 @@ def _whole(value: float) -> float:
     return float(math.floor(round(value, 9) + 0.5))
 
 
+def _low(summary: ClaimSummary) -> float:
+    """Return the judge's low estimate, or the score when there is none; a 0 is kept."""
+    return summary.score if summary.score_low is None else summary.score_low
+
+
+def _high(summary: ClaimSummary) -> float:
+    """Return the judge's high estimate, or the score when there is none; a 0 is kept."""
+    return summary.score if summary.score_high is None else summary.score_high
+
+
 def _weighted_agg(subset: list[ClaimSummary]) -> tuple[float, float, float, float]:
     """Return (score, low, high, confidence) as confidence-weighted means.
 
@@ -132,14 +142,14 @@ def _weighted_agg(subset: list[ClaimSummary]) -> tuple[float, float, float, floa
         n = len(subset)
         return (
             sum(s.score for s in subset) / n,
-            sum((s.score_low or s.score) for s in subset) / n,
-            sum((s.score_high or s.score) for s in subset) / n,
+            sum(_low(s) for s in subset) / n,
+            sum(_high(s) for s in subset) / n,
             0.0,
         )
     return (
         sum(s.score * w for s, w in zip(subset, weights, strict=True)) / total,
-        sum((s.score_low or s.score) * w for s, w in zip(subset, weights, strict=True)) / total,
-        sum((s.score_high or s.score) * w for s, w in zip(subset, weights, strict=True)) / total,
+        sum(_low(s) * w for s, w in zip(subset, weights, strict=True)) / total,
+        sum(_high(s) * w for s, w in zip(subset, weights, strict=True)) / total,
         sum(s.confidence * w for s, w in zip(subset, weights, strict=True)) / total,
     )
 

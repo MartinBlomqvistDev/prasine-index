@@ -50,6 +50,34 @@ def _score(contradicting: list[Evidence], supporting: list[Evidence]) -> Greenwa
     )
 
 
+class TestSourceCredits:
+    """The evidence list names and attributes sources as their terms ask."""
+
+    def test_lobbymap_and_the_sbti_are_credited_in_the_label(self) -> None:
+        lobbying = _evidence("LobbyMap performance band for X: C.").model_copy(
+            update={"source": EvidenceSource.LOBBY_MAP}
+        )
+        targets = _evidence("SBTi register entry 'X'.").model_copy(
+            update={"source": EvidenceSource.SBTI}
+        )
+        paragraphs = render_evidence_section([lobbying, targets]).split("\n\n")
+        assert paragraphs[0].startswith("**[1] LobbyMap (InfluenceMap.org)** LobbyMap performance")
+        assert paragraphs[1].startswith("**[2] Science Based Targets initiative (SBTi)** SBTi")
+
+    def test_a_tpi_record_ends_with_the_attribution(self) -> None:
+        tpi = _evidence("TPI assessment of X: Management Quality Level 3.", "https://t.org/x")
+        tpi = tpi.model_copy(
+            update={"source": EvidenceSource.TPI, "raw_data": {"mq_level": "3"}, "data_year": 2026}
+        )
+        rendered = render_evidence_section([tpi])
+        assert rendered == (
+            "**[1] Transition Pathway Initiative** TPI assessment of X: Management Quality "
+            "Level 3. (2026). Data sourced from TPI Global Climate Transition Centre at the "
+            "London School of Economics and Political Science, provided by LSEG, TPI's Data "
+            "Partner. Supports claim: Context. (confidence 0.85) https://t.org/x"
+        )
+
+
 class TestRenderEvidenceSection:
     def test_labels_follow_the_judge(self) -> None:
         rose = _evidence("Verified emissions rose.", "https://example.org/a")

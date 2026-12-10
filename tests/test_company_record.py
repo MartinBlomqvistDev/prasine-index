@@ -12,7 +12,7 @@ from __future__ import annotations
 import uuid
 from typing import Any
 
-from core.company_record import _emissions, render_company_record
+from core.company_record import _emissions, render_company_record, tpi_attribution
 from models.evidence import Evidence, EvidenceSource, EvidenceType
 
 
@@ -52,6 +52,55 @@ _COAL_POWER = (
 )
 
 
+class TestSourceCredits:
+    """Sources whose terms ask for a credit are named, and TPI's data attributed, as asked."""
+
+    def test_the_first_mention_of_lobbymap_names_influencemap(self) -> None:
+        record = render_company_record([_evidence(EvidenceSource.LOBBY_MAP, performance_band="C")])
+        assert record.index("LobbyMap (InfluenceMap.org)") == record.index("LobbyMap")
+        assert record.count("InfluenceMap.org") == 1
+
+    def test_the_sbti_is_named_in_full(self) -> None:
+        assert (
+            "- **Targets:** No Science Based Targets initiative (SBTi) record for this company."
+            in render_company_record([])
+        )
+        record = render_company_record(
+            [_evidence(EvidenceSource.SBTI, company="Enel SpA", status="Targets set")]
+        )
+        assert (
+            "- **Targets:** Science Based Targets initiative (SBTi) target register (Enel SpA): "
+            in record
+        )
+
+    def test_a_tpi_line_ends_with_the_attribution(self) -> None:
+        record = render_company_record(
+            [
+                _evidence(
+                    EvidenceSource.TPI,
+                    sector="Oil & Gas",
+                    mq_level="5",
+                    mq_label="Transition Planning and Implementation",
+                    cp_alignment_2030="Not Aligned",
+                )
+            ]
+        )
+        investors = next(
+            line for line in record.splitlines() if line.startswith("- **Investor assessments:**")
+        )
+        assert investors.endswith(
+            "Not Aligned for 2030, not assessed for 2035 and not assessed for 2050. Data sourced "
+            "from TPI Global Climate Transition Centre at the London School of Economics and "
+            "Political Science, provided by LSEG, TPI's Data Partner."
+        )
+
+    def test_a_record_without_management_quality_takes_the_short_statement(self) -> None:
+        assert tpi_attribution({"mq_level": ""}) == (
+            "Data sourced from TPI Global Climate Transition Centre at the London School of "
+            "Economics and Political Science."
+        )
+
+
 class TestPractices:
     def test_obstructive_lobbying_and_expansion(self) -> None:
         record = render_company_record(
@@ -65,8 +114,8 @@ class TestPractices:
             "fossil fuel supply." in record
         )
         assert (
-            "LobbyMap rates the company's climate policy engagement D, within the range it defines as obstructive"
-            in record
+            "LobbyMap (InfluenceMap.org) rates the company's climate policy engagement D, "
+            "within the range it defines as obstructive" in record
         )
         assert (
             "Global Coal Exit List: listed for coal mining expansion (https://example.org/record)."
@@ -76,7 +125,7 @@ class TestPractices:
     def test_a_company_not_on_the_lists(self) -> None:
         record = render_company_record([])
         assert "nor the asset trackers record it as expanding supply" in record
-        assert "LobbyMap has no rating for the company" in record
+        assert "LobbyMap (InfluenceMap.org) has no rating for the company" in record
 
     def test_d_plus_is_outside_lobbymaps_obstructive_range(self) -> None:
         record = render_company_record([_evidence(EvidenceSource.LOBBY_MAP, performance_band="D+")])

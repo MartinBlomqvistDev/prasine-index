@@ -46,6 +46,9 @@ _PATTERNS: list[tuple[str, Path, str]] = [
     ("edgar_jrc", _DATA_DIR, "JRC/EDGAR_2025_GHG_booklet_2025.xlsx"),
     # eutl: daily snapshot lives outside data/ in EUTL24/ at project root.
     ("eutl", _PROJECT_ROOT, "EUTL24/operators_yearly_activity_daily.csv"),
+    # eutl_operators: the installation and account holder names that ingest/eu_ets.py
+    # prints beside each installation, from the same snapshot.
+    ("eutl_operators", _PROJECT_ROOT, "EUTL24/operators_daily.csv"),
 ]
 
 # The name each source has in the reports, by manifest key.
@@ -66,6 +69,7 @@ _PUBLIC_NAMES = {
     "goget_tracker": "Global Oil and Gas Extraction Tracker",
     "edgar_jrc": "EDGAR (JRC)",
     "eutl": "EU ETS (EU Transaction Log)",
+    "eutl_operators": "EU ETS installation and account holder names (EU Transaction Log)",
 }
 
 

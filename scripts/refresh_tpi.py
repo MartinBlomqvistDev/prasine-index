@@ -8,8 +8,12 @@ Carbon Performance assessment (date, sector, alignment by year). This script rea
 those pages with the index's own, identified user agent and writes the latest
 assessment of each kind to data/tpi_companies.csv, with the date it was read.
 
+TPI's terms of use require its prior written permission for automated tools that
+access or extract its data, so the script reads nothing unless it is run with
+--permission-granted, once that permission is held.
+
 Usage:
-    python scripts/refresh_tpi.py "Ryanair Holdings plc=ryanair" "BP plc=bp"
+    python scripts/refresh_tpi.py --permission-granted "Ryanair Holdings plc=ryanair" "BP plc=bp"
 """
 
 from __future__ import annotations
@@ -29,6 +33,10 @@ _BASE = "https://www.transitionpathwayinitiative.org/corporates/"
 _HEADERS = {
     "User-Agent": "Mozilla/5.0 (compatible; PrasineIndex/2.0; +https://www.prasineindex.com)",
 }
+_NO_PERMISSION = (
+    "refresh_tpi.py reads nothing without TPI's written permission for automated tools; "
+    "run it with --permission-granted once that permission is held."
+)
 _COLUMNS = [
     "Company Name",
     "Geography",
@@ -234,4 +242,12 @@ def main(pairs: list[str]) -> int:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("companies", nargs="+", help='"Company name=TPI page slug"')
-    sys.exit(main(parser.parse_args().companies))
+    parser.add_argument(
+        "--permission-granted",
+        action="store_true",
+        help="confirm that TPI has given written permission to read its pages with this script",
+    )
+    args = parser.parse_args()
+    if not args.permission_granted:
+        sys.exit(_NO_PERMISSION)
+    sys.exit(main(args.companies))

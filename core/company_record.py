@@ -14,7 +14,7 @@ gives no score.
 
 from __future__ import annotations
 
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from itertools import pairwise
 
 from core.evidence_scope import (
@@ -30,7 +30,44 @@ from ingest.lobby_map import _OBSTRUCTIVE_BANDS, engagement_text
 from ingest.sbti import describe_targets
 from models.evidence import Evidence, EvidenceSource
 
-__all__ = ["render_company_record"]
+__all__ = [
+    "LOBBYMAP_CREDITED",
+    "SBTI_FULL_NAME",
+    "TPI_ATTRIBUTION",
+    "TPI_MQ_ATTRIBUTION",
+    "render_company_record",
+    "tpi_attribution",
+]
+
+# The source credits the data providers ask for. TPI's terms of use
+# (transitionpathwayinitiative.org/use-of-the-centre-s-data, updated November 2026)
+# give the attribution statement and the longer one for Management Quality data.
+TPI_ATTRIBUTION = (
+    "Data sourced from TPI Global Climate Transition Centre at the London School of "
+    "Economics and Political Science"
+)
+TPI_MQ_ATTRIBUTION = f"{TPI_ATTRIBUTION}, provided by LSEG, TPI's Data Partner"
+# InfluenceMap's terms ask that "InfluenceMap.org" be credited as the source of LobbyMap
+# data; the SBTi's ask that the "Science Based Targets initiative" be credited.
+LOBBYMAP_CREDITED = "LobbyMap (InfluenceMap.org)"
+SBTI_FULL_NAME = "Science Based Targets initiative (SBTi)"
+
+
+def tpi_attribution(raw_data: Mapping[str, object]) -> str:
+    """Return the attribution TPI's terms ask for, as a sentence.
+
+    A record with a Management Quality level carries Management Quality data, which
+    takes the longer statement naming LSEG.
+
+    Args:
+        raw_data: The TPI record's raw data, with its "mq_level" when assessed.
+
+    Returns:
+        The attribution statement ending in a full stop.
+    """
+    has_mq = bool(str(raw_data.get("mq_level") or "").strip())
+    return f"{TPI_MQ_ATTRIBUTION if has_mq else TPI_ATTRIBUTION}."
+
 
 # LobbyMap's bands from A+ to B, a score above 75%, which it describes as "broad support
 # for science-aligned policy for delivering the Paris Agreement's goal".
@@ -433,8 +470,12 @@ def _installations(count: int, noun: str = "installation") -> str:
 def _targets(evidence: list[Evidence]) -> str:
     record = _first(evidence, EvidenceSource.SBTI)
     if record is None:
-        return "No SBTi record for this company."
-    return describe_targets(record.raw_data)
+        return f"No {SBTI_FULL_NAME} record for this company."
+    text = describe_targets(record.raw_data)
+    # The register's own name opens the line, with the entry's name in brackets after it.
+    if text.startswith("SBTi ("):
+        return f"{SBTI_FULL_NAME} target register{text.removeprefix('SBTi')}"
+    return text
 
 
 def _investors(evidence: list[Evidence]) -> str:
@@ -473,7 +514,7 @@ def _investors(evidence: list[Evidence]) -> str:
             f"TPI ({raw.get('sector')}): Management Quality Level "
             f"{level.replace('STAR', '*')} "
             f"({raw.get('mq_label')}{highest}{'; ' + mq_dates if mq_dates else ''}); "
-            f"{performance}."
+            f"{performance}. {tpi_attribution(raw)}"
         )
     return " ".join(lines) or "No Climate Action 100+ or TPI assessment."
 
@@ -564,7 +605,7 @@ def render_company_record(evidence: Iterable[Evidence]) -> str:
         "Emissions Commitments of Non-State Entities lists practices that a credible pledge "
         f"rules out (Integrity Matters, 2022, p. 7; {HLEG_URL}). Two of them are checked here: "
         f'"{HLEG_FOSSIL_SUPPLY}" "{HLEG_LOBBYING}" On the first, {fossil_finding}. '
-        f"On the second, {lobbying_finding}.",
+        f"On the second, {lobbying_finding.replace('LobbyMap', LOBBYMAP_CREDITED, 1)}.",
         "",
         _track_record(records),
         "",
