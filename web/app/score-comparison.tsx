@@ -136,11 +136,8 @@ export default function ScoreComparison({
             : `Company scores run from ${lowest} to ${highest} out of 100`}
           , and a higher score means the records go further against the company&apos;s claims.
           The companies below are listed in alphabetical order under each finding, because small
-          differences between scores should not be read as a ranking. Some of the claims that decide a
-          company&apos;s band were scored more than once to test the judge&apos;s consistency;
-          where the runs fall in two bands, the index publishes the lower band. The{' '}
-          <a href="/methodology">methodology</a> gives the runs, names the companies whose claims
-          were not tested and defines each finding.
+          differences between scores should not be read as a ranking. The{' '}
+          <a href="/methodology">methodology</a> defines each finding.
         </p>
       </div>
       <div className={`compare-grid${single ? ' compare-grid-one' : ''}`}>
