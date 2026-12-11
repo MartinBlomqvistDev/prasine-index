@@ -198,6 +198,35 @@ export default function MethodologyPage() {
             means that the public records available do not cover its highest-scoring claim.
           </p>
 
+          <h2 id="repeat-runs">Repeat runs</h2>
+          <p>
+            On 11 December 2026 each of the 49 claims in the published assessments was scored
+            five more times, on the records each assessment used. Since the published scores
+            were made, the model&apos;s instructions and the way the records are set out for it
+            have been revised. These runs test the model as it is used now.
+          </p>
+          <p>
+            A claim counts as stable when at least four of its five runs fall in the same band.
+            This rule was set on 10 December, before any of the runs. Of the 49 claims, 43 met
+            it. In 37 of them, all five runs fell in the same band. The largest difference
+            between two runs of one claim was 27 points.
+          </p>
+          <p>
+            Company bands changed more often than claim bands. A company&apos;s score never
+            falls below the lower bound of the band its highest-scoring claim is in. One claim
+            near a band boundary can therefore move the whole company into the next band. BP,
+            Glencore, IKEA and SSAB were in the same band in all five runs. Enel, H&amp;M,
+            &Oslash;rsted and Ryanair were in two bands. Each of them was in the higher band in
+            three or four of the five runs. In each case the published band is the lower of the
+            two.
+          </p>
+          <p>
+            The scores of all 245 runs are in the{' '}
+            <a href="https://github.com/MartinBlomqvistDev/prasine-index/blob/main/docs/repeat-runs-2026-12-11.md" target="_blank" rel="noopener">repository</a>.
+            In the next version of the method, a claim&apos;s score will be the median of five
+            runs. Its report will list all five.
+          </p>
+
           <h2>Limits</h2>
           <ul>
             <li>
@@ -205,8 +234,9 @@ export default function MethodologyPage() {
               no finding states that a company has broken any law.
             </li>
             <li>
-              A model&apos;s reading can vary between runs. The claims that decide the bands of BP,
-              Glencore and H&amp;M were each scored three more times on the same records.
+              A model&apos;s reading can vary between runs. With the version that made the
+              published scores, the claims that decide the bands of BP, Glencore and H&amp;M were
+              each scored three more times on the same records.
               BP&apos;s two claims, published at 64 and 66, scored 65, 65 and 66, and 67, 67 and
               66; Glencore&apos;s, published at 64, scored 66, 67 and 65. Each stayed in its band.
               H&amp;M&apos;s claim, published at 20, scored 18, 20 and 22; at 22 the company score
@@ -215,9 +245,9 @@ export default function MethodologyPage() {
               62 and 58, and Enel&apos;s at 24, 42, 42 and 43. Before the runs, the first run was
               set as the claim&apos;s score, and it is the one published; in both cases it lies in
               the lower band. Where the runs of a claim that decides a company&apos;s band fall in
-              two bands, the index publishes the lower band, and the report gives the runs. The claims that decide the bands of IKEA, SSAB
-              and &Oslash;rsted were not tested. Small differences between companies should not
-              be read as a ranking.
+              two bands, the index publishes the lower band, and the report gives the runs. The claims that decide
+              the bands of IKEA, SSAB and &Oslash;rsted were not scored again with that version.
+              Small differences between companies should not be read as a ranking.
             </li>
             <li>
               Records describe the past and cover what their sources cover. A gap in a source is

@@ -67,6 +67,15 @@ export default function CorrectionsPage() {
         </p>
 
         <div className="report-body">
+          <h2 id="repeat-runs">11 December 2026: repeat runs</h2>
+          <p>
+            Every claim in the published assessments was scored five more times, on the same
+            records and with the judge&apos;s current instructions. Enel, H&amp;M, &Oslash;rsted
+            and Ryanair were each in two bands; their published bands are the lower ones. No
+            score changed. The <a href="/methodology#repeat-runs">methodology</a> gives the
+            results.
+          </p>
+
           <h2 id="right-of-reply">10 December 2026: right of reply</h2>
           <p>
             Each of the eight companies was sent its assessment on {PUBLISHED_ON}, the day of

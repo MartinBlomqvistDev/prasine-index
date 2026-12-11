@@ -143,12 +143,11 @@ export default function HomePage() {
             </tbody>
           </table>
           <p className="index-note">
-            Scores from a model can vary between runs. Some of the claims that decide a company&apos;s band
-            were scored more than once to test the judge&apos;s consistency; where the runs fall in
-            two bands, the index publishes the lower band. The{' '}
-            <a href="/methodology">methodology</a> gives the runs and names the companies whose
-            claims were not tested. Small differences between
-            companies should not be read as a ranking.
+            Scores from a model can vary between runs. When every claim was scored five more
+            times on 11 December 2026, Enel, H&amp;M, &Oslash;rsted and Ryanair were each in two
+            bands; their published bands are the lower ones. The{' '}
+            <a href="/methodology#repeat-runs">methodology</a> gives the runs. Small differences
+            between companies should not be read as a ranking.
           </p>
           <ScoreComparison reports={published} assessedOn={assessedText} />
         </div>
