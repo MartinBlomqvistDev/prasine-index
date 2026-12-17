@@ -2,7 +2,8 @@ import { readFileSync, existsSync } from 'fs'
 import { join } from 'path'
 import { notFound } from 'next/navigation'
 import { type ParsedReport, type EvidenceItem, type ClaimRow, detailClaimIndex, findingFromString, formatLongDate, parseReport, rangeNumbers, verdictFromScore } from '../../../lib/parse-report'
-import { PUBLISHED_SLUGS, WITHDRAWN, WITHDRAWN_ON, openGraphFor } from '../../../lib/site'
+import { PUBLISHED_SLUGS, SWEDISH_SUMMARIES, WITHDRAWN, WITHDRAWN_ON, openGraphFor } from '../../../lib/site'
+import { RECORDS_NOTE, changesFor } from '../../../lib/changes'
 import { Blocks, aggregateNote, claimCountText, renderInline, renderLinked } from '../../../lib/render'
 
 
@@ -44,8 +45,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!existsSync(path)) return {}
   const r = parseReport(readFileSync(path, 'utf-8'))
   const title = `${r.company}: company assessment | Prasine Index`
+  // A shared link shows the result first, then the key finding up to a word boundary.
+  const lead = `${r.overallScore} / 100, ${findingFromString(r.verdict).label}.`
   const finding = r.keyFinding.replace(/\*\*/g, '')
-  const description = finding.length > 155 ? `${finding.slice(0, 152).trimEnd()}...` : finding
+  const room = 160 - lead.length - 1
+  const cut = finding.length > room ? `${finding.slice(0, finding.lastIndexOf(' ', room - 3)).replace(/[,;:.]$/, '')}...` : finding
+  const description = `${lead} ${cut}`
   return { title, description, alternates: { canonical }, openGraph: openGraphFor(title, description, canonical) }
 }
 
@@ -119,6 +124,12 @@ export default async function ReportPage({ params }: { params: Promise<{ slug: s
 
   const md = readFileSync(reportPath, 'utf-8')
   const r = parseReport(md)
+  const changes = changesFor(slug, r, md)
+  // A summary is written for one score; a new assessment must not keep an old summary.
+  const swedish = SWEDISH_SUMMARIES[slug]
+  if (swedish && swedish.score !== r.overallScore) {
+    throw new Error(`The Swedish summary of ${slug} was written for a score of ${swedish.score}; the report gives ${r.overallScore}`)
+  }
   const agg    = findingFromString(r.verdict)
   const detail = findingFromString(r.detailVerdict)
   // The table previews each claim; mark the one the detailed section covers.
@@ -142,6 +153,11 @@ export default async function ReportPage({ params }: { params: Promise<{ slug: s
           Prasine Index, {r.publishDate && <>assessment of {formatLongDate(r.publishDate)}, </>}{claimCountText(r)}
           {r.traceId && <>, <span style={{ fontFamily: "var(--font-mono), ui-monospace, monospace", fontSize: 11 }}>trace {r.traceId.slice(0, 8)}</span></>}
         </p>
+        {swedish && (
+          <p lang="sv" style={{ fontSize: 15, lineHeight: 1.6, marginTop: '1rem' }}>
+            <strong>På svenska:</strong> {swedish.text}
+          </p>
+        )}
 
         {/* ── Aggregate verdict ── */}
         <div className="report-verdict-line" style={{ marginTop: '1.5rem' }}>
@@ -320,6 +336,18 @@ export default async function ReportPage({ params }: { params: Promise<{ slug: s
               </div>
             </>
           )}
+
+          {/* ── Changes ── */}
+          <h2 id="changes">Changes to this assessment</h2>
+          <ul>
+            {changes.map(c => (
+              <li key={c.date}>
+                <strong>{c.date}:</strong> {c.text}
+                {' '}{c.more.before}<a href={c.more.href}>{c.more.label}</a>{c.more.after}
+              </li>
+            ))}
+          </ul>
+          <p>{RECORDS_NOTE}</p>
 
           {/* ── Sources ── */}
           {sources.length > 0 && (

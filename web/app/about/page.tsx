@@ -1,13 +1,13 @@
-import { openGraphFor } from '../../lib/site'
+import { PUBLISHED_ON, openGraphFor } from '../../lib/site'
 
 export const metadata = {
   title: 'About | Prasine Index',
   description:
-    'Who runs Prasine Index, how an assessment is made, where corrections are listed, how to cite it, and how personal data is handled.',
+    'Who runs Prasine Index, where to download its data, how an assessment is made, where corrections are listed, how to cite it, and how personal data is handled.',
   alternates: { canonical: '/about' },
   openGraph: openGraphFor(
     'About | Prasine Index',
-    'Who runs Prasine Index, how an assessment is made, where corrections are listed, how to cite it, and how personal data is handled.',
+    'Who runs Prasine Index, where to download its data, how an assessment is made, where corrections are listed, how to cite it, and how personal data is handled.',
     '/about',
   ),
 }
@@ -31,8 +31,8 @@ export default function AboutPage() {
       <main className="doc-container" style={{ padding: '48px 24px 96px' }}>
         <h1 className="report-company" style={{ marginBottom: '0.5rem' }}>About Prasine Index</h1>
         <p style={{ color: 'var(--muted)', fontSize: 15, marginBottom: '3rem', lineHeight: 1.6 }}>
-          Who runs Prasine Index, how an assessment is made, where corrections are listed,
-          how to cite it, and how personal data is handled.
+          Who runs Prasine Index, where to download its data, how an assessment is made,
+          where corrections are listed, how to cite it, and how personal data is handled.
         </p>
 
         <div className="report-body">
@@ -48,6 +48,22 @@ export default function AboutPage() {
             <a href="https://www.linkedin.com/in/martin-blomqvist" target="_blank" rel="noopener">Martin Blomqvist</a>{' '}
             pays for the model calls and hosting. He runs a consulting company, Katt &amp; Kod,
             which has had no assignment from any of the companies assessed.
+          </p>
+
+          <h2 id="journalists">For journalists</h2>
+          <p>
+            The scores of every published claim can be downloaded as{' '}
+            <a href="/data/prasine-index.csv">CSV</a> or <a href="/data/prasine-index.json">JSON</a>,
+            one row per claim, with its score and finding and those of the company. A claim is
+            given as the report&apos;s table of claims shows it, shortened where the table shortens
+            it. The claim a report sets out in detail is given in full.
+            The assessments as published on {PUBLISHED_ON} are kept in the repository as{' '}
+            <a href="https://github.com/MartinBlomqvistDev/prasine-index/releases/tag/v2.0.0" target="_blank" rel="noopener">release v2.0.0</a>.
+          </p>
+          <p>
+            Each report lists the changes made to it, with their dates. The reports on SSAB and
+            H&amp;M open with a summary in Swedish. Questions about an assessment are answered by
+            email, at <a href="mailto:cm.blomqvist@gmail.com">cm.blomqvist@gmail.com</a>.
           </p>
 
           <h2>How an assessment is made</h2>

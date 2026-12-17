@@ -304,11 +304,13 @@ Where a company's score is raised to the lower bound of the band of its highest-
 
 Version 1, published in July 2026, has been replaced. Three of its assessments, of Ryanair, Glencore and BP, were withdrawn on 5 November 2026; the [corrections log](https://www.prasineindex.com/corrections) lists what changed. Reports are published to `docs/reports/` as Markdown.
 
+The scores of every published claim can be downloaded from the site as [CSV](https://www.prasineindex.com/data/prasine-index.csv) or [JSON](https://www.prasineindex.com/data/prasine-index.json), one row per claim. The assessments as published on 13 November 2026 are kept as release [v2.0.0](https://github.com/MartinBlomqvistDev/prasine-index/releases/tag/v2.0.0).
+
 ---
 
 ## Public Site
 
-**prasineindex.com**: Next.js 16 (App Router) + React 19, deployed on Vercel, auto-deploying on push to `main`. Source in [web/](web/). Routes: `/` (the index), `/methodology`, `/corrections`, `/about` and `/reports/[slug]`. No database and no server-side data fetching: `web/lib/parse-report.ts` parses `docs/reports/<slug>.md` at build time, so the site shows exactly what the reports say. `PUBLISHED_SLUGS` in `web/lib/site.ts` defines index membership.
+**prasineindex.com**: Next.js 16 (App Router) + React 19, deployed on Vercel, auto-deploying on push to `main`. Source in [web/](web/). Routes: `/` (the index), `/methodology`, `/corrections`, `/about`, `/reports/[slug]`, and the downloads `/data/prasine-index.csv` and `/data/prasine-index.json`, built from the same reports by `web/lib/export.ts`. No database and no server-side data fetching: `web/lib/parse-report.ts` parses `docs/reports/<slug>.md` at build time, so the site shows exactly what the reports say. `PUBLISHED_SLUGS` in `web/lib/site.ts` defines index membership.
 
 **martinblomqvistdev.github.io/prasine-index**: a pointer page to prasineindex.com (`docs/index.html`). `docs/_config.yml` keeps the reports and `docs/data-sources.md` out of GitHub Pages.
 
@@ -482,7 +484,7 @@ prasine-index/
 │   ├── app/reports/[slug]/     # One page per published report
 │   ├── lib/site.ts             # PUBLISHED_SLUGS = index membership
 │   └── lib/parse-report.ts     # Parses docs/reports/*.md at build time
-├── tests/                      # 17 test files
+├── tests/                      # 23 test files
 ├── .env.example
 └── requirements.txt
 ```
