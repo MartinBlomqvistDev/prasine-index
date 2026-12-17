@@ -91,3 +91,26 @@ export const VERSION_1_SCORES: Record<string, number> = {
   'h-m-group': 41,
   'orsted-a-s': 18,
 }
+
+// Summaries in Swedish for the Swedish companies, shown under the company name. Each is
+// written for one company score; the build fails when the report's score differs, so a
+// new assessment cannot keep a summary of the old one.
+export const SWEDISH_SUMMARIES: Record<string, { score: number; text: string }> = {
+  'ssab-ab': {
+    score: 46,
+    text:
+      'SSAB får 46 av 100 (”Not fully supported”) på en skala från 0, där registren stöder påståendet, till 100, där ett officiellt register visar att det är falskt. ' +
+      'Högst poäng av de sju påståendena, 48, fick en mening på SSAB:s webbsida: att hela ståltillverkningen blir ”virtually emission-free” när vätgasen görs med fossilfri el. ' +
+      'SSAB:s egen vägledning stöder själva mekanismen, att vatten är den enda biprodukten när järnmalmen reduceras med vätgas. ' +
+      'Varken vägledningen eller webbsidan anger hur stora utsläpp som blir kvar i hela processen, så formuleringen går inte att kontrollera som den står.',
+  },
+  'h-m-group': {
+    score: 18,
+    text:
+      'H&M får 18 av 100 (”Supported by records”) på en skala från 0, där registren stöder påståendet, till 100, där ett officiellt register visar att det är falskt. ' +
+      'Högst poäng av de sju påståendena, 20, fick uppgifterna om Green Fashion Initiative. ' +
+      'De 24 projekten och den uppskattade utsläppsminskningen för 2025 stämmer med H&M:s års- och hållbarhetsredovisning för samma år, där siffrorna omfattas av en granskning med begränsad säkerhet. ' +
+      'Enligt H&M:s klimatomställningsplan från mars 2024 startade initiativet i januari 2022; på webbsidan står 2023. ' +
+      'När varje påstående bedömdes fem gånger till den 11 december hamnade bolagets poäng tre gånger av fem i nästa band, ”Not covered by public records”.',
+  },
+}
