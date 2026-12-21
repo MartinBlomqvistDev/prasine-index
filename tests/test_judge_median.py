@@ -37,7 +37,7 @@ def _score(value: float) -> GreenwashingScore:
         verdict=verdict_for_score(value),
         reasoning=f"reasoning for {value}",
         confidence=0.7,
-        judge_model_id="claude-opus-5-5",
+        judge_model_id="claude-opus-5-6",
     )
 
 
@@ -66,7 +66,7 @@ class TestJudgedClaim:
             claim_id=str(_CLAIM),
             runs={1: _score(20), 2: _score(44), 3: _score(46)},
             chosen_run=2,
-            judge_model="claude-opus-5-5",
+            judge_model="claude-opus-5-6",
             batch_ids=["msgbatch_x"],
             code_commit="abc",
         )
@@ -79,7 +79,7 @@ class TestJudgedClaim:
             claim_id=str(_CLAIM),
             runs={1: _score(20), 2: _score(44), 3: _score(46)},
             chosen_run=2,
-            judge_model="claude-opus-5-5",
+            judge_model="claude-opus-5-6",
             batch_ids=["msgbatch_x"],
             code_commit="abc",
         )

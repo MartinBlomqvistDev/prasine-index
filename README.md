@@ -277,7 +277,7 @@ python scripts/run_assessment.py --company "Shell plc" \
 
 `--display-name` sets the name the report gives the company when it differs from `--company`.
 
-Defaults: Claude Opus 5.5 judges (`--judge-model claude-opus-5-5`), Claude Sonnet 5.5 writes the report (`--report-model claude-sonnet-5-5`), and Claude Haiku 5.5 extracts the claims and reads the source documents.
+Defaults: Claude Opus 5.6 judges (`--judge-model claude-opus-5-6`), Claude Sonnet 5.5 writes the report (`--report-model claude-sonnet-5-5`), and Claude Haiku 5.5 extracts the claims and reads the source documents.
 
 Writes one report per claim to `docs/reports/<slug>-<n>.md`. The company assessment goes to `docs/reports/<slug>.md`: score, range, finding, claims table and company record, then the detailed assessment of the highest-scoring claim and the data manifest. Dataset hashes go to `docs/reports/<slug>-manifest.json`. The last two files, after the review described under Published Assessments, are the ones published.
 

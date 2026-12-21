@@ -45,7 +45,7 @@ instead of calling the tool; one more attempt is enough to recover from that.
 
 # Models that accept the "default" form of server-side refusal fallback. Haiku
 # 5.5 is deliberately absent: it has no server-side fallback.
-_FALLBACK_MODELS = frozenset({"claude-opus-5-5", "claude-sonnet-5-5"})
+_FALLBACK_MODELS = frozenset({"claude-opus-5-6", "claude-opus-5-5", "claude-sonnet-5-5"})
 
 _FALLBACK_BETA = "server-side-fallback-2026-07-01"
 

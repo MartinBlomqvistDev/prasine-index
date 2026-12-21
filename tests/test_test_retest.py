@@ -214,7 +214,7 @@ def _message(
         "id": "msg_1",
         "type": "message",
         "role": "assistant",
-        "model": "claude-opus-5-5",
+        "model": tr.JUDGE_MODEL,
         "content": content,
         "stop_reason": stop_reason,
         "stop_sequence": None,
@@ -322,7 +322,7 @@ class TestRequestParity:
         assert batch["params"]["output_config"] == {"effort": "high"}
         assert batch["params"]["system"][0]["cache_control"] == {"type": "ephemeral", "ttl": "1h"}
         assert batch["params"]["max_tokens"] == 16000
-        assert batch["params"]["model"] == "claude-opus-5-5"
+        assert batch["params"]["model"] == "claude-opus-5-6"
         assert "thinking" not in batch["params"]
 
     def test_system_prompt_from_a_commit_replaces_only_its_text(self) -> None:
@@ -496,7 +496,7 @@ class TestSubmitGuard:
         path.parent.mkdir(parents=True)
         cost = {
             "batch_id": "msgbatch_pilot",
-            "model": "claude-opus-5-5",
+            "model": tr.JUDGE_MODEL,
             "system_prompt_sha": sha,
             "mean_cost_usd": mean,
             "mean_cost_no_cache_reads_usd": None if mean is None else mean * 1.05,
@@ -650,7 +650,7 @@ class TestCost:
         rows = tr.parse_results(raw, [f"{cid}-r1", f"{cid}-r2"], inputs)
         batch = {
             "batch_id": "b",
-            "model": "claude-opus-5-5",
+            "model": tr.JUDGE_MODEL,
             "system_prompt_sha": "s",
             "max_tokens": 16000,
         }
@@ -678,14 +678,14 @@ class TestCost:
                 claim_id="c",
                 run=n,
                 status="succeeded",
-                served_model="claude-opus-5-5",
+                served_model=tr.JUDGE_MODEL,
                 input_tokens=1000,
                 output_tokens=1000,
                 cache_read_input_tokens=cache_read,
                 cost_usd=0.0,
             )
 
-        batch = {"batch_id": "b", "model": "claude-opus-5-5", "system_prompt_sha": "s"}
+        batch = {"batch_id": "b", "model": tr.JUDGE_MODEL, "system_prompt_sha": "s"}
         cost = tr.pilot_cost([row(1, 0), row(2, 10_000)], {**batch, "max_tokens": 16000})
         repriced = 10_000 * (8 - 0.2) / 1_000_000 * 0.5
         assert cost["max_cost_no_cache_reads_usd"] == pytest.approx(repriced)
@@ -822,7 +822,7 @@ class TestResume:
             "custom_ids": [f"{c}-r{n}" for c in cids for n in (1, 2)],
             "pilot": False,
             "runs": 2,
-            "model": "claude-opus-5-5",
+            "model": tr.JUDGE_MODEL,
             "max_tokens": 16000,
             "system_prompt_source": "the code at HEAD (head123)",
             "system_prompt_sha": "s",
@@ -903,6 +903,6 @@ class TestResume:
 
 
 def test_judge_request_params_is_what_the_live_judge_builds() -> None:
-    params = judge_request_params(INPUTS[3], "claude-opus-5-5", 16000)
+    params = judge_request_params(INPUTS[3], tr.JUDGE_MODEL, 16000)
     assert params["messages"][0]["content"].startswith("# CLAIM UNDER ASSESSMENT")
     assert params["tools"][0]["name"] == "produce_verdict"

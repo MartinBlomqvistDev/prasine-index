@@ -111,7 +111,12 @@ class Prices(BaseModel):
 # input price for the five-minute lifetime and 2 times for one hour;
 # shared/cost-optimization.md, section 2.5, says the Batches API costs 50% of
 # every token in the request, cache reads and writes included.
+# claude-opus-5-6 has the same prices, by the pricing page of the Claude API
+# documentation read on 2026-12-21.
 PRICES: dict[str, Prices] = {
+    "claude-opus-5-6": Prices(
+        input=4.0, output=20.0, cache_read=0.20, cache_write_5m=5.0, cache_write_1h=8.0
+    ),
     "claude-opus-5-5": Prices(
         input=4.0, output=20.0, cache_read=0.20, cache_write_5m=5.0, cache_write_1h=8.0
     ),
