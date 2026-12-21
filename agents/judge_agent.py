@@ -718,6 +718,20 @@ class JudgeAgent:
             llm_model_id=self._model_id,
         )
 
+    def score_from_verdict(self, verdict: dict[str, Any], input: JudgeInput) -> GreenwashingScore:
+        """Build the score from a verdict the model returned outside :py:meth:`run`.
+
+        A batch result goes through the same band rules and caps as a live call.
+
+        Args:
+            verdict: The tool input of the model's response.
+            input: The judge input the request was built from.
+
+        Returns:
+            The validated :py:class:`~models.score.GreenwashingScore`.
+        """
+        return self._build_score(verdict, input)
+
     def _build_score(self, verdict: dict[str, Any], input: JudgeInput) -> GreenwashingScore:
         """Construct a GreenwashingScore from the LLM tool response.
 
