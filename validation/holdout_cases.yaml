@@ -1,0 +1,930 @@
+# Holdout cases for validation/HOLDOUT_PROTOCOL.md.
+#
+# Decided cases from advertising and consumer regulators, 2019 to 2026, in which
+# a company's environmental claim was found misleading (upheld or partly_upheld)
+# or not (not_upheld). None is in ingest/enforcement_records.py.
+#
+# claim_verbatim is copied from the decision page at decision_url, with soft
+# hyphens removed. Where a decision is partly upheld, the quoted claim is from the
+# part the notes name. Where a case went to appeal or objection, outcome is the
+# final outcome on that page. outcome_basis is a one-sentence summary, not a quote.
+#
+# large_company is true for a large corporate group (EU ETS, SBTi or E-PRTR scale,
+# or a national market leader) and false for small and mid-sized firms, public
+# bodies and local operators. It is a judgement made when the list was compiled.
+#
+# Checked on 21 December 2026: every decision_url returned HTTP 200, and every
+# claim_verbatim, case_ref, decision date and company name was found in the page
+# text after HTML entities were decoded and quotes and whitespace normalised.
+
+cases:
+  - id: HO-001
+    regulator: "UK Advertising Standards Authority (ASA)"
+    country: GB
+    case_ref: "A24-1250237"
+    decision_date: 2025-07-09
+    company: "Aramco Overseas Oil Company BV t/a Aramco"
+    sector: oil_and_gas
+    claim_verbatim: "Aramco – Powered by How. Discover our work in ultra-efficient hybrid internal combustion engines and advanced fuels"
+    outcome: not_upheld
+    outcome_basis: "The ASA read 'advanced fuels' next to Formula One imagery as a performance claim, so the ad made no environmental claim that needed qualifying."
+    decision_url: "https://www.asa.org.uk/rulings/aramco-overseas-oil-company-bv-a24-1250237-aramco-overseas-oil-company-bv.html"
+    large_company: true
+    notes: "Google ad (b) of three; the LinkedIn and Instagram ads were also not upheld."
+  - id: HO-002
+    regulator: "UK Advertising Standards Authority (ASA)"
+    country: GB
+    case_ref: "A24-1261852"
+    decision_date: 2025-04-09
+    company: "Barclays Bank plc"
+    sector: banking
+    claim_verbatim: "Our team of experts provide a broad spectrum of strategic advice and financing solutions to clients across the energy value chain. From M&A to capital raises and risk management, we're helping power the transition to a low-carbon future"
+    outcome: not_upheld
+    outcome_basis: "Readers would take the ad as describing one specialist advisory team rather than the bank's overall climate impact, so leaving out Barclays' wider financed emissions did not mislead."
+    decision_url: "https://www.asa.org.uk/rulings/barclays-bank-plc-a24-1261852-barclays-bank-plc.html"
+    large_company: true
+    notes: "Magazine ad headed 'POWERING a more sustainable future'."
+  - id: HO-003
+    regulator: "UK Advertising Standards Authority (ASA)"
+    country: GB
+    case_ref: "A23-1209404"
+    decision_date: 2024-02-21
+    company: "Ford Motor Company Ltd t/a Ford"
+    sector: automotive
+    claim_verbatim: "The ultimate exploration vehicle – Find out more & discover the range of features. Zero-emissions driving. Fast charging. Driver Assistance Tech"
+    outcome: not_upheld
+    outcome_basis: "Set beside other driving features, 'zero-emissions driving' would be understood as tailpipe emissions while driving, not life-cycle emissions."
+    decision_url: "https://www.asa.org.uk/rulings/ford-motor-company-ltd-a23-1209404-ford-motor-company-ltd.html"
+    large_company: true
+    notes: "Contrast with the BMW ruling of the same project (HO-011), where 'Zero Emissions Cars' was upheld."
+  - id: HO-004
+    regulator: "UK Advertising Standards Authority (ASA)"
+    country: GB
+    case_ref: "G21-1126780"
+    decision_date: 2022-06-08
+    company: "J Sainsbury plc t/a Sainsbury's"
+    sector: retail
+    claim_verbatim: "So, by mixing half chickpeas with half the chicken in your curry, your dish will be better for you and better for the planet."
+    outcome: not_upheld
+    outcome_basis: "The ASA accepted that partly replacing meat with pulses lowers a meal's environmental impact and that the comparative claim was clear and substantiated."
+    decision_url: "https://www.asa.org.uk/rulings/j-sainsbury-plc-g21-1126780-j-sainsbury-plc.html"
+    large_company: true
+    notes: "Radio ad (a); the TV ad was also not upheld."
+  - id: HO-005
+    regulator: "UK Advertising Standards Authority (ASA)"
+    country: GB
+    case_ref: "G23-1194336"
+    decision_date: 2023-06-14
+    company: "Severn Trent Water Ltd"
+    sector: water_utility
+    claim_verbatim: "That’s why we’re working towards protecting it, nature and our future by planting a bucket load of trees. One point three million in fact."
+    outcome: not_upheld
+    outcome_basis: "Severn Trent's overall environmental performance did not contradict the ad's impression, so its history of sewage releases was not material information that had to be included."
+    decision_url: "https://www.asa.org.uk/rulings/severn-trent-water-ltd-g23-1194336-severn-trent-water-ltd.html"
+    large_company: true
+    notes: "Tree planting and nature claim rather than an emissions claim."
+  - id: HO-006
+    regulator: "UK Advertising Standards Authority (ASA)"
+    country: GB
+    case_ref: "A25-1288971"
+    decision_date: 2025-10-01
+    company: "Shell Energy UK"
+    sector: energy
+    claim_verbatim: "Discover the progress we’re making together with Baker Hughes to help reduce their emissions and decarbonise their operations in Italy."
+    outcome: not_upheld
+    outcome_basis: "Business readers would see the ad as a case study of work with one client rather than a statement about Shell's own transition, so the basis of the claim was clear."
+    decision_url: "https://www.asa.org.uk/rulings/shell-energy-uk-a25-1288971-shell-energy-uk-ltd.html"
+    large_company: true
+    notes: "Different from the Shell rulings already in ingest/enforcement_records.py."
+  - id: HO-007
+    regulator: "UK Advertising Standards Authority (ASA)"
+    country: GB
+    case_ref: "A25-1278659"
+    decision_date: 2026-05-13
+    company: "Agriculture and Horticulture Development Board t/a AHDB"
+    sector: agriculture
+    claim_verbatim: "British beef not only tastes great, but has a carbon footprint that's half the global average*."
+    outcome: partly_upheld
+    outcome_basis: "The carbon footprint comparison was found misleading and unsubstantiated as presented; the complaints about the grazing imagery were not upheld."
+    decision_url: "https://www.asa.org.uk/rulings/agriculture-and-horticulture-development-board--a25-1278659--agriculture-and-horticulture-development-board.html"
+    large_company: false
+    notes: "Statutory levy board, not a company. The quoted claim is from the part found in breach."
+  - id: HO-008
+    regulator: "UK Advertising Standards Authority (ASA)"
+    country: GB
+    case_ref: "A24-1244509"
+    decision_date: 2024-12-18
+    company: "Lloyds Bank plc"
+    sector: banking
+    claim_verbatim: "reduce our reliance on fossil fuels and putting the weight of our finance into clean and renewable energy. We use 100% renewable energy to power our buildings; We’re aiming to halve our own energy consumption by 2030;"
+    outcome: partly_upheld
+    outcome_basis: "The LinkedIn post omitted that Lloyds still significantly financed high-emitting businesses, which was material; three other ads were not found in breach."
+    decision_url: "https://www.asa.org.uk/rulings/lloyds-bank-plc-a24-1244509-lloyds-bank-plc.html"
+    large_company: true
+    notes: "Quoted text is from ad (d), the part upheld; it continues a caption that opens 'We’re committed to supporting the energy transition, by continuing to'."
+  - id: HO-009
+    regulator: "UK Advertising Standards Authority (ASA)"
+    country: GB
+    case_ref: "G21-1096286"
+    decision_date: 2022-01-26
+    company: "Oatly UK Ltd t/a Oatly"
+    sector: food_and_drink
+    claim_verbatim: "Oatly generates 73% less CO2e vs. milk, calculated from grower to grocer."
+    outcome: partly_upheld
+    outcome_basis: "Consumers would read the claim as covering all Oatly products against all cows' milk, but the evidence covered one oat drink against whole milk; one of five challenged claims was not upheld."
+    decision_url: "https://www.asa.org.uk/rulings/oatly-uk-ltd-g21-1096286-oatly-uk-ltd.html"
+    large_company: true
+    notes: "Quoted claim is issue 1, upheld. Issues 2 to 4 were also upheld, issue 5 not."
+  - id: HO-010
+    regulator: "UK Advertising Standards Authority (ASA)"
+    country: GB
+    case_ref: "A23-1184018"
+    decision_date: 2023-08-30
+    company: "4AIR LLC"
+    sector: aviation_services
+    claim_verbatim: "Eco-Friendly Aviation – Future of Sustainable Aviation"
+    outcome: upheld
+    outcome_basis: "No technology in current aviation could substantiate absolute claims like 'eco-friendly aviation', so the ad overstated what 4AIR's rating could achieve."
+    decision_url: "https://www.asa.org.uk/rulings/4air-llc-a23-1184018-4air-llc.html"
+    large_company: false
+    notes: "Small private aviation sustainability rating firm."
+  - id: HO-011
+    regulator: "UK Advertising Standards Authority (ASA)"
+    country: GB
+    case_ref: "A23-1209400"
+    decision_date: 2024-02-07
+    company: "BMW (UK) Ltd"
+    sector: automotive
+    claim_verbatim: "Zero Emissions Cars – Download Your Brochure Today."
+    outcome: upheld
+    outcome_basis: "The ad did not make clear that 'zero emissions' applied only while driving and not to manufacture or charging."
+    decision_url: "https://www.asa.org.uk/rulings/bmw--uk--ltd-a23-1209400-bmw--uk--ltd.html"
+    large_company: true
+    notes: "Same ASA project as the Ford ruling (HO-003), opposite outcome."
+  - id: HO-012
+    regulator: "UK Advertising Standards Authority (ASA)"
+    country: GB
+    case_ref: "G23-1210353"
+    decision_date: 2023-12-20
+    company: "BrewDog plc"
+    sector: food_and_drink
+    claim_verbatim: "Beer for your Grandchildren. From the World’s First Carbon Negative brewery."
+    outcome: upheld
+    outcome_basis: "The unqualified 'carbon negative' claim gave no basis in the ad, and the ASA found it misleading."
+    decision_url: "https://www.asa.org.uk/rulings/brewdog-plc-g23-1210353-brewdog-plc.html"
+    large_company: false
+    notes: "Mid-sized brewer."
+  - id: HO-013
+    regulator: "UK Advertising Standards Authority (ASA)"
+    country: GB
+    case_ref: "A23-1204534"
+    decision_date: 2023-12-20
+    company: "Equinor ASA"
+    sector: oil_and_gas
+    claim_verbatim: "we’re producing the oil and gas the UK needs now; and will be powering millions more homes with wind, capturing and storing carbon safely"
+    outcome: upheld
+    outcome_basis: "The ad implied wind and carbon capture were a significant share of Equinor's business and omitted how small that share was."
+    decision_url: "https://www.asa.org.uk/rulings/equinor-asa-a23-1204534-equinor-asa.html"
+    large_company: true
+    notes: ""
+  - id: HO-014
+    regulator: "UK Advertising Standards Authority (ASA)"
+    country: GB
+    case_ref: "A22-1174208"
+    decision_date: 2023-04-12
+    company: "Etihad Airways"
+    sector: airline
+    claim_verbatim: "We understand the impact flying has on the environment. That’s why we are taking a louder, bolder approach to sustainable aviation"
+    outcome: upheld
+    outcome_basis: "No current aviation technology could substantiate an absolute claim like 'sustainable aviation', so the ad exaggerated the benefit of flying with Etihad."
+    decision_url: "https://www.asa.org.uk/rulings/etihad-airways-a22-1174208-etihad-airways.html"
+    large_company: true
+    notes: "A second Etihad ruling, A23-1206008, was not included."
+  - id: HO-015
+    regulator: "UK Advertising Standards Authority (ASA)"
+    country: GB
+    case_ref: "A26-1326605"
+    decision_date: 2026-07-15
+    company: "Eurowings GmbH t/a Eurowings"
+    sector: airline
+    claim_verbatim: "Travel climate-consciously by offsetting up to 100% of your carbon emissions per flight"
+    outcome: upheld
+    outcome_basis: "Eurowings had not shown that a specific flight's emissions would be fully offset or the flight's impact reduced."
+    decision_url: "https://www.asa.org.uk/rulings/eurowings-gmbh---a26-1326605-eurowings-gmbh.html"
+    large_company: true
+    notes: "Part of an ASA project on airline offsetting claims, with the Qatar Airways ruling (HO-021)."
+  - id: HO-016
+    regulator: "UK Advertising Standards Authority (ASA)"
+    country: GB
+    case_ref: "A24-1237378"
+    decision_date: 2024-07-17
+    company: "Hurtigruten UK Ltd t/a HX Hurtigruten Expeditions"
+    sector: travel
+    claim_verbatim: "Since 1896, we’ve been the leaders in sustainable expeditions"
+    outcome: upheld
+    outcome_basis: "The absolute 'sustainable' claim was not supported by full life-cycle evidence and its basis was not made clear."
+    decision_url: "https://www.asa.org.uk/rulings/hurtigruten-uk-ltd-a24-1237378-hurtigruten-uk-ltd.html"
+    large_company: false
+    notes: "UK arm of an expedition cruise operator."
+  - id: HO-017
+    regulator: "UK Advertising Standards Authority (ASA)"
+    country: GB
+    case_ref: "G24-1241707"
+    decision_date: 2024-07-10
+    company: "London Luton Airport Ltd t/a Luton Rising"
+    sector: airport
+    claim_verbatim: "If we miss our environmental limits, our expansion will be stopped in its tracks."
+    outcome: upheld
+    outcome_basis: "The environmental limits left out emissions from flights themselves, which readers would expect to be covered, and the ads did not say so."
+    decision_url: "https://www.asa.org.uk/rulings/london-luton-airport-ltd.html"
+    large_company: false
+    notes: "Airport owned by a local authority company."
+  - id: HO-018
+    regulator: "UK Advertising Standards Authority (ASA)"
+    country: GB
+    case_ref: "A24-1247950"
+    decision_date: 2024-09-25
+    company: "Mazda Motors UK Ltd"
+    sector: automotive
+    claim_verbatim: "The Mazda2 Hybrid combines the power of a petrol engine and the efficiency of a battery-powered electric motor. Exciting, efficient and sustainable"
+    outcome: upheld
+    outcome_basis: "The absolute claim 'sustainable' was not supported by life-cycle evidence for a car that runs on petrol."
+    decision_url: "https://www.asa.org.uk/rulings/mazda-motors-uk-ltd-a24-1247950-mazda-motors-uk-ltd.html"
+    large_company: true
+    notes: ""
+  - id: HO-019
+    regulator: "UK Advertising Standards Authority (ASA)"
+    country: GB
+    case_ref: "G23-1206694"
+    decision_date: 2023-10-18
+    company: "Nissan Motor (GB) Ltd"
+    sector: automotive
+    claim_verbatim: "New Nissan Qashqai with e-POWER. A unique electrified experience, unplugged"
+    outcome: upheld
+    outcome_basis: "The TV ads did not make clear that the car needed petrol to power its electric motor and so produced tailpipe emissions."
+    decision_url: "https://www.asa.org.uk/rulings/nissan-motor--gb--ltd-g23-1206694-nissan-motor--gb--ltd.html"
+    large_company: true
+    notes: "On-screen text in the same ad: 'FUELLED BY PETROL DRIVEN BY ELECTRIC'."
+  - id: HO-020
+    regulator: "UK Advertising Standards Authority (ASA)"
+    country: GB
+    case_ref: "A22-1169312"
+    decision_date: 2023-06-07
+    company: "Petroliam Nasional Berhad t/a PETRONAS"
+    sector: oil_and_gas
+    claim_verbatim: "To reduce emissions, grow renewable energy, bring education to more, champion social impact and promote a circular economy, as well as achieve net zero carbon emissions by 2050"
+    outcome: upheld
+    outcome_basis: "The ad suggested Petronas was already acting beyond aspiration and omitted the balance of its current activities and emissions."
+    decision_url: "https://www.asa.org.uk/rulings/petroliam-nasional-berhad-a22-1169312-petroliam-nasional-berhad.html"
+    large_company: true
+    notes: ""
+  - id: HO-021
+    regulator: "UK Advertising Standards Authority (ASA)"
+    country: GB
+    case_ref: "A26-1326610"
+    decision_date: 2026-07-15
+    company: "Qatar Airways Group QCSC t/a Qatar Airways"
+    sector: airline
+    claim_verbatim: "You can also bulk offset the carbon emissions for your past and future flights, supporting your sustainability goals"
+    outcome: upheld
+    outcome_basis: "The evidence showed an offsetting programme existed but not that specific flights' emissions would be fully offset."
+    decision_url: "https://www.asa.org.uk/rulings/qatar-airways-group-qcsc-a26-1326610-qatar-airways-group-qcsc.html"
+    large_company: true
+    notes: ""
+  - id: HO-022
+    regulator: "UK Advertising Standards Authority (ASA)"
+    country: GB
+    case_ref: "A23-1201059"
+    decision_date: 2023-11-29
+    company: "Renault UK Ltd t/a Dacia, Renault"
+    sector: automotive
+    claim_verbatim: "RETHINK HYBRID WE DID. Up to 80% electric driving in the city."
+    outcome: upheld
+    outcome_basis: "The ad omitted what the 80% figure was based on, so consumers could not judge how much the car would run on petrol."
+    decision_url: "https://www.asa.org.uk/rulings/renault-uk-ltd-a23-1201059-renault-uk-ltd.html"
+    large_company: true
+    notes: "A quantified efficiency claim rather than a climate claim in the strict sense."
+  - id: HO-023
+    regulator: "UK Advertising Standards Authority (ASA)"
+    country: GB
+    case_ref: "A23-1185942"
+    decision_date: 2023-06-07
+    company: "Repsol SA"
+    sector: oil_and_gas
+    claim_verbatim: "At Repsol, we are developing biofuels and synthetic fuels to achieve net zero emissions"
+    outcome: upheld
+    outcome_basis: "The ad omitted that net zero was a 2050 goal, so the basis of the claim was unclear; a second issue on the ad's overall impression was also upheld."
+    decision_url: "https://www.asa.org.uk/rulings/repsol-sa-a23-1185942-repsol-sa.html"
+    large_company: true
+    notes: "A second Repsol ruling, A23-1206254, was not included."
+  - id: HO-024
+    regulator: "UK Advertising Standards Authority (ASA)"
+    country: GB
+    case_ref: "G21-1128264"
+    decision_date: 2022-06-08
+    company: "Tesco Stores Ltd t/a Tesco"
+    sector: retail
+    claim_verbatim: "We’ve lowered the price of dozens of Plant Chef products because a little swap is good for your pocket and even better for the planet"
+    outcome: upheld
+    outcome_basis: "Tesco held no life-cycle evidence that Plant Chef products benefited the planet compared with their meat equivalents."
+    decision_url: "https://www.asa.org.uk/rulings/tesco-stores-ltd-g21-1128264-tesco-stores-ltd.html"
+    large_company: true
+    notes: "Press ad (d). Decided the same day as the Sainsbury's ruling (HO-004), opposite outcome."
+  - id: HO-025
+    regulator: "UK Advertising Standards Authority (ASA)"
+    country: GB
+    case_ref: "A21-1118832"
+    decision_date: 2022-04-06
+    company: "TIER Operations Ltd"
+    sector: mobility
+    claim_verbatim: "Be environmentally … friendly. Take a TIER"
+    outcome: upheld
+    outcome_basis: "The absolute claim 'environmentally friendly' for e-scooter hire was not supported by full life-cycle evidence."
+    decision_url: "https://www.asa.org.uk/rulings/tier-operations-ltd-a21-1118832-tier-operations-ltd.html"
+    large_company: false
+    notes: "E-scooter hire operator."
+  - id: HO-026
+    regulator: "UK Advertising Standards Authority (ASA)"
+    country: GB
+    case_ref: "G23-1224417"
+    decision_date: 2024-08-07
+    company: "Virgin Atlantic Airways Ltd t/a Virgin Atlantic"
+    sector: airline
+    claim_verbatim: "to become the world’s first commercial airline to fly transatlantic on 100% sustainable aviation fuel"
+    outcome: upheld
+    outcome_basis: "The unqualified '100% sustainable aviation fuel' claim omitted the fuel's limits in reducing environmental impact."
+    decision_url: "https://www.asa.org.uk/rulings/virgin-atlantic-airways-ltd-g23-1224417-virgin-atlantic-airways-ltd.html"
+    large_company: true
+    notes: ""
+  - id: HO-027
+    regulator: "Reklamombudsmannens opinionsnämnd (RON)"
+    country: SE
+    case_ref: "1904-110"
+    decision_date: 2019-12-11
+    company: "Vattenfall AB"
+    sector: energy
+    claim_verbatim: "Bland annat gör vi så att fler kan producera sin egen el från hållbara energikällor, vårt mål är att det ska gå att leva fossilfritt inom en generation"
+    outcome: not_upheld
+    outcome_basis: "The board found the goal of fossil-free living within a generation was presented as an aim and did not mislead, even though Vattenfall still ran coal plants."
+    decision_url: "https://reklamombudsmannen.org/beslut/enskilt-beslut/?caseid=1904-110"
+    large_company: true
+    notes: "TV ad. The decision records a dissent."
+  - id: HO-028
+    regulator: "Reklamombudsmannens opinionsnämnd (RON)"
+    country: SE
+    case_ref: "1908-164"
+    decision_date: 2019-12-11
+    company: "Vattenfall AB"
+    sector: energy
+    claim_verbatim: "All el du köper av oss i Sverige är fossilfri. Den kommer från sol-, vind-, vatten- och kärnkraft. Det innebär att du enkelt är med och bidrar till ett fossilfritt liv."
+    outcome: not_upheld
+    outcome_basis: "The claim concerned electricity sold to Swedish customers, which was fossil-free, so it did not mislead despite coal plants elsewhere in the group."
+    decision_url: "https://reklamombudsmannen.org/beslut/enskilt-beslut/?caseid=1908-164"
+    large_company: true
+    notes: "Facebook ad."
+  - id: HO-029
+    regulator: "Reklamombudsmannens opinionsnämnd (RON)"
+    country: SE
+    case_ref: "2110-214"
+    decision_date: 2021-11-18
+    company: "Skellefteå Kraft AB"
+    sector: energy
+    claim_verbatim: "Fast elpris – alltid med 100 % förnybar el"
+    outcome: not_upheld
+    outcome_basis: "The board found the renewable electricity claim for the fixed-price contract substantiated."
+    decision_url: "https://reklamombudsmannen.org/beslut/enskilt-beslut/?caseid=2110-214"
+    large_company: true
+    notes: "Municipally owned utility; operates combined heat and power plants."
+  - id: HO-030
+    regulator: "Reklamombudsmannen (RO)"
+    country: SE
+    case_ref: "2308-156"
+    decision_date: 2023-10-11
+    company: "Vattenfall AB"
+    sector: energy
+    claim_verbatim: "Om den energin kommer från en förnybar källa som vind, vatten eller kärnkraft, resulterar det i fossilfri vätgas. En ren energikälla som släpper ut vatten i stället för koldioxid."
+    outcome: not_upheld
+    outcome_basis: "The ombudsman found the ad explained under what conditions hydrogen is fossil-free and did not mislead."
+    decision_url: "https://reklamombudsmannen.org/beslut/enskilt-beslut/?caseid=2308-156"
+    large_company: true
+    notes: "Decided by the ombudsman alone, not the board."
+  - id: HO-031
+    regulator: "Reklamombudsmannens opinionsnämnd (RON)"
+    country: SE
+    case_ref: "2406-81"
+    decision_date: 2024-11-13
+    company: "ICA Sverige AB"
+    sector: retail
+    claim_verbatim: "Miljösmart kork av förnybart material"
+    outcome: not_upheld
+    outcome_basis: "The cap was made from polyethylene produced from renewable raw material, so the claim was substantiated."
+    decision_url: "https://reklamombudsmannen.org/beslut/enskilt-beslut/?caseid=2406-81"
+    large_company: true
+    notes: "Supplier Arla Foods AB. Packaging claim, not a climate claim."
+  - id: HO-032
+    regulator: "Reklamombudsmannens opinionsnämnd (RON)"
+    country: SE
+    case_ref: "2111-243"
+    decision_date: 2022-01-19
+    company: "Vattenfall AB"
+    sector: energy
+    claim_verbatim: "Bli en del av fossilfritt internet med ditt elavtal"
+    outcome: upheld
+    outcome_basis: "Vattenfall had not shown that a consumer's electricity contract affects which electricity powers internet servers."
+    decision_url: "https://reklamombudsmannen.org/beslut/enskilt-beslut/?caseid=2111-243"
+    large_company: true
+    notes: "Advertiser named in the decision as Vattenfall AB Försäljning."
+  - id: HO-033
+    regulator: "Reklamombudsmannens opinionsnämnd (RON)"
+    country: SE
+    case_ref: "2001-07"
+    decision_date: 2020-09-08
+    company: "SJ AB"
+    sector: rail_transport
+    claim_verbatim: "En flygresa mellan Stockholm och Göteborg släpper ut lika mycket koldioxid som 40 000 tågresor på samma sträcka"
+    outcome: upheld
+    outcome_basis: "SJ had not shown that its calculation of train emissions gave a fair overall picture, and the comparison figure was very uncertain."
+    decision_url: "https://reklamombudsmannen.org/beslut/enskilt-beslut/?caseid=2001-07"
+    large_company: true
+    notes: "State-owned rail operator."
+  - id: HO-034
+    regulator: "Reklamombudsmannens opinionsnämnd (RON)"
+    country: SE
+    case_ref: "2208-159"
+    decision_date: 2022-11-23
+    company: "Deutsche Lufthansa AG"
+    sector: airline
+    claim_verbatim: "Gränslösa resor inom vår planets gränser: flyg CO2-neutralt nu för att hjälpa oss att bli koldioxidneutrala till 2050."
+    outcome: upheld
+    outcome_basis: "Nothing in the ad made clear that carbon neutrality relied on offsetting, so consumers could be misled about the flights' climate impact."
+    decision_url: "https://reklamombudsmannen.org/beslut/enskilt-beslut/?caseid=2208-159"
+    large_company: true
+    notes: "Different from the Lufthansa ASA cases in ingest/enforcement_records.py."
+  - id: HO-035
+    regulator: "Reklamombudsmannens opinionsnämnd (RON)"
+    country: SE
+    case_ref: "2209-181"
+    decision_date: 2023-02-08
+    company: "Swedavia AB"
+    sector: airport
+    claim_verbatim: "Nu är vi fossilfria!"
+    outcome: upheld
+    outcome_basis: "At a glance, the headline beside an aircraft could be read as covering the whole airport including flights, not only Swedavia's own operations."
+    decision_url: "https://reklamombudsmannen.org/beslut/enskilt-beslut/?caseid=2209-181"
+    large_company: true
+    notes: "State-owned airport operator. The decision records a dissent."
+  - id: HO-036
+    regulator: "Reklamombudsmannens opinionsnämnd (RON)"
+    country: SE
+    case_ref: "2111-261"
+    decision_date: 2022-03-22
+    company: "PostNord Sverige AB"
+    sector: logistics
+    claim_verbatim: "Snart är vi helt fossilfria. Igen!"
+    outcome: upheld
+    outcome_basis: "The categorical headline suggested the whole business would soon be fossil-free, while the body text was about deliveries."
+    decision_url: "https://reklamombudsmannen.org/beslut/enskilt-beslut/?caseid=2111-261"
+    large_company: true
+    notes: ""
+  - id: HO-037
+    regulator: "Reklamombudsmannens opinionsnämnd (RON)"
+    country: SE
+    case_ref: "2303-49"
+    decision_date: 2023-05-16
+    company: "Norrmejeriers ekonomiska förening"
+    sector: food_and_drink
+    claim_verbatim: "Sveriges mest klimatvänliga mjölk"
+    outcome: upheld
+    outcome_basis: "No evidence was given that the milk was the most climate-friendly in Sweden, and the asterisked comparison did not limit the claim."
+    decision_url: "https://reklamombudsmannen.org/beslut/enskilt-beslut/?caseid=2303-49"
+    large_company: false
+    notes: "Regional dairy cooperative."
+  - id: HO-038
+    regulator: "Reklamombudsmannens opinionsnämnd (RON)"
+    country: SE
+    case_ref: "2602-25"
+    decision_date: 2026-06-16
+    company: "St1 Sverige AB"
+    sector: oil_and_gas
+    claim_verbatim: "Vi producerar faktiskt också mer hållbart flygbränsle"
+    outcome: upheld
+    outcome_basis: "The vague 'more sustainable' claim was unqualified and St1 offered no evidence to support it."
+    decision_url: "https://reklamombudsmannen.org/beslut/enskilt-beslut/?caseid=2602-25"
+    large_company: true
+    notes: "TV ad."
+  - id: HO-039
+    regulator: "Reklamombudsmannens opinionsnämnd (RON)"
+    country: SE
+    case_ref: "2012-278"
+    decision_date: 2021-02-25
+    company: "BMW Northern Europe AB"
+    sector: automotive
+    claim_verbatim: "Världens bästa bilmärke för klimatet"
+    outcome: upheld
+    outcome_basis: "A sustainability index ranking did not show that BMW was the best car brand in the world for the climate."
+    decision_url: "https://reklamombudsmannen.org/beslut/enskilt-beslut/?caseid=2012-278"
+    large_company: true
+    notes: "Complainants included Greenpeace Sverige. A separate complaint about the sender's identity was rejected."
+  - id: HO-040
+    regulator: "Reklamombudsmannens opinionsnämnd (RON)"
+    country: SE
+    case_ref: "2503-35"
+    decision_date: 2025-06-11
+    company: "SJ AB"
+    sector: rail_transport
+    claim_verbatim: "SJ erbjuder hållbara tågresor och är ett av Sveriges grönaste varumärken och en del av lösningen för att klimatmålen ska nås."
+    outcome: upheld
+    outcome_basis: "The unqualified claim of sustainable journeys was vague and not backed by the strong evidence an absolute claim requires."
+    decision_url: "https://reklamombudsmannen.org/beslut/enskilt-beslut/?caseid=2503-35"
+    large_company: true
+    notes: ""
+  - id: HO-041
+    regulator: "Reklamombudsmannens opinionsnämnd (RON)"
+    country: SE
+    case_ref: "2004-107"
+    decision_date: 2020-10-21
+    company: "HKScan Sweden AB"
+    sector: food_and_drink
+    claim_verbatim: "Svenskt kött har ett av världens lägsta klimatavtryck"
+    outcome: partly_upheld
+    outcome_basis: "The figures concerned Swedish meat generally and not the advertiser's meat, so the claim was unsubstantiated; the biodiversity claim was not found misleading."
+    decision_url: "https://reklamombudsmannen.org/beslut/enskilt-beslut/?caseid=2004-107"
+    large_company: true
+    notes: "Advertised brand Scan. The quoted claim is from the part found in breach."
+  - id: HO-042
+    regulator: "Reklamombudsmannen (RO)"
+    country: SE
+    case_ref: "2308-163"
+    decision_date: 2023-10-17
+    company: "NLC Ferry AB"
+    sector: shipping
+    claim_verbatim: "Semestra klimatsmart med Aurora Botnia"
+    outcome: upheld
+    outcome_basis: "The ombudsman found 'climate-smart' misleading for a ferry running on fossil gas."
+    decision_url: "https://reklamombudsmannen.org/beslut/enskilt-beslut/?caseid=2308-163"
+    large_company: false
+    notes: "Trades as Wasaline. Decided by the ombudsman alone."
+  - id: HO-043
+    regulator: "Reclame Code Commissie (RCC)"
+    country: NL
+    case_ref: "2024/00509"
+    decision_date: 2025-01-09
+    company: "Eneco"
+    sector: energy
+    claim_verbatim: "Klimaatneutraal in 2035. We doen het nu."
+    outcome: not_upheld
+    outcome_basis: "The Commission rejected the complaint that the email banner overstated Eneco's progress towards its 2035 climate-neutral target."
+    decision_url: "https://www.reclamecode.nl/uitspraak/?uitspraakId=528443"
+    large_company: true
+    notes: "Email signature banner. Compare the 2023 radio ad (HO-055), first found misleading and then cleared on appeal."
+  - id: HO-044
+    regulator: "Reclame Code Commissie (RCC)"
+    country: NL
+    case_ref: "2021/00188"
+    decision_date: 2021-06-16
+    company: "Arla"
+    sector: food_and_drink
+    claim_verbatim: "Bij Arla is onze biologische zuivel vanaf nu klimaatneutraal door al onze uitstoot te compenseren en steeds verder te verminderen."
+    outcome: not_upheld
+    outcome_basis: "The Commission found that the TV ad explained climate neutrality was reached through offsetting and reduction, so it did not mislead."
+    decision_url: "https://www.reclamecode.nl/uitspraak/?uitspraakId=304912"
+    large_company: true
+    notes: "Later complaints about the same 'klimaatneutraal' claim on packaging and websites were upheld (2021/00472 CVB and HO-058)."
+  - id: HO-045
+    regulator: "Reclame Code Commissie (RCC)"
+    country: NL
+    case_ref: "2021/00002"
+    decision_date: 2021-03-30
+    company: "Shell"
+    sector: oil_and_gas
+    claim_verbatim: "Je CO2-uitstoot compenseren wordt nog makkelijker met compensatieAAN van Shell. Daarmee rij je automatisch CO2-neutraal."
+    outcome: not_upheld
+    outcome_basis: "The Commission rejected the complaint against the 'drive CO2 neutral' offsetting page."
+    decision_url: "https://www.reclamecode.nl/uitspraak/?uitspraakId=295388"
+    large_company: true
+    notes: "Shell's RCC case 2021/00190 is already in ingest/enforcement_records.py and is not repeated."
+  - id: HO-046
+    regulator: "Reclame Code Commissie (RCC)"
+    country: NL
+    case_ref: "2019/00292"
+    decision_date: 2019-07-12
+    company: "Shell"
+    sector: oil_and_gas
+    claim_verbatim: "Vanaf 17 april is CO2-neutraal rijden mogelijk op alle bemande Shell-stations in Nederland."
+    outcome: not_upheld
+    outcome_basis: "The Commission found the page explained that CO2-neutral driving meant offsetting and rejected the complaint."
+    decision_url: "https://www.reclamecode.nl/uitspraak/?uitspraakId=249026"
+    large_company: true
+    notes: "The later appeal ruling on the same campaign went the other way (HO-060)."
+  - id: HO-047
+    regulator: "Reclame Code Commissie (RCC)"
+    country: NL
+    case_ref: "2023/00600"
+    decision_date: 2024-03-05
+    company: "Shell"
+    sector: oil_and_gas
+    claim_verbatim: "Iedereen kent Shell van olie en gas. Intussen werken we op steeds meer plekken in Nederland ook aan schonere energie."
+    outcome: not_upheld
+    outcome_basis: "The ad did not imply Shell invested heavily in clean energy, and Shell showed it worked on cleaner energy at a growing number of sites."
+    decision_url: "https://www.reclamecode.nl/uitspraak/?uitspraakId=473703"
+    large_company: true
+    notes: "Same newspaper ad as HO-063, where a different sentence was found misleading on a different complaint."
+  - id: HO-048
+    regulator: "Reclame Code Commissie (RCC)"
+    country: NL
+    case_ref: "2020/00079"
+    decision_date: 2020-03-11
+    company: "KLM"
+    sector: airline
+    claim_verbatim: "En wist je dat je de CO2 uitstoot van jouw vlucht kunt compenseren? Boek snel op KLM.nl"
+    outcome: not_upheld
+    outcome_basis: "The Commission rejected the complaint that mentioning offsetting in a radio ad was greenwashing."
+    decision_url: "https://www.reclamecode.nl/uitspraak/?uitspraakId=268692"
+    large_company: true
+    notes: "Different from the KLM cases in ingest/enforcement_records.py."
+  - id: HO-049
+    regulator: "Reclame Code Commissie (RCC)"
+    country: NL
+    case_ref: "2022/00542"
+    decision_date: 2023-03-09
+    company: "Vandebron"
+    sector: energy
+    claim_verbatim: "Elektrisch rijden is pas echt groen als je op duurzame energie rijdt. Met Vandebron kun je 100% Groen Laden"
+    outcome: not_upheld
+    outcome_basis: "The Commission did not find '100% Groen Laden' misleading for a supplier of renewable electricity, even though the grid carries a mix."
+    decision_url: "https://www.reclamecode.nl/uitspraak/?uitspraakId=405766"
+    large_company: false
+    notes: "Small renewable electricity supplier."
+  - id: HO-050
+    regulator: "Reclame Code Commissie (RCC)"
+    country: NL
+    case_ref: "2021/00617"
+    decision_date: 2022-05-12
+    company: "Vattenfall"
+    sector: energy
+    claim_verbatim: "En kies voor Groen uit Nederland. Dat is 100% groene stroom van Hollandse bodem."
+    outcome: not_upheld
+    outcome_basis: "The Commission rejected the complaint that the green power claim misled because the grid mixes sources and 'Hollandse' points only to two provinces."
+    decision_url: "https://www.reclamecode.nl/uitspraak/?uitspraakId=355306"
+    large_company: true
+    notes: "Radio ad."
+  - id: HO-051
+    regulator: "College van Beroep, Stichting Reclame Code (CVB)"
+    country: NL
+    case_ref: "2022/00001 - CVB"
+    decision_date: 2022-06-29
+    company: "Neste"
+    sector: oil_and_gas
+    claim_verbatim: "Dat is een fossielvrije diesel voor alle dieselmotoren. Gemaakt van hernieuwbare grondstoffen zoals gebruikt frituurvet. Het levert tot wel 90% CO2-reductie."
+    outcome: not_upheld
+    outcome_basis: "The appeal board upheld the rejection: the renewable diesel and 'up to 90% CO2 reduction' claims were sufficiently substantiated and explained."
+    decision_url: "https://www.reclamecode.nl/uitspraak/?uitspraakId=347276"
+    large_company: true
+    notes: "Appeal confirming a first-instance rejection."
+  - id: HO-052
+    regulator: "Reclame Code Commissie (RCC)"
+    country: NL
+    case_ref: "2023/00257"
+    decision_date: 2023-08-14
+    company: "Bud"
+    sector: food_and_drink
+    claim_verbatim: "We zijn er trots op dat sinds 2019, iedere Bud in Nederland is gebrouwen met 100% hernieuwbare elektriciteit."
+    outcome: not_upheld
+    outcome_basis: "The Commission found the renewable electricity claim for beer brewed for the Dutch market substantiated."
+    decision_url: "https://www.reclamecode.nl/uitspraak/?uitspraakId=445093"
+    large_company: true
+    notes: "Brand of AB InBev."
+  - id: HO-053
+    regulator: "Reclame Code Commissie (RCC)"
+    country: NL
+    case_ref: "2022/00330"
+    decision_date: 2022-08-08
+    company: "Essent"
+    sector: energy
+    claim_verbatim: "Elk huishouden krijgt bij Essent standaard 100% groene stroom. En die is volledig opgewekt met windmolens en zonnepanelen."
+    outcome: not_upheld
+    outcome_basis: "The chair rejected the complaint because Essent supplied wind or solar power to all its customers and the price rise did not show otherwise."
+    decision_url: "https://www.reclamecode.nl/uitspraak/?uitspraakId=385929"
+    large_company: true
+    notes: "Chair's rejection (voorzittersafwijzing)."
+  - id: HO-054
+    regulator: "Reclame Code Commissie (RCC)"
+    country: NL
+    case_ref: "2019/00241"
+    decision_date: 2019-05-28
+    company: "SNP Natuurreizen"
+    sector: travel
+    claim_verbatim: "Met SNP reis je CO2 neutraal"
+    outcome: not_upheld
+    outcome_basis: "The chair rejected the complaint, accepting that SNP offset the CO2 of all bookings as standard."
+    decision_url: "https://www.reclamecode.nl/uitspraak/?uitspraakId=247838"
+    large_company: false
+    notes: "Small tour operator. Chair's rejection (voorzittersafwijzing)."
+  - id: HO-055
+    regulator: "College van Beroep, Stichting Reclame Code (CVB)"
+    country: NL
+    case_ref: "2023/00286 - CVB"
+    decision_date: 2023-11-29
+    company: "Eneco"
+    sector: energy
+    claim_verbatim: "Sneller klimaatneutraal worden? We doen het nu!"
+    outcome: not_upheld
+    outcome_basis: "The appeal board overturned the Commission's finding of breach and rejected the complaint that 'we doen het nu' implied Eneco was already climate neutral."
+    decision_url: "https://www.reclamecode.nl/uitspraak/?uitspraakId=447548"
+    large_company: true
+    notes: "First instance (3 August 2023) had found breach of articles 3.1 and 3.2 CDR; the final outcome is the appeal."
+  - id: HO-056
+    regulator: "Reclame Code Commissie (RCC)"
+    country: NL
+    case_ref: "2020/00521"
+    decision_date: 2021-03-30
+    company: "Neste"
+    sector: oil_and_gas
+    claim_verbatim: "Fossielvrij rijden door heel Nederland. Tank Neste MY Renewable Diesel nu bij 100 stations"
+    outcome: not_upheld
+    outcome_basis: "On objection, the full Commission overturned the chair's finding of breach and rejected the complaint about the 'fossil-free' and 'sustainable' diesel claims."
+    decision_url: "https://www.reclamecode.nl/uitspraak/?uitspraakId=289345"
+    large_company: true
+    notes: "The chair's decision of 21 December 2020 had found breach; the final outcome is the Commission's."
+  - id: HO-057
+    regulator: "Reclame Code Commissie (RCC)"
+    country: NL
+    case_ref: "2026/00499"
+    decision_date: 2026-11-09
+    company: "RWE"
+    sector: energy
+    claim_verbatim: "Het gebruik van biomassa is klimaatneutraal. Bomen en planten nemen tijdens de groei CO2 op. Die CO2 komt weer vrij door verbranding."
+    outcome: upheld
+    outcome_basis: "RWE had not shown that burning biomass is climate neutral, and the claim was found inaccurate under the sustainability advertising code."
+    decision_url: "https://www.reclamecode.nl/uitspraak/?uitspraakId=638623"
+    large_company: true
+    notes: "Recommendation made 'as far as still necessary'."
+  - id: HO-058
+    regulator: "Reclame Code Commissie (RCC)"
+    country: NL
+    case_ref: "2023/00294"
+    decision_date: 2023-12-19
+    company: "Arla"
+    sector: food_and_drink
+    claim_verbatim: "Arla Biologisch is nu klimaatneutraal."
+    outcome: partly_upheld
+    outcome_basis: "Continued 'klimaatneutraal' claims on Arla's and retailers' websites were misleading after the 2022 appeal ruling; the complaint about packaging was not re-examined."
+    decision_url: "https://www.reclamecode.nl/uitspraak/?uitspraakId=447157"
+    large_company: true
+    notes: "Quoted text is from the Albert Heijn product page, one of the parts found in breach."
+  - id: HO-059
+    regulator: "Reclame Code Commissie (RCC)"
+    country: NL
+    case_ref: "2023/00234"
+    decision_date: 2023-08-14
+    company: "Heineken Nederland"
+    sector: food_and_drink
+    claim_verbatim: "Dankzij onze biogas, zonne- en windenergie, is de CO2-uitstoot nu 0"
+    outcome: partly_upheld
+    outcome_basis: "The zero CO2 claim was not shown to be accurate; the rest of the complaint about green energy brewing was rejected."
+    decision_url: "https://www.reclamecode.nl/uitspraak/?uitspraakId=444305"
+    large_company: true
+    notes: "Quoted claim is the part found in breach. No recommendation because Heineken withdrew it."
+  - id: HO-060
+    regulator: "College van Beroep, Stichting Reclame Code (CVB)"
+    country: NL
+    case_ref: "2022/00100 - CVB"
+    decision_date: 2022-10-20
+    company: "Shell"
+    sector: oil_and_gas
+    claim_verbatim: "Al 123.773 rondjes om de wereld gecompenseerd. Sinds april 2019 hebben veel Nederlanders de CO2 gecompenseerd voor de brandstof die zij tankten."
+    outcome: upheld
+    outcome_basis: "Shell had not substantiated its absolute claim that the CO2 was fully compensated, and the appeal board confirmed the finding."
+    decision_url: "https://www.reclamecode.nl/uitspraak/?uitspraakId=365319"
+    large_company: true
+    notes: ""
+  - id: HO-061
+    regulator: "Reclame Code Commissie (RCC)"
+    country: NL
+    case_ref: "2021/00576/A"
+    decision_date: 2022-02-14
+    company: "Shell"
+    sector: oil_and_gas
+    claim_verbatim: "We veranderen, in één van de grootste aanjagers van de energietransitie in Nederland."
+    outcome: upheld
+    outcome_basis: "Calling itself one of the biggest drivers of the energy transition gave a false picture of Shell's current contribution."
+    decision_url: "https://www.reclamecode.nl/uitspraak/?uitspraakId=350673"
+    large_company: true
+    notes: "Radio ad."
+  - id: HO-062
+    regulator: "College van Beroep, Stichting Reclame Code (CVB)"
+    country: NL
+    case_ref: "2023/00346 - CVB"
+    decision_date: 2024-03-06
+    company: "Shell"
+    sector: oil_and_gas
+    claim_verbatim: "Zo ontwikkelen we waterstof voor de streekbussen en vrachtwagens van morgen. Wij veranderen voor een schonere toekomst."
+    outcome: upheld
+    outcome_basis: "The appeal board overturned the rejection: the future ambition was not made concrete and measurable as the sustainability code requires."
+    decision_url: "https://www.reclamecode.nl/uitspraak/?uitspraakId=445810"
+    large_company: true
+    notes: "First instance had rejected the complaint; the final outcome is the appeal."
+  - id: HO-063
+    regulator: "Reclame Code Commissie (RCC)"
+    country: NL
+    case_ref: "2024/00168"
+    decision_date: 2024-07-24
+    company: "Shell"
+    sector: oil_and_gas
+    claim_verbatim: "Hiermee kunnen we de uitstoot van vrachtwagens tot 90% verminderen."
+    outcome: upheld
+    outcome_basis: "The ad did not make clear that 'uitstoot' meant life-cycle emissions rather than tailpipe emissions, so the 90% figure could mislead."
+    decision_url: "https://www.reclamecode.nl/uitspraak/?uitspraakId=481575"
+    large_company: true
+    notes: "Same advertisement as HO-047, different sentence and complaint."
+  - id: HO-064
+    regulator: "Reclame Code Commissie (RCC)"
+    country: NL
+    case_ref: "2023/00159"
+    decision_date: 2023-06-27
+    company: "TUI"
+    sector: travel
+    claim_verbatim: "Fair travel – Groener alternatief voor je vakantie"
+    outcome: upheld
+    outcome_basis: "Sustainability claims for local projects were linked to holidays that include flights, whose impact the projects do not reduce."
+    decision_url: "https://www.reclamecode.nl/uitspraak/?uitspraakId=435863"
+    large_company: true
+    notes: ""
+  - id: HO-065
+    regulator: "Reclame Code Commissie (RCC)"
+    country: NL
+    case_ref: "2023/00446"
+    decision_date: 2023-11-21
+    company: "ING"
+    sector: banking
+    claim_verbatim: "but we also finance billions of euros of green projects and companies around the world."
+    outcome: partly_upheld
+    outcome_basis: "The last part of the sentence about financing green projects was found misleading; the complaints about the rest of the video and the net zero target were rejected."
+    decision_url: "https://www.reclamecode.nl/uitspraak/?uitspraakId=457358"
+    large_company: true
+    notes: "Quoted claim is the part found in breach."
+  - id: HO-066
+    regulator: "Reclame Code Commissie (RCC)"
+    country: NL
+    case_ref: "2020/00136"
+    decision_date: 2020-07-13
+    company: "KLM"
+    sector: airline
+    claim_verbatim: "Door de strenge kwaliteitsrichtlijnen in de luchtvaart worden biobrandstoffen altijd vermengd met conventionele fossiele kerosine tot een maximum van 50%"
+    outcome: upheld
+    outcome_basis: "The blog omitted that the actual share of sustainable fuel used was far below 50%, giving a false impression of KLM's environmental contribution."
+    decision_url: "https://www.reclamecode.nl/uitspraak/?uitspraakId=269836"
+    large_company: true
+    notes: "Blog post on biofuel."
+  - id: HO-067
+    regulator: "Reclame Code Commissie (RCC)"
+    country: NL
+    case_ref: "2025/00470"
+    decision_date: 2025-11-24
+    company: "Eneco"
+    sector: energy
+    claim_verbatim: "Help je mee CO2 te verminderen? Voor twee euro per maand maak je een klimaat bewustere keuze."
+    outcome: upheld
+    outcome_basis: "Buying CO2-compensated gas does not reduce the emissions released on burning, so claims that it cuts CO2 were inaccurate."
+    decision_url: "https://www.reclamecode.nl/uitspraak/?uitspraakId=590678"
+    large_company: true
+    notes: ""
+  - id: HO-068
+    regulator: "Reclame Code Commissie (RCC)"
+    country: NL
+    case_ref: "2025/00295"
+    decision_date: 2025-09-16
+    company: "Corendon"
+    sector: travel
+    claim_verbatim: "Door SAF te kopen, gemaakt van bijvoorbeeld oud frituurvet en landbouwafval, verminder je de CO2-uitstoot van je vlucht aanzienlijk."
+    outcome: upheld
+    outcome_basis: "The sustainable aviation fuel claims were not placed in the right perspective and overstated the benefit to the traveller."
+    decision_url: "https://www.reclamecode.nl/uitspraak/?uitspraakId=573039"
+    large_company: true
+    notes: "Airline and tour operator."
+  - id: HO-069
+    regulator: "Reclame Code Commissie (RCC)"
+    country: NL
+    case_ref: "2019/00656"
+    decision_date: 2019-11-25
+    company: "Vattenfall"
+    sector: energy
+    claim_verbatim: "En altijd al een bedrijf dat energie opwekt uit schone bronnen."
+    outcome: upheld
+    outcome_basis: "The ad stressed clean sources while only part of the energy Vattenfall supplied came from wind, water and sun."
+    decision_url: "https://www.reclamecode.nl/uitspraak/?uitspraakId=259440"
+    large_company: true
+    notes: "TV ad."
+  - id: HO-070
+    regulator: "Reclame Code Commissie (RCC)"
+    country: NL
+    case_ref: "2022/00390"
+    decision_date: 2022-11-08
+    company: "Maastricht Aachen Airport"
+    sector: airport
+    claim_verbatim: "Privévliegtuigen en andere kleine verkeersvliegtuigen kunnen vanaf nu CO2 neutraal tanken op Maastricht Aachen Airport."
+    outcome: partly_upheld
+    outcome_basis: "The chair found the 'CO2 neutral refuelling' claims misleading and rejected the rest of the complaint, without a recommendation because the texts were removed."
+    decision_url: "https://www.reclamecode.nl/uitspraak/?uitspraakId=395609"
+    large_company: false
+    notes: "Regional airport."

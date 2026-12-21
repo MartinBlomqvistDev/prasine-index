@@ -38,6 +38,9 @@ pgvector>=0.3.0
 # Pydantic v2: all agent I/O models
 pydantic>=2.9.0
 
+# YAML: the holdout case list (validation/holdout_cases.yaml)
+pyyaml>=6.0
+
 # ---------------------------------------------------------------------------
 # HTTP client
 # ---------------------------------------------------------------------------

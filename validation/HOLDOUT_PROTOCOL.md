@@ -69,9 +69,10 @@ The result is published whatever it shows.
 
 - The judge model may have read some of these decisions in its training data.
   The run cannot rule that out.
-- Most decisions concern advertising by small and mid-sized companies that
-  appear in few or no registers. The index was built for large companies, so a
-  low agreement rate on small companies would mostly show how little the
-  registers say about them.
+- The company is named as the decision names it, often a national subsidiary
+  or a trading name ("Ford Motor Company Ltd t/a Ford") rather than the group
+  the registers list, and 11 of the 70 cases concern small or mid-sized firms
+  or public bodies. Where the registers match no record to that name, the
+  score can only say that the records hold nothing on the claim.
 - The cases were collected by searching published decisions, so they are not a
   random sample of all environmental claims.
