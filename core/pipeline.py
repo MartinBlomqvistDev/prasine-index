@@ -761,14 +761,36 @@ class Pipeline:
             )
             return []
 
+        return await self._run_claims(extraction_result.claims)
+
+    async def run_claims(self, claims: list[Claim]) -> list[PipelineResult]:
+        """Assess claims that were extracted in an earlier run, skipping Discovery and Extraction.
+
+        Used to score the same claims again on fresh records, so a new version
+        of the index can be compared claim by claim with the one before. Each
+        claim should be a new :py:class:`~models.claim.Claim` that names the
+        earlier one in ``previous_claim_id``.
+
+        Args:
+            claims: The claims, in the order they are to be numbered.
+
+        Returns:
+            One :py:class:`PipelineResult` per claim that completed.
+        """
+        self.last_run_failed_claims = []
+        self.last_run_persist_failures = 0
+        self.last_run_prepared = []
+        return await self._run_claims(claims)
+
+    async def _run_claims(self, claims: list[Claim]) -> list[PipelineResult]:
+        """Run each claim through agents 2 to 7 in turn and record the ones that failed."""
         results: list[PipelineResult] = []
-        for claim in extraction_result.claims:
+        for claim in claims:
             result = await self._run_claim_pipeline(claim)
             if result is not None:
                 results.append(result)
             elif not self._prepared(claim):
                 self.last_run_failed_claims.append((claim.raw_text or "")[:120])
-
         return results
 
     async def run_discovery(self, company: Company) -> list[PipelineResult]:
