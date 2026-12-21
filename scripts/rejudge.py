@@ -6,7 +6,7 @@ scores chosen inputs again, one call at a time, and prints each score with its
 finding, so that a claim near the edge of a band can be checked before it is
 published.
 
-    python scripts/rejudge.py --judge-model claude-opus-5-5 --runs 3 \\
+    python scripts/rejudge.py --judge-model claude-opus-5-6 --runs 3 \\
         logs/judge_inputs/<claim id>.json
 """
 

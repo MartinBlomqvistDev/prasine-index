@@ -4,6 +4,11 @@ Written on 21 December 2026, before any case was run. The commit that adds this
 file is the record of what was decided in advance. Nothing below changes after
 the first case is run; a change would be a new protocol with its own date.
 
+Two things were changed later the same day, still before any case was run. The
+judge became `claude-opus-5-6`, released that day, in place of
+`claude-opus-5-5`, because version 3 of the index moved to it. The limit on
+company names was rewritten once the cases had been collected.
+
 ## Question
 
 When a consumer or advertising regulator has decided whether a company's
@@ -37,7 +42,7 @@ in, because the published index would see them too.
 - The TPI source is off, as in every run made while TPI's licence terms are
   open.
 - Every other source and rule is the code at the commit that runs the cases.
-- The judge is the one version 3 uses: `claude-opus-5-5`, five runs of each
+- The judge is the one version 3 uses: `claude-opus-5-6`, five runs of each
   claim through the Message Batches API, and the run with the median score is
   the claim's score. A run that fails is sent again once; a claim with fewer
   than three scored runs is reported as a failure.
@@ -68,7 +73,8 @@ The result is published whatever it shows.
 ## Known limits
 
 - The judge model may have read some of these decisions in its training data.
-  The run cannot rule that out.
+  The run cannot rule that out. Its training data runs to October 2026, and 69
+  of the 70 decisions are older than that.
 - The company is named as the decision names it, often a national subsidiary
   or a trading name ("Ford Motor Company Ltd t/a Ford") rather than the group
   the registers list, and 11 of the 70 cases concern small or mid-sized firms

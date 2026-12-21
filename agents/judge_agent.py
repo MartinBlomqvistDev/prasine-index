@@ -573,7 +573,7 @@ class JudgeAgent:
         Args:
             client: Configured async Anthropic client.
             model_id: Model identifier. Defaults to ``claude-haiku-5-5`` for
-                cost-efficient development. The pipeline runs ``claude-opus-5-5``
+                cost-efficient development. The pipeline runs ``claude-opus-5-6``
                 (the PipelineConfig default), because the judge's output is
                 published and Opus quality matters for calibration.
             max_tokens: Maximum tokens. Thinking counts toward the limit, so it

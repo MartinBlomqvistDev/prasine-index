@@ -453,7 +453,7 @@ async def run(
     source_url: str,
     claim_text: str | None = None,
     max_claims: int = 7,
-    judge_model: str = "claude-opus-5-5",
+    judge_model: str = "claude-opus-5-6",
     report_model: str = "claude-sonnet-5-5",
     dry_run: bool = False,
     extract_only: bool = False,
@@ -607,8 +607,8 @@ if __name__ == "__main__":
     )
     parser.add_argument(
         "--judge-model",
-        default="claude-opus-5-5",
-        help="Anthropic model ID for the Judge Agent. Default: claude-opus-5-5. "
+        default="claude-opus-5-6",
+        help="Anthropic model ID for the Judge Agent. Default: claude-opus-5-6. "
         "Do not downgrade without running eval; the judge's output is published.",
     )
     parser.add_argument(

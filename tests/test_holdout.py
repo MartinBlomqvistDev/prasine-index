@@ -56,14 +56,14 @@ def _judged(claim_id: uuid.UUID, score: float) -> JudgedClaim:
             verdict=verdict_for_score(v),
             reasoning="r",
             confidence=0.5,
-            judge_model_id="claude-opus-5-5",
+            judge_model_id="claude-opus-5-6",
         )
 
     return JudgedClaim(
         claim_id=str(claim_id),
         runs={1: s(score), 2: s(score), 3: s(score)},
         chosen_run=1,
-        judge_model="claude-opus-5-5",
+        judge_model="claude-opus-5-6",
         batch_ids=["b"],
         code_commit="c",
     )
