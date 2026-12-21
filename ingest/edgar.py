@@ -196,6 +196,16 @@ async def _ensure_loaded() -> tuple[
     return _totals_cache or {}, _sector_cache or {}
 
 
+async def preload() -> None:
+    """Load the EDGAR workbook before a run.
+
+    Loading it takes long enough that, done inside the first claim's
+    verification, it can push the other sources of that claim past their time
+    limit.
+    """
+    await _ensure_loaded()
+
+
 def _resolve_country(company_country: str, claim_text: str) -> str | None:
     """Resolve company country to the EDGAR country name (lower-cased)."""
     if company_country:
