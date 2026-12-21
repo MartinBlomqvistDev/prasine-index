@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import json
 import os
 import re
 import sys
@@ -56,7 +57,7 @@ from core.database import get_session, init_db, teardown_db  # noqa: E402
 from core.judge_median import JudgedClaim, judge_trace  # noqa: E402
 from core.model_requests import usage_summary  # noqa: E402
 from core.pipeline import Pipeline, PipelineConfig, PipelineResult  # noqa: E402
-from models.claim import source_type_for_url  # noqa: E402
+from models.claim import Claim, ClaimStatus, source_type_for_url  # noqa: E402
 from models.company_score import CompanyScore  # noqa: E402
 from models.score import finding_label  # noqa: E402
 
@@ -400,6 +401,52 @@ async def _finish(
         await teardown_db()
 
 
+def _repeat_claims(manifest_path: Path, slug: str, company_id: uuid.UUID) -> list[Claim]:
+    """Return new claims that repeat the published claims of one company, in their order.
+
+    The claim manifest (scripts/test_retest.py manifest) matches every published
+    claim to the judge input it was scored from. Each repeat keeps the earlier
+    claim's text, source and category and names it in ``previous_claim_id``.
+
+    Args:
+        manifest_path: The claim manifest.
+        slug: The company's report slug.
+        company_id: The company's id, which every repeated claim must carry.
+
+    Returns:
+        The new claims, numbered as the published ones.
+    """
+    entries = json.loads(manifest_path.read_text(encoding="utf-8"))["entries"]
+    chosen = sorted(
+        (e for e in entries if e["company_slug"] == slug), key=lambda e: e["claim_number"]
+    )
+    if not chosen:
+        raise SystemExit(f"No published claims for {slug} in {manifest_path}")
+    claims: list[Claim] = []
+    for entry in chosen:
+        saved = JudgeInput.model_validate_json(
+            Path(entry["input_path"]).read_text(encoding="utf-8")
+        ).claim
+        if saved.company_id != company_id:
+            raise SystemExit(f"Claim {saved.id} belongs to another company id")
+        claims.append(
+            Claim(
+                company_id=company_id,
+                source_url=saved.source_url,
+                source_type=saved.source_type,
+                raw_text=saved.raw_text,
+                normalised_text=saved.normalised_text,
+                claim_category=saved.claim_category,
+                page_reference=saved.page_reference,
+                publication_date=saved.publication_date,
+                status=ClaimStatus.DETECTED,
+                is_repeat=True,
+                previous_claim_id=saved.id,
+            )
+        )
+    return claims
+
+
 async def run(
     company_name: str,
     source_url: str,
@@ -413,6 +460,7 @@ async def run(
     stage: str = "live",
     inputs_dir: Path | None = None,
     skip_sources: frozenset[str] = frozenset(),
+    repeat_from: Path | None = None,
 ) -> None:
     if stage == "finish":
         if inputs_dir is None:
@@ -477,7 +525,11 @@ async def run(
     )
 
     try:
-        if claim_text:
+        if repeat_from is not None:
+            claims = _repeat_claims(repeat_from, _slug(company_name), company_id)
+            print(f"Repeating {len(claims)} published claims from {repeat_from}")
+            results = await pipeline.run_claims(claims)
+        elif claim_text:
             print(f"Using provided claim text ({len(claim_text)} chars)")
             extraction_input = ExtractionInput(
                 trace_id=uuid.uuid4(),
@@ -608,6 +660,13 @@ if __name__ == "__main__":
         default=[],
         help="A verification node to leave out, such as fetch_tpi. May be repeated.",
     )
+    parser.add_argument(
+        "--repeat-from",
+        type=Path,
+        default=None,
+        help="Claim manifest from scripts/test_retest.py manifest: assess the company's "
+        "published claims again instead of extracting new ones.",
+    )
     args = parser.parse_args()
 
     if args.local_copy:
@@ -634,5 +693,6 @@ if __name__ == "__main__":
             stage=args.stage,
             inputs_dir=args.inputs_dir,
             skip_sources=frozenset(args.skip_source),
+            repeat_from=args.repeat_from,
         )
     )

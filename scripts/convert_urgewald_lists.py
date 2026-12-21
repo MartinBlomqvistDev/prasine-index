@@ -43,13 +43,16 @@ def _number(value: Any) -> float | None:
 def _rows(path: Path, sheet: str, sub_headers: bool) -> tuple[list[str], list[list[Any]]]:
     """Return a sheet's column names and its data rows.
 
-    Both lists put the names on row four. GOGEL adds a row of sub-headers under
-    grouped columns before its row of units; GCEL goes straight to the units.
+    Both lists put the names on row four. GOGEL 2025 adds a row of sub-headers
+    under grouped columns before its row of units; GCEL and GOGEL 2026 go
+    straight to the units, which start with "in".
     """
     workbook = openpyxl.load_workbook(path, read_only=True, data_only=True)
     worksheet = workbook[sheet]
     rows = list(worksheet.iter_rows(values_only=True))
     header = rows[_HEADER_ROW - 1]
+    if sub_headers and any(_cell(c).lower().startswith("in ") for c in rows[_HEADER_ROW]):
+        sub_headers = False
     below = rows[_HEADER_ROW] if sub_headers else [None] * len(header)
     names = [
         _cell(sub) or _cell(top) or f"column {index}"
@@ -159,6 +162,10 @@ def convert_gogel(path: Path) -> int:
         "gas_power": _column(names, "Gas-Fired Power Capacity Expansion"),
     }
     edition = _edition(path, r"GOGEL \d{4}")
+    year = re.search(r"\b(20\d\d)\b", names[col["production"]])
+    production_label = (
+        f"hydrocarbons production in {year.group(1) if year else 'the reporting year'}"
+    )
     out = _DATA / "gogel_companies.csv"
     written = 0
     with out.open("w", encoding="utf-8", newline="") as handle:
@@ -177,7 +184,7 @@ def convert_gogel(path: Path) -> int:
             gas_power = _number(row[col["gas_power"]])
             details = [f"{edition}"]
             if production:
-                details.append(f"hydrocarbons production in 2024 {production:,.1f} mmboe")
+                details.append(f"{production_label} {production:,.1f} mmboe")
             if development:
                 details.append(
                     f"resources under development and field evaluation {development:,.1f} mmboe"
