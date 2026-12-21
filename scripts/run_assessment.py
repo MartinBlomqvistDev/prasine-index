@@ -248,6 +248,7 @@ def _write_outputs(
     company_id: uuid.UUID,
     results: list[PipelineResult],
     pipeline: Pipeline,
+    not_counted: frozenset[int] = frozenset(),
 ) -> None:
     """Write each claim's report, the canonical company report and the data manifest.
 
@@ -257,6 +258,9 @@ def _write_outputs(
         company_id: The company's id.
         results: The claims' results, in the order they are numbered.
         pipeline: The pipeline that ran, for its failure counts.
+        not_counted: Numbers of claims that get a report of their own but stay out
+            of the company's score and table, such as a claim that rests on a
+            misprint in the source.
     """
     _REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     slug = _slug(company_name)
@@ -281,6 +285,9 @@ def _write_outputs(
         print(f"{'-' * 60}\n")
 
     # Aggregate all claims into a company-level score.
+    if not_counted - set(range(1, len(results) + 1)):
+        raise SystemExit(f"--not-counted names a claim outside 1 to {len(results)}")
+    results = [r for i, r in enumerate(results, start=1) if i not in not_counted]
     company_score = aggregate_claim_scores(company_name, company_id, results)
     n = company_score.claim_count - company_score.pledges_counted_once
     print(f"\n{'=' * 60}")
@@ -348,6 +355,7 @@ async def _finish(
     report_model: str,
     inputs_dir: Path,
     skip_sources: frozenset[str],
+    not_counted: frozenset[int] = frozenset(),
 ) -> None:
     """Write the reports of a prepared run from the median runs scripts/judge_batch.py chose.
 
@@ -357,6 +365,7 @@ async def _finish(
         report_model: The report model.
         inputs_dir: The folder the prepare stage saved its inputs to.
         skip_sources: The sources the prepare stage left out, for the record.
+        not_counted: Numbers of claims to leave out of the company's score.
     """
     order = (inputs_dir / _ORDER_FILE).read_text(encoding="utf-8").split()
     judged: list[tuple[JudgeInput, JudgedClaim]] = []
@@ -396,7 +405,9 @@ async def _finish(
         if not results:
             print("Every report failed.")
             return
-        _write_outputs(company_name, display_name, company_id, results, pipeline)
+        if not_counted and len(results) != len(order):
+            raise SystemExit("--not-counted needs every claim of the run to have a report")
+        _write_outputs(company_name, display_name, company_id, results, pipeline, not_counted)
     finally:
         await pipeline.aclose()
         await teardown_db()
@@ -462,11 +473,14 @@ async def run(
     inputs_dir: Path | None = None,
     skip_sources: frozenset[str] = frozenset(),
     repeat_from: Path | None = None,
+    not_counted: frozenset[int] = frozenset(),
 ) -> None:
     if stage == "finish":
         if inputs_dir is None:
             raise SystemExit("--stage finish needs --inputs-dir")
-        await _finish(company_name, display_name, report_model, inputs_dir, skip_sources)
+        await _finish(
+            company_name, display_name, report_model, inputs_dir, skip_sources, not_counted
+        )
         return
     if stage == "prepare":
         if inputs_dir is None:
@@ -669,6 +683,14 @@ if __name__ == "__main__":
         help="Claim manifest from scripts/test_retest.py manifest: assess the company's "
         "published claims again instead of extracting new ones.",
     )
+    parser.add_argument(
+        "--not-counted",
+        type=int,
+        action="append",
+        default=[],
+        help="With --stage finish: number of a claim to leave out of the company's score and "
+        "table. It still gets its own report. May be repeated.",
+    )
     args = parser.parse_args()
 
     if args.local_copy:
@@ -696,5 +718,6 @@ if __name__ == "__main__":
             inputs_dir=args.inputs_dir,
             skip_sources=frozenset(args.skip_source),
             repeat_from=args.repeat_from,
+            not_counted=frozenset(args.not_counted),
         )
     )
