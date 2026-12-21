@@ -550,6 +550,12 @@ class PipelineConfig(BaseModel):
             Set False in eval runs to avoid polluting the trace log.
         persist_claims: Whether to write Claim rows to the database.
             Set False in eval runs.
+        skip_sources: Verification fetch nodes to leave out, such as
+            ``fetch_tpi`` while a source's terms are being settled.
+        stop_before_judge: Save each claim's judge input and stop there. The
+            judge then scores the saved inputs through the Message Batches API
+            (scripts/judge_batch.py), and :py:meth:`Pipeline.finish_claim`
+            writes each report from the chosen score.
     """
 
     model_config = ConfigDict(from_attributes=True)
@@ -564,6 +570,16 @@ class PipelineConfig(BaseModel):
         description=(
             "The name the report gives the company, when it differs from the registered "
             "name the data sources are matched on."
+        ),
+    )
+    skip_sources: frozenset[str] = Field(
+        default=frozenset(),
+        description="Verification fetch nodes to leave out, such as fetch_tpi.",
+    )
+    stop_before_judge: bool = Field(
+        default=False,
+        description=(
+            "Save each claim's judge input to PRASINE_JUDGE_INPUTS and stop before the judge."
         ),
     )
 
@@ -649,6 +665,10 @@ class Pipeline:
             http_client: Shared httpx client. Created internally if not provided.
         """
         self._config = config or PipelineConfig()
+        if self._config.stop_before_judge and not os.environ.get("PRASINE_JUDGE_INPUTS"):
+            raise ValueError(
+                "stop_before_judge needs PRASINE_JUDGE_INPUTS, the folder the judge inputs go to"
+            )
         self._owns_anthropic = anthropic_client is None
         self._owns_http = http_client is None
 
@@ -657,6 +677,8 @@ class Pipeline:
         # incomplete claims and partial audit trails in the published output.
         self.last_run_failed_claims: list[str] = []
         self.last_run_persist_failures: int = 0
+        # Claims whose judge input was saved when stop_before_judge is set.
+        self.last_run_prepared: list[JudgeInput] = []
 
         self._anthropic_client = anthropic_client or anthropic.AsyncAnthropic()
         self._http_client = http_client or httpx.AsyncClient(
@@ -669,7 +691,9 @@ class Pipeline:
             model_id=self._config.extraction_model,
         )
         self._context_agent = ContextAgent()
-        self._verification_agent = VerificationAgent(client=self._anthropic_client)
+        self._verification_agent = VerificationAgent(
+            client=self._anthropic_client, skip=self._config.skip_sources
+        )
         self._lobbying_agent = LobbyingAgent()
         self._judge_agent = JudgeAgent(
             client=self._anthropic_client,
@@ -714,6 +738,7 @@ class Pipeline:
         """
         self.last_run_failed_claims = []
         self.last_run_persist_failures = 0
+        self.last_run_prepared = []
 
         logger.info(
             "Pipeline starting from document",
@@ -741,7 +766,7 @@ class Pipeline:
             result = await self._run_claim_pipeline(claim)
             if result is not None:
                 results.append(result)
-            else:
+            elif not self._prepared(claim):
                 self.last_run_failed_claims.append((claim.raw_text or "")[:120])
 
         return results
@@ -803,6 +828,7 @@ class Pipeline:
         """
         self.last_run_failed_claims = []
         self.last_run_persist_failures = 0
+        self.last_run_prepared = []
 
         # --- Phase 1: fetch all pages (cheap; Playwright fallback for SPAs) ---
         logger.info(
@@ -872,7 +898,7 @@ class Pipeline:
             result = await self._run_claim_pipeline(claim)
             if result is not None:
                 all_results.append(result)
-            else:
+            elif not self._prepared(claim):
                 self.last_run_failed_claims.append((claim.raw_text or "")[:120])
 
         if self.last_run_failed_claims:
@@ -999,83 +1025,12 @@ class Pipeline:
                 lobbying=lobbying_result.record,
             )
             _save_judge_input(judge_input)
+            if self._config.stop_before_judge:
+                self.last_run_prepared.append(judge_input)
+                return None
             judge_result = await self._judge_agent.run(judge_input)
             traces.append(judge_result.trace)
-            await self._persist_trace(judge_result.trace)
-            await self._persist_score(judge_result.score)
-            await self._transition_claim_status(
-                claim=claim,
-                to_status=ClaimStatus.SCORED,
-                transitioned_by=AgentName.JUDGE.value,
-            )
-
-            # Step 5: Report
-            report_context = context_result.context
-            shown = verification_result
-            shown_score = judge_result.score
-            if self._config.display_name and report_context.company.name:
-                shown_score = judge_result.score.model_copy(
-                    update={
-                        "reasoning": relabel(
-                            judge_result.score.reasoning,
-                            report_context.company.name,
-                            self._config.display_name,
-                        )
-                    }
-                )
-            if self._config.display_name:
-                shown = verification_result.model_copy(
-                    update={
-                        "evidence": as_displayed(
-                            verification_result.evidence,
-                            report_context.company.name,
-                            self._config.display_name,
-                        )
-                    }
-                )
-                report_context = report_context.model_copy(
-                    update={
-                        "company": report_context.company.model_copy(
-                            update={"name": self._config.display_name}
-                        )
-                    }
-                )
-            report_result = await self._report_agent.run(
-                ReportInput(
-                    claim=claim,
-                    context=report_context,
-                    verification=shown,
-                    lobbying=lobbying_result.record,
-                    score=shown_score,
-                )
-            )
-            traces.append(report_result.trace)
-            await self._persist_trace(report_result.trace)
-            await self._persist_report(claim, report_result.report_markdown)
-            await self._transition_claim_status(
-                claim=claim,
-                to_status=ClaimStatus.PUBLISHED,
-                transitioned_by=AgentName.REPORT.value,
-            )
-
-            logger.info(
-                f"Pipeline complete for claim {claim.id}: "
-                f"{judge_result.score.verdict.value} (score={judge_result.score.score:.1f})",
-                extra={
-                    "operation": "pipeline_complete",
-                    "verdict": judge_result.score.verdict.value,
-                    "score": judge_result.score.score,
-                },
-            )
-
-            return PipelineResult(
-                claim=claim,
-                score=judge_result.score,
-                report_markdown=report_result.report_markdown,
-                traces=traces,
-                evidence=shown.evidence,
-                assessed_on=verification_result.verified_at.date(),
-            )
+            return await self._finish(judge_input, judge_result.score, judge_result.trace, traces)
 
         except Exception as exc:
             logger.error(
@@ -1111,6 +1066,136 @@ class Pipeline:
                     transitioned_by=type(exc).__name__,
                 )
             return None
+
+    def _prepared(self, claim: Claim) -> bool:
+        """Whether the claim stopped before the judge on purpose, with its input saved."""
+        return any(saved.claim.id == claim.id for saved in self.last_run_prepared)
+
+    async def finish_claim(
+        self, judge_input: JudgeInput, score: GreenwashingScore, judge_trace: AgentTrace
+    ) -> PipelineResult | None:
+        """Write the report for a claim whose score was chosen outside the live judge.
+
+        The second half of a run with ``stop_before_judge``: the claim, its
+        context and its records come from the saved judge input, and the score
+        from scripts/judge_batch.py, which scores each input several times
+        through the Message Batches API and keeps the run with the median score.
+
+        Args:
+            judge_input: The saved judge input.
+            score: The chosen score.
+            judge_trace: A trace of the batch judging, recorded with the claim.
+
+        Returns:
+            The claim's :py:class:`PipelineResult`, or None if the report step fails.
+        """
+        try:
+            return await self._finish(judge_input, score, judge_trace, [])
+        except Exception as exc:
+            logger.error(
+                f"Report failed for claim {judge_input.claim.id}: {exc}",
+                exc_info=True,
+                extra={"operation": "finish_failed", "error_type": type(exc).__name__},
+            )
+            self.last_run_failed_claims.append((judge_input.claim.raw_text or "")[:120])
+            return None
+
+    async def _finish(
+        self,
+        judge_input: JudgeInput,
+        score: GreenwashingScore,
+        judge_trace: AgentTrace,
+        traces: list[AgentTrace],
+    ) -> PipelineResult:
+        """Persist the judge's score, write the report and return the claim's result.
+
+        Shared by the live run, where the judge has just scored the claim, and by
+        :py:meth:`finish_claim`, where the score was chosen from batch runs.
+
+        Args:
+            judge_input: What the judge scored.
+            score: The score the report states.
+            judge_trace: The judge step's trace.
+            traces: The traces of the steps before, to which the report's is added.
+
+        Returns:
+            The claim's :py:class:`PipelineResult`.
+        """
+        await self._persist_trace(judge_trace)
+        await self._persist_score(score)
+        await self._transition_claim_status(
+            claim=judge_input.claim,
+            to_status=ClaimStatus.SCORED,
+            transitioned_by=AgentName.JUDGE.value,
+        )
+
+        # Step 5: Report
+        report_context = judge_input.context
+        shown = judge_input.verification
+        shown_score = score
+        if self._config.display_name and report_context.company.name:
+            shown_score = score.model_copy(
+                update={
+                    "reasoning": relabel(
+                        score.reasoning,
+                        report_context.company.name,
+                        self._config.display_name,
+                    )
+                }
+            )
+        if self._config.display_name:
+            shown = judge_input.verification.model_copy(
+                update={
+                    "evidence": as_displayed(
+                        judge_input.verification.evidence,
+                        report_context.company.name,
+                        self._config.display_name,
+                    )
+                }
+            )
+            report_context = report_context.model_copy(
+                update={
+                    "company": report_context.company.model_copy(
+                        update={"name": self._config.display_name}
+                    )
+                }
+            )
+        report_result = await self._report_agent.run(
+            ReportInput(
+                claim=judge_input.claim,
+                context=report_context,
+                verification=shown,
+                lobbying=judge_input.lobbying,
+                score=shown_score,
+            )
+        )
+        traces.append(report_result.trace)
+        await self._persist_trace(report_result.trace)
+        await self._persist_report(judge_input.claim, report_result.report_markdown)
+        await self._transition_claim_status(
+            claim=judge_input.claim,
+            to_status=ClaimStatus.PUBLISHED,
+            transitioned_by=AgentName.REPORT.value,
+        )
+
+        logger.info(
+            f"Pipeline complete for claim {judge_input.claim.id}: "
+            f"{score.verdict.value} (score={score.score:.1f})",
+            extra={
+                "operation": "pipeline_complete",
+                "verdict": score.verdict.value,
+                "score": score.score,
+            },
+        )
+
+        return PipelineResult(
+            claim=judge_input.claim,
+            score=score,
+            report_markdown=report_result.report_markdown,
+            traces=traces,
+            evidence=shown.evidence,
+            assessed_on=judge_input.verification.verified_at.date(),
+        )
 
     async def _fetch_and_populate(self, extraction_input: ExtractionInput) -> ExtractionInput:
         """Fetch source_url and return a new ExtractionInput with raw_content populated.

@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import os
 import re
 import sys
 import uuid
@@ -47,10 +48,12 @@ load_dotenv()
 from sqlalchemy import text  # noqa: E402
 
 from agents.extraction_agent import ExtractionInput  # noqa: E402
+from agents.judge_agent import JudgeInput  # noqa: E402
 from core.aggregate import aggregate_claim_scores  # noqa: E402
 from core.company_record import render_company_record  # noqa: E402
 from core.data_manifest import build_manifest, manifest_to_markdown  # noqa: E402
 from core.database import get_session, init_db, teardown_db  # noqa: E402
+from core.judge_median import JudgedClaim, judge_trace  # noqa: E402
 from core.model_requests import usage_summary  # noqa: E402
 from core.pipeline import Pipeline, PipelineConfig, PipelineResult  # noqa: E402
 from models.claim import source_type_for_url  # noqa: E402
@@ -237,6 +240,166 @@ async def _ensure_company(company_name: str, company_id: uuid.UUID) -> None:
         await session.commit()
 
 
+def _write_outputs(
+    company_name: str,
+    display_name: str | None,
+    company_id: uuid.UUID,
+    results: list[PipelineResult],
+    pipeline: Pipeline,
+) -> None:
+    """Write each claim's report, the canonical company report and the data manifest.
+
+    Args:
+        company_name: The registered name, which names the files.
+        display_name: The name the report gives the company, when it differs.
+        company_id: The company's id.
+        results: The claims' results, in the order they are numbered.
+        pipeline: The pipeline that ran, for its failure counts.
+    """
+    _REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+    slug = _slug(company_name)
+
+    # Files from an earlier run with more claims would sit beside this run's under
+    # the same names, so they are removed first.
+    for old in _REPORTS_DIR.glob(f"{slug}-*.md"):
+        number = old.stem.removeprefix(f"{slug}-")
+        if number.isdigit() and int(number) > len(results):
+            old.unlink()
+
+    # Print per-claim verdicts; write each to its own numbered file.
+    for i, r in enumerate(results, start=1):
+        out_path = _REPORTS_DIR / f"{slug}-{i}.md"
+        out_path.write_text(r.report_markdown or "No report generated.", encoding="utf-8")
+        print(f"\n{'-' * 60}")
+        print(f"Claim {i}/{len(results)} -- {company_name}")
+        print(f"  Verdict : {r.score.verdict.value}")
+        print(f"  Score   : {r.score.score:.0f}/100")
+        print(f"  Text    : {(r.claim.raw_text or '')[:120]}")
+        print(f"  Report  : {out_path}")
+        print(f"{'-' * 60}\n")
+
+    # Aggregate all claims into a company-level score.
+    company_score = aggregate_claim_scores(company_name, company_id, results)
+    n = company_score.claim_count - company_score.pledges_counted_once
+    print(f"\n{'=' * 60}")
+    print(f"Company Assessment -- {company_name}")
+    print(f"  Overall score : {company_score.score:.0f}/100  {_aggregate_label(n)}")
+    print(f"  Score range   : {company_score.score_low:.0f}-{company_score.score_high:.0f}")
+    print(f"  Verdict       : {company_score.verdict.value}")
+    print(f"{'=' * 60}\n")
+
+    # Write the canonical report: aggregate header + highest-scoring claim detail + manifest.
+    if pipeline.last_run_failed_claims:
+        print(f"WARNING: {len(pipeline.last_run_failed_claims)} claim(s) failed mid-pipeline:")
+        for failed in pipeline.last_run_failed_claims:
+            print(f"  - {failed}")
+    if pipeline.last_run_persist_failures:
+        print(
+            f"WARNING: {pipeline.last_run_persist_failures} persistence operation(s) "
+            "failed, audit trail may be partial."
+        )
+
+    best = max(results, key=lambda r: r.score.score)
+    best_path = _REPORTS_DIR / f"{slug}.md"
+    header = _build_aggregate_header(
+        display_name or company_name,
+        company_score,
+        results,
+        failed_claims=pipeline.last_run_failed_claims,
+        persist_failures=pipeline.last_run_persist_failures,
+        # The date of the claim shown in full, whose report carries the
+        # "Assessed:" line; scripts/render_company_records.py reads it back.
+        company_record=render_company_record(
+            (e for r in results for e in r.evidence), assessed_on=best.assessed_on
+        ),
+    )
+    manifest = build_manifest()
+    manifest_path = _REPORTS_DIR / f"{slug}-manifest.json"
+    manifest_path.write_text(manifest.to_json(), encoding="utf-8")
+    canonical = (
+        header
+        + (best.report_markdown or "")
+        + "\n\n---\n\n"
+        + manifest_to_markdown(manifest)
+        + "\n"
+    )
+    best_path.write_text(canonical, encoding="utf-8")
+    print(
+        f"Canonical report ({company_score.claim_count} claims, "
+        f"aggregate score {company_score.score:.0f}/100): {best_path}"
+    )
+    print(f"Data manifest: {manifest_path}")
+
+
+_ORDER_FILE = "claims.txt"
+
+
+def _prepare_folder(inputs_dir: Path) -> None:
+    """Create the folder the prepare stage saves judge inputs to, and point the pipeline at it."""
+    inputs_dir.mkdir(parents=True, exist_ok=True)
+    os.environ["PRASINE_JUDGE_INPUTS"] = str(inputs_dir)
+
+
+async def _finish(
+    company_name: str,
+    display_name: str | None,
+    report_model: str,
+    inputs_dir: Path,
+    skip_sources: frozenset[str],
+) -> None:
+    """Write the reports of a prepared run from the median runs scripts/judge_batch.py chose.
+
+    Args:
+        company_name: The registered name, as in the prepare stage.
+        display_name: The name the report gives the company, when it differs.
+        report_model: The report model.
+        inputs_dir: The folder the prepare stage saved its inputs to.
+        skip_sources: The sources the prepare stage left out, for the record.
+    """
+    order = (inputs_dir / _ORDER_FILE).read_text(encoding="utf-8").split()
+    judged: list[tuple[JudgeInput, JudgedClaim]] = []
+    left_out: list[str] = []
+    for claim_id in order:
+        judge_input = JudgeInput.model_validate_json(
+            (inputs_dir / f"{claim_id}.json").read_text(encoding="utf-8")
+        )
+        judged_file = inputs_dir / f"{claim_id}.judged.json"
+        if not judged_file.exists():
+            print(f"  no judged runs for claim {claim_id}; it is left out")
+            left_out.append((judge_input.claim.raw_text or "")[:120])
+            continue
+        judged.append(
+            (judge_input, JudgedClaim.model_validate_json(judged_file.read_text(encoding="utf-8")))
+        )
+    if not judged:
+        raise SystemExit(f"No judged claims in {inputs_dir}")
+
+    await init_db()
+    company_id = uuid.uuid5(uuid.NAMESPACE_DNS, company_name.lower())
+    pipeline = Pipeline(
+        config=PipelineConfig(
+            report_model=report_model, display_name=display_name, skip_sources=skip_sources
+        )
+    )
+    # A claim the judge could not score is disclosed in the report like a failed claim.
+    pipeline.last_run_failed_claims.extend(left_out)
+    try:
+        results: list[PipelineResult] = []
+        for judge_input, claim in judged:
+            result = await pipeline.finish_claim(
+                judge_input, claim.chosen, judge_trace(claim, judge_input.claim.trace_id)
+            )
+            if result is not None:
+                results.append(result)
+        if not results:
+            print("Every report failed.")
+            return
+        _write_outputs(company_name, display_name, company_id, results, pipeline)
+    finally:
+        await pipeline.aclose()
+        await teardown_db()
+
+
 async def run(
     company_name: str,
     source_url: str,
@@ -247,7 +410,19 @@ async def run(
     dry_run: bool = False,
     extract_only: bool = False,
     display_name: str | None = None,
+    stage: str = "live",
+    inputs_dir: Path | None = None,
+    skip_sources: frozenset[str] = frozenset(),
 ) -> None:
+    if stage == "finish":
+        if inputs_dir is None:
+            raise SystemExit("--stage finish needs --inputs-dir")
+        await _finish(company_name, display_name, report_model, inputs_dir, skip_sources)
+        return
+    if stage == "prepare":
+        if inputs_dir is None:
+            raise SystemExit("--stage prepare needs --inputs-dir")
+        _prepare_folder(inputs_dir)
     if dry_run:
         print("Prasine Index: Dry Run")
         print(f"  Company     : {company_name}")
@@ -293,7 +468,11 @@ async def run(
 
     pipeline = Pipeline(
         config=PipelineConfig(
-            judge_model=judge_model, report_model=report_model, display_name=display_name
+            judge_model=judge_model,
+            report_model=report_model,
+            display_name=display_name,
+            skip_sources=skip_sources,
+            stop_before_judge=stage == "prepare",
         )
     )
 
@@ -319,83 +498,21 @@ async def run(
             )
             results = await pipeline.run_from_url(company_id, source_url, max_claims=max_claims)
 
+        if stage == "prepare":
+            assert inputs_dir is not None
+            order = [str(saved.claim.id) for saved in pipeline.last_run_prepared]
+            (inputs_dir / _ORDER_FILE).write_text("\n".join(order) + "\n", encoding="utf-8")
+            print(f"Saved {len(order)} judge inputs to {inputs_dir}.")
+            for failed in pipeline.last_run_failed_claims:
+                print(f"  failed before the judge: {failed}")
+            print("Next: scripts/judge_batch.py, then --stage finish.")
+            return
+
         if not results:
             print("No claims extracted, the page may be JS-rendered or contain no green claims.")
             return
 
-        _REPORTS_DIR.mkdir(parents=True, exist_ok=True)
-        slug = _slug(company_name)
-
-        # Files from an earlier run with more claims would sit beside this run's under
-        # the same names, so they are removed first.
-        for old in _REPORTS_DIR.glob(f"{slug}-*.md"):
-            number = old.stem.removeprefix(f"{slug}-")
-            if number.isdigit() and int(number) > len(results):
-                old.unlink()
-
-        # Print per-claim verdicts; write each to its own numbered file.
-        for i, r in enumerate(results, start=1):
-            out_path = _REPORTS_DIR / f"{slug}-{i}.md"
-            out_path.write_text(r.report_markdown or "No report generated.", encoding="utf-8")
-            print(f"\n{'-' * 60}")
-            print(f"Claim {i}/{len(results)} -- {company_name}")
-            print(f"  Verdict : {r.score.verdict.value}")
-            print(f"  Score   : {r.score.score:.0f}/100")
-            print(f"  Text    : {(r.claim.raw_text or '')[:120]}")
-            print(f"  Report  : {out_path}")
-            print(f"{'-' * 60}\n")
-
-        # Aggregate all claims into a company-level score.
-        company_score = aggregate_claim_scores(company_name, company_id, results)
-        n = company_score.claim_count - company_score.pledges_counted_once
-        print(f"\n{'=' * 60}")
-        print(f"Company Assessment -- {company_name}")
-        print(f"  Overall score : {company_score.score:.0f}/100  {_aggregate_label(n)}")
-        print(f"  Score range   : {company_score.score_low:.0f}-{company_score.score_high:.0f}")
-        print(f"  Verdict       : {company_score.verdict.value}")
-        print(f"{'=' * 60}\n")
-
-        # Write the canonical report: aggregate header + highest-scoring claim detail + manifest.
-        if pipeline.last_run_failed_claims:
-            print(f"WARNING: {len(pipeline.last_run_failed_claims)} claim(s) failed mid-pipeline:")
-            for failed in pipeline.last_run_failed_claims:
-                print(f"  - {failed}")
-        if pipeline.last_run_persist_failures:
-            print(
-                f"WARNING: {pipeline.last_run_persist_failures} persistence operation(s) "
-                "failed, audit trail may be partial."
-            )
-
-        best = max(results, key=lambda r: r.score.score)
-        best_path = _REPORTS_DIR / f"{slug}.md"
-        header = _build_aggregate_header(
-            display_name or company_name,
-            company_score,
-            results,
-            failed_claims=pipeline.last_run_failed_claims,
-            persist_failures=pipeline.last_run_persist_failures,
-            # The date of the claim shown in full, whose report carries the
-            # "Assessed:" line; scripts/render_company_records.py reads it back.
-            company_record=render_company_record(
-                (e for r in results for e in r.evidence), assessed_on=best.assessed_on
-            ),
-        )
-        manifest = build_manifest()
-        manifest_path = _REPORTS_DIR / f"{slug}-manifest.json"
-        manifest_path.write_text(manifest.to_json(), encoding="utf-8")
-        canonical = (
-            header
-            + (best.report_markdown or "")
-            + "\n\n---\n\n"
-            + manifest_to_markdown(manifest)
-            + "\n"
-        )
-        best_path.write_text(canonical, encoding="utf-8")
-        print(
-            f"Canonical report ({company_score.claim_count} claims, "
-            f"aggregate score {company_score.score:.0f}/100): {best_path}"
-        )
-        print(f"Data manifest: {manifest_path}")
+        _write_outputs(company_name, display_name, company_id, results, pipeline)
 
     finally:
         summary = usage_summary()
@@ -471,6 +588,26 @@ if __name__ == "__main__":
         "because the site refuses automated requests. It is read in place of the fetch; "
         "the report still cites --url.",
     )
+    parser.add_argument(
+        "--stage",
+        choices=["live", "prepare", "finish"],
+        default="live",
+        help="live: judge each claim once in the run. prepare: save each claim's judge input "
+        "to --inputs-dir and stop before the judge. finish: write the reports from the median "
+        "runs scripts/judge_batch.py chose.",
+    )
+    parser.add_argument(
+        "--inputs-dir",
+        type=Path,
+        default=None,
+        help="The folder of judge inputs for --stage prepare and finish.",
+    )
+    parser.add_argument(
+        "--skip-source",
+        action="append",
+        default=[],
+        help="A verification node to leave out, such as fetch_tpi. May be repeated.",
+    )
     args = parser.parse_args()
 
     if args.local_copy:
@@ -494,5 +631,8 @@ if __name__ == "__main__":
             dry_run=args.dry_run,
             extract_only=args.extract_only,
             display_name=args.display_name,
+            stage=args.stage,
+            inputs_dir=args.inputs_dir,
+            skip_sources=frozenset(args.skip_source),
         )
     )

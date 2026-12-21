@@ -1175,8 +1175,23 @@ _SOURCES_QUERIED: list[str] = sorted(
 # ---------------------------------------------------------------------------
 
 
+def _check_skipped(skip: frozenset[str]) -> None:
+    """Refuse a skipped node name the graph does not have, so a typo cannot pass silently.
+
+    Args:
+        skip: Node names to leave out, such as ``fetch_tpi``.
+
+    Raises:
+        ValueError: If a name is not one of the graph's fetch nodes.
+    """
+    unknown = sorted(skip - set(_ALL_NODE_NAMES))
+    if unknown:
+        raise ValueError(f"Unknown verification nodes to skip: {', '.join(unknown)}")
+
+
 def _build_verification_graph(
     anthropic_client: anthropic.AsyncAnthropic,
+    skip: frozenset[str] = frozenset(),
 ) -> StateGraph[VerificationState]:
     """Construct the LangGraph StateGraph for parallel source verification.
 
@@ -1197,24 +1212,33 @@ def _build_verification_graph(
                             ↓
                            END
 
+    Args:
+        anthropic_client: The client the source document node uses.
+        skip: Fetch nodes to leave out of the graph, such as ``fetch_tpi``.
+
     Returns:
         An uncompiled :py:class:`~langgraph.graph.StateGraph` instance.
     """
+    _check_skipped(skip)
     graph = StateGraph(VerificationState)
 
-    source_doc_node = _with_timing(
-        "fetch_source_document",
-        functools.partial(_node_fetch_source_document, client=anthropic_client),
-        timeout=_SOURCE_DOCUMENT_TIMEOUT_S,
-    )
-    graph.add_node("fetch_source_document", source_doc_node)
+    if "fetch_source_document" not in skip:
+        source_doc_node = _with_timing(
+            "fetch_source_document",
+            functools.partial(_node_fetch_source_document, client=anthropic_client),
+            timeout=_SOURCE_DOCUMENT_TIMEOUT_S,
+        )
+        graph.add_node("fetch_source_document", source_doc_node)
     for name, fn in _STATIC_NODES:
-        graph.add_node(name, _with_timing(name, fn))
+        if name not in skip:
+            graph.add_node(name, _with_timing(name, fn))
     graph.add_node("aggregate", _node_aggregate)
 
     # Fan out from START to all fetch nodes (LangGraph runs these in
     # parallel), then converge every fetch node on the aggregate step.
     for name in _ALL_NODE_NAMES:
+        if name in skip:
+            continue
         graph.add_edge(START, name)
         graph.add_edge(name, "aggregate")
 
@@ -1248,7 +1272,11 @@ class VerificationAgent:
         _graph: The compiled LangGraph state graph.
     """
 
-    def __init__(self, client: anthropic.AsyncAnthropic | None = None) -> None:
+    def __init__(
+        self,
+        client: anthropic.AsyncAnthropic | None = None,
+        skip: frozenset[str] = frozenset(),
+    ) -> None:
         """Initialise the Verification Agent and compile the LangGraph graph.
 
         Args:
@@ -1256,9 +1284,15 @@ class VerificationAgent:
                 node to analyse fetched documents. Created internally if not
                 provided (not recommended in production; pass the pipeline's
                 shared client to avoid redundant connections).
+            skip: Fetch nodes to leave out, such as ``fetch_tpi`` while a
+                source's terms are being settled. The trace lists only the
+                sources that were queried.
         """
         self._client = client or anthropic.AsyncAnthropic()
-        self._graph = _build_verification_graph(self._client).compile()
+        self._graph = _build_verification_graph(self._client, skip).compile()
+        self._sources_queried = sorted(
+            name.removeprefix("fetch_").upper() for name in _ALL_NODE_NAMES if name not in skip
+        )
         logger.info(
             "Verification graph compiled",
             extra={"operation": "verification_graph_compiled"},
@@ -1351,7 +1385,7 @@ class VerificationAgent:
             metadata={
                 "evidence_count": len(result.evidence) if result else 0,
                 "data_gap_count": len(result.data_gaps) if result else 0,
-                "sources_queried": _SOURCES_QUERIED,
+                "sources_queried": self._sources_queried,
             },
         )
 
