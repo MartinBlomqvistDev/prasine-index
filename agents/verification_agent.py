@@ -81,18 +81,33 @@ _SOURCE_DOCUMENT_TIMEOUT_S = 300.0
 
 
 def _with_timing(node_name: str, fn: Any, timeout: float = _NODE_HARD_TIMEOUT_S) -> Any:
-    """Wrap a LangGraph node with a slow-node warning and a hard timeout."""
+    """Wrap a LangGraph node with a slow-node warning and a hard timeout.
+
+    A node that times out is tried once more before its source is recorded as a
+    data gap, since a slow response from a public API is often a passing one.
+    """
 
     async def _wrapped(state: VerificationState) -> dict[str, Any]:
         t0 = time.monotonic()
         try:
-            result: dict[str, Any] = cast(
-                "dict[str, Any]",
-                await asyncio.wait_for(fn(state), timeout=timeout),
-            )
+            try:
+                result: dict[str, Any] = cast(
+                    "dict[str, Any]",
+                    await asyncio.wait_for(fn(state), timeout=timeout),
+                )
+            except TimeoutError:
+                logger.warning(
+                    f"RETRY: {node_name} exceeded {timeout:.0f}s, trying once more",
+                    extra={"operation": "verification_node_retry", "node": node_name},
+                )
+                t0 = time.monotonic()
+                result = cast(
+                    "dict[str, Any]",
+                    await asyncio.wait_for(fn(state), timeout=timeout),
+                )
         except TimeoutError:
             logger.warning(
-                f"TIMEOUT: {node_name} exceeded {timeout:.0f}s hard limit, "
+                f"TIMEOUT: {node_name} exceeded {timeout:.0f}s hard limit twice, "
                 "skipping source, evidence marked as data gap",
                 extra={
                     "operation": "verification_node_timeout",

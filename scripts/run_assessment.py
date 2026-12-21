@@ -57,6 +57,7 @@ from core.database import get_session, init_db, teardown_db  # noqa: E402
 from core.judge_median import JudgedClaim, judge_trace  # noqa: E402
 from core.model_requests import usage_summary  # noqa: E402
 from core.pipeline import Pipeline, PipelineConfig, PipelineResult  # noqa: E402
+from ingest import edgar  # noqa: E402
 from models.claim import Claim, ClaimStatus, source_type_for_url  # noqa: E402
 from models.company_score import CompanyScore  # noqa: E402
 from models.score import finding_label  # noqa: E402
@@ -525,6 +526,7 @@ async def run(
     )
 
     try:
+        await edgar.preload()
         if repeat_from is not None:
             claims = _repeat_claims(repeat_from, _slug(company_name), company_id)
             print(f"Repeating {len(claims)} published claims from {repeat_from}")
