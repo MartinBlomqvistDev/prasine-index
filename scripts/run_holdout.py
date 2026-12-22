@@ -47,7 +47,7 @@ from core.judge_median import JudgedClaim  # noqa: E402
 from core.pipeline import Pipeline, PipelineConfig  # noqa: E402
 from ingest import edgar  # noqa: E402
 from models.claim import SourceType  # noqa: E402
-from models.score import verdict_for_score  # noqa: E402
+from models.score import finding_label, verdict_for_score  # noqa: E402
 
 CASES = _ROOT / "validation" / "holdout_cases.yaml"
 WORK = _ROOT / "logs" / "holdout"
@@ -202,7 +202,7 @@ def case_rows(cases: Sequence[dict[str, Any]], mapping: dict[str, Any]) -> list[
                 top = max(scores)
                 row.update(
                     score=top,
-                    band=verdict_for_score(top).value,
+                    band=finding_label(verdict_for_score(top)),
                     agrees=agrees(row["outcome"], top),
                     parts=len(scores),
                 )

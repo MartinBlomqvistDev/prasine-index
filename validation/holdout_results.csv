@@ -1,71 +1,71 @@
 id,regulator,reference,decision_date,company,outcome,url,score,band,agrees,parts,failure
 HO-001,UK Advertising Standards Authority (ASA),A24-1250237,2025-07-09,Aramco Overseas Oil Company BV t/a Aramco,not upheld,https://www.asa.org.uk/rulings/aramco-overseas-oil-company-bv-a24-1250237-aramco-overseas-oil-company-bv.html,,,,0,no claim extracted
-HO-002,UK Advertising Standards Authority (ASA),A24-1261852,2025-04-09,Barclays Bank plc,not upheld,https://www.asa.org.uk/rulings/barclays-bank-plc-a24-1261852-barclays-bank-plc.html,52.0,MISLEADING_CLAIM,False,1,
-HO-003,UK Advertising Standards Authority (ASA),A23-1209404,2024-02-21,Ford Motor Company Ltd t/a Ford,not upheld,https://www.asa.org.uk/rulings/ford-motor-company-ltd-a23-1209404-ford-motor-company-ltd.html,52.0,MISLEADING_CLAIM,False,1,
+HO-002,UK Advertising Standards Authority (ASA),A24-1261852,2025-04-09,Barclays Bank plc,not upheld,https://www.asa.org.uk/rulings/barclays-bank-plc-a24-1261852-barclays-bank-plc.html,52.0,Not fully supported,False,1,
+HO-003,UK Advertising Standards Authority (ASA),A23-1209404,2024-02-21,Ford Motor Company Ltd t/a Ford,not upheld,https://www.asa.org.uk/rulings/ford-motor-company-ltd-a23-1209404-ford-motor-company-ltd.html,52.0,Not fully supported,False,1,
 HO-004,UK Advertising Standards Authority (ASA),G21-1126780,2022-06-08,J Sainsbury plc t/a Sainsbury's,not upheld,https://www.asa.org.uk/rulings/j-sainsbury-plc-g21-1126780-j-sainsbury-plc.html,,,,0,no claim extracted
 HO-005,UK Advertising Standards Authority (ASA),G23-1194336,2023-06-14,Severn Trent Water Ltd,not upheld,https://www.asa.org.uk/rulings/severn-trent-water-ltd-g23-1194336-severn-trent-water-ltd.html,,,,0,no claim extracted
 HO-006,UK Advertising Standards Authority (ASA),A25-1288971,2025-10-01,Shell Energy UK,not upheld,https://www.asa.org.uk/rulings/shell-energy-uk-a25-1288971-shell-energy-uk-ltd.html,,,,0,no claim extracted
-HO-007,UK Advertising Standards Authority (ASA),A25-1278659,2026-05-13,Agriculture and Horticulture Development Board t/a AHDB,partly upheld,https://www.asa.org.uk/rulings/agriculture-and-horticulture-development-board--a25-1278659--agriculture-and-horticulture-development-board.html,47.0,MISLEADING_CLAIM,True,1,
-HO-008,UK Advertising Standards Authority (ASA),A24-1244509,2024-12-18,Lloyds Bank plc,partly upheld,https://www.asa.org.uk/rulings/lloyds-bank-plc-a24-1244509-lloyds-bank-plc.html,46.0,MISLEADING_CLAIM,True,2,
-HO-009,UK Advertising Standards Authority (ASA),G21-1096286,2022-01-26,Oatly UK Ltd t/a Oatly,partly upheld,https://www.asa.org.uk/rulings/oatly-uk-ltd-g21-1096286-oatly-uk-ltd.html,52.0,MISLEADING_CLAIM,True,1,
+HO-007,UK Advertising Standards Authority (ASA),A25-1278659,2026-05-13,Agriculture and Horticulture Development Board t/a AHDB,partly upheld,https://www.asa.org.uk/rulings/agriculture-and-horticulture-development-board--a25-1278659--agriculture-and-horticulture-development-board.html,47.0,Not fully supported,True,1,
+HO-008,UK Advertising Standards Authority (ASA),A24-1244509,2024-12-18,Lloyds Bank plc,partly upheld,https://www.asa.org.uk/rulings/lloyds-bank-plc-a24-1244509-lloyds-bank-plc.html,46.0,Not fully supported,True,2,
+HO-009,UK Advertising Standards Authority (ASA),G21-1096286,2022-01-26,Oatly UK Ltd t/a Oatly,partly upheld,https://www.asa.org.uk/rulings/oatly-uk-ltd-g21-1096286-oatly-uk-ltd.html,52.0,Not fully supported,True,1,
 HO-010,UK Advertising Standards Authority (ASA),A23-1184018,2023-08-30,4AIR LLC,upheld,https://www.asa.org.uk/rulings/4air-llc-a23-1184018-4air-llc.html,,,,0,no claim extracted
 HO-011,UK Advertising Standards Authority (ASA),A23-1209400,2024-02-07,BMW (UK) Ltd,upheld,https://www.asa.org.uk/rulings/bmw--uk--ltd-a23-1209400-bmw--uk--ltd.html,,,,0,no claim extracted
-HO-012,UK Advertising Standards Authority (ASA),G23-1210353,2023-12-20,BrewDog plc,upheld,https://www.asa.org.uk/rulings/brewdog-plc-g23-1210353-brewdog-plc.html,54.0,MISLEADING_CLAIM,True,1,
-HO-013,UK Advertising Standards Authority (ASA),A23-1204534,2023-12-20,Equinor ASA,upheld,https://www.asa.org.uk/rulings/equinor-asa-a23-1204534-equinor-asa.html,50.0,MISLEADING_CLAIM,True,2,
+HO-012,UK Advertising Standards Authority (ASA),G23-1210353,2023-12-20,BrewDog plc,upheld,https://www.asa.org.uk/rulings/brewdog-plc-g23-1210353-brewdog-plc.html,54.0,Not fully supported,True,1,
+HO-013,UK Advertising Standards Authority (ASA),A23-1204534,2023-12-20,Equinor ASA,upheld,https://www.asa.org.uk/rulings/equinor-asa-a23-1204534-equinor-asa.html,50.0,Not fully supported,True,2,
 HO-014,UK Advertising Standards Authority (ASA),A22-1174208,2023-04-12,Etihad Airways,upheld,https://www.asa.org.uk/rulings/etihad-airways-a22-1174208-etihad-airways.html,,,,0,no claim extracted
-HO-015,UK Advertising Standards Authority (ASA),A26-1326605,2026-07-15,Eurowings GmbH t/a Eurowings,upheld,https://www.asa.org.uk/rulings/eurowings-gmbh---a26-1326605-eurowings-gmbh.html,54.0,MISLEADING_CLAIM,True,1,
+HO-015,UK Advertising Standards Authority (ASA),A26-1326605,2026-07-15,Eurowings GmbH t/a Eurowings,upheld,https://www.asa.org.uk/rulings/eurowings-gmbh---a26-1326605-eurowings-gmbh.html,54.0,Not fully supported,True,1,
 HO-016,UK Advertising Standards Authority (ASA),A24-1237378,2024-07-17,Hurtigruten UK Ltd t/a HX Hurtigruten Expeditions,upheld,https://www.asa.org.uk/rulings/hurtigruten-uk-ltd-a24-1237378-hurtigruten-uk-ltd.html,,,,0,no claim extracted
 HO-017,UK Advertising Standards Authority (ASA),G24-1241707,2024-07-10,London Luton Airport Ltd t/a Luton Rising,upheld,https://www.asa.org.uk/rulings/london-luton-airport-ltd.html,,,,0,no claim extracted
 HO-018,UK Advertising Standards Authority (ASA),A24-1247950,2024-09-25,Mazda Motors UK Ltd,upheld,https://www.asa.org.uk/rulings/mazda-motors-uk-ltd-a24-1247950-mazda-motors-uk-ltd.html,,,,0,no claim extracted
 HO-019,UK Advertising Standards Authority (ASA),G23-1206694,2023-10-18,Nissan Motor (GB) Ltd,upheld,https://www.asa.org.uk/rulings/nissan-motor--gb--ltd-g23-1206694-nissan-motor--gb--ltd.html,,,,0,no claim extracted
-HO-020,UK Advertising Standards Authority (ASA),A22-1169312,2023-06-07,Petroliam Nasional Berhad t/a PETRONAS,upheld,https://www.asa.org.uk/rulings/petroliam-nasional-berhad-a22-1169312-petroliam-nasional-berhad.html,68.0,LIKELY_GREENWASHING,True,1,
-HO-021,UK Advertising Standards Authority (ASA),A26-1326610,2026-07-15,Qatar Airways Group QCSC t/a Qatar Airways,upheld,https://www.asa.org.uk/rulings/qatar-airways-group-qcsc-a26-1326610-qatar-airways-group-qcsc.html,48.0,MISLEADING_CLAIM,True,1,
-HO-022,UK Advertising Standards Authority (ASA),A23-1201059,2023-11-29,"Renault UK Ltd t/a Dacia, Renault",upheld,https://www.asa.org.uk/rulings/renault-uk-ltd-a23-1201059-renault-uk-ltd.html,48.0,MISLEADING_CLAIM,True,1,
-HO-023,UK Advertising Standards Authority (ASA),A23-1185942,2023-06-07,Repsol SA,upheld,https://www.asa.org.uk/rulings/repsol-sa-a23-1185942-repsol-sa.html,68.0,LIKELY_GREENWASHING,True,1,
+HO-020,UK Advertising Standards Authority (ASA),A22-1169312,2023-06-07,Petroliam Nasional Berhad t/a PETRONAS,upheld,https://www.asa.org.uk/rulings/petroliam-nasional-berhad-a22-1169312-petroliam-nasional-berhad.html,68.0,Conflicts with records,True,1,
+HO-021,UK Advertising Standards Authority (ASA),A26-1326610,2026-07-15,Qatar Airways Group QCSC t/a Qatar Airways,upheld,https://www.asa.org.uk/rulings/qatar-airways-group-qcsc-a26-1326610-qatar-airways-group-qcsc.html,48.0,Not fully supported,True,1,
+HO-022,UK Advertising Standards Authority (ASA),A23-1201059,2023-11-29,"Renault UK Ltd t/a Dacia, Renault",upheld,https://www.asa.org.uk/rulings/renault-uk-ltd-a23-1201059-renault-uk-ltd.html,48.0,Not fully supported,True,1,
+HO-023,UK Advertising Standards Authority (ASA),A23-1185942,2023-06-07,Repsol SA,upheld,https://www.asa.org.uk/rulings/repsol-sa-a23-1185942-repsol-sa.html,68.0,Conflicts with records,True,1,
 HO-024,UK Advertising Standards Authority (ASA),G21-1128264,2022-06-08,Tesco Stores Ltd t/a Tesco,upheld,https://www.asa.org.uk/rulings/tesco-stores-ltd-g21-1128264-tesco-stores-ltd.html,,,,0,no claim extracted
 HO-025,UK Advertising Standards Authority (ASA),A21-1118832,2022-04-06,TIER Operations Ltd,upheld,https://www.asa.org.uk/rulings/tier-operations-ltd-a21-1118832-tier-operations-ltd.html,,,,0,no claim extracted
-HO-026,UK Advertising Standards Authority (ASA),G23-1224417,2024-08-07,Virgin Atlantic Airways Ltd t/a Virgin Atlantic,upheld,https://www.asa.org.uk/rulings/virgin-atlantic-airways-ltd-g23-1224417-virgin-atlantic-airways-ltd.html,48.0,MISLEADING_CLAIM,True,1,
-HO-027,Reklamombudsmannens opinionsnämnd (RON),1904-110,2019-12-11,Vattenfall AB,not upheld,https://reklamombudsmannen.org/beslut/enskilt-beslut/?caseid=1904-110,44.0,MISLEADING_CLAIM,False,1,
-HO-028,Reklamombudsmannens opinionsnämnd (RON),1908-164,2019-12-11,Vattenfall AB,not upheld,https://reklamombudsmannen.org/beslut/enskilt-beslut/?caseid=1908-164,32.0,UNVERIFIABLE_CLAIM,True,1,
+HO-026,UK Advertising Standards Authority (ASA),G23-1224417,2024-08-07,Virgin Atlantic Airways Ltd t/a Virgin Atlantic,upheld,https://www.asa.org.uk/rulings/virgin-atlantic-airways-ltd-g23-1224417-virgin-atlantic-airways-ltd.html,48.0,Not fully supported,True,1,
+HO-027,Reklamombudsmannens opinionsnämnd (RON),1904-110,2019-12-11,Vattenfall AB,not upheld,https://reklamombudsmannen.org/beslut/enskilt-beslut/?caseid=1904-110,44.0,Not fully supported,False,1,
+HO-028,Reklamombudsmannens opinionsnämnd (RON),1908-164,2019-12-11,Vattenfall AB,not upheld,https://reklamombudsmannen.org/beslut/enskilt-beslut/?caseid=1908-164,32.0,Not covered by public records,True,1,
 HO-029,Reklamombudsmannens opinionsnämnd (RON),2110-214,2021-11-18,Skellefteå Kraft AB,not upheld,https://reklamombudsmannen.org/beslut/enskilt-beslut/?caseid=2110-214,,,,0,no claim extracted
 HO-030,Reklamombudsmannen (RO),2308-156,2023-10-11,Vattenfall AB,not upheld,https://reklamombudsmannen.org/beslut/enskilt-beslut/?caseid=2308-156,,,,0,no claim extracted
 HO-031,Reklamombudsmannens opinionsnämnd (RON),2406-81,2024-11-13,ICA Sverige AB,not upheld,https://reklamombudsmannen.org/beslut/enskilt-beslut/?caseid=2406-81,,,,0,no claim extracted
 HO-032,Reklamombudsmannens opinionsnämnd (RON),2111-243,2022-01-19,Vattenfall AB,upheld,https://reklamombudsmannen.org/beslut/enskilt-beslut/?caseid=2111-243,,,,0,no claim extracted
-HO-033,Reklamombudsmannens opinionsnämnd (RON),2001-07,2020-09-08,SJ AB,upheld,https://reklamombudsmannen.org/beslut/enskilt-beslut/?caseid=2001-07,46.0,MISLEADING_CLAIM,True,1,
-HO-034,Reklamombudsmannens opinionsnämnd (RON),2208-159,2022-11-23,Deutsche Lufthansa AG,upheld,https://reklamombudsmannen.org/beslut/enskilt-beslut/?caseid=2208-159,56.0,MISLEADING_CLAIM,True,1,
-HO-035,Reklamombudsmannens opinionsnämnd (RON),2209-181,2023-02-08,Swedavia AB,upheld,https://reklamombudsmannen.org/beslut/enskilt-beslut/?caseid=2209-181,50.0,MISLEADING_CLAIM,True,1,
-HO-036,Reklamombudsmannens opinionsnämnd (RON),2111-261,2022-03-22,PostNord Sverige AB,upheld,https://reklamombudsmannen.org/beslut/enskilt-beslut/?caseid=2111-261,52.0,MISLEADING_CLAIM,True,1,
+HO-033,Reklamombudsmannens opinionsnämnd (RON),2001-07,2020-09-08,SJ AB,upheld,https://reklamombudsmannen.org/beslut/enskilt-beslut/?caseid=2001-07,46.0,Not fully supported,True,1,
+HO-034,Reklamombudsmannens opinionsnämnd (RON),2208-159,2022-11-23,Deutsche Lufthansa AG,upheld,https://reklamombudsmannen.org/beslut/enskilt-beslut/?caseid=2208-159,56.0,Not fully supported,True,1,
+HO-035,Reklamombudsmannens opinionsnämnd (RON),2209-181,2023-02-08,Swedavia AB,upheld,https://reklamombudsmannen.org/beslut/enskilt-beslut/?caseid=2209-181,50.0,Not fully supported,True,1,
+HO-036,Reklamombudsmannens opinionsnämnd (RON),2111-261,2022-03-22,PostNord Sverige AB,upheld,https://reklamombudsmannen.org/beslut/enskilt-beslut/?caseid=2111-261,52.0,Not fully supported,True,1,
 HO-037,Reklamombudsmannens opinionsnämnd (RON),2303-49,2023-05-16,Norrmejeriers ekonomiska förening,upheld,https://reklamombudsmannen.org/beslut/enskilt-beslut/?caseid=2303-49,,,,0,no claim extracted
-HO-038,Reklamombudsmannens opinionsnämnd (RON),2602-25,2026-06-16,St1 Sverige AB,upheld,https://reklamombudsmannen.org/beslut/enskilt-beslut/?caseid=2602-25,45.0,MISLEADING_CLAIM,True,1,
+HO-038,Reklamombudsmannens opinionsnämnd (RON),2602-25,2026-06-16,St1 Sverige AB,upheld,https://reklamombudsmannen.org/beslut/enskilt-beslut/?caseid=2602-25,45.0,Not fully supported,True,1,
 HO-039,Reklamombudsmannens opinionsnämnd (RON),2012-278,2021-02-25,BMW Northern Europe AB,upheld,https://reklamombudsmannen.org/beslut/enskilt-beslut/?caseid=2012-278,,,,0,no claim extracted
-HO-040,Reklamombudsmannens opinionsnämnd (RON),2503-35,2025-06-11,SJ AB,upheld,https://reklamombudsmannen.org/beslut/enskilt-beslut/?caseid=2503-35,46.0,MISLEADING_CLAIM,True,1,
-HO-041,Reklamombudsmannens opinionsnämnd (RON),2004-107,2020-10-21,HKScan Sweden AB,partly upheld,https://reklamombudsmannen.org/beslut/enskilt-beslut/?caseid=2004-107,52.0,MISLEADING_CLAIM,True,1,
+HO-040,Reklamombudsmannens opinionsnämnd (RON),2503-35,2025-06-11,SJ AB,upheld,https://reklamombudsmannen.org/beslut/enskilt-beslut/?caseid=2503-35,46.0,Not fully supported,True,1,
+HO-041,Reklamombudsmannens opinionsnämnd (RON),2004-107,2020-10-21,HKScan Sweden AB,partly upheld,https://reklamombudsmannen.org/beslut/enskilt-beslut/?caseid=2004-107,52.0,Not fully supported,True,1,
 HO-042,Reklamombudsmannen (RO),2308-163,2023-10-17,NLC Ferry AB,upheld,https://reklamombudsmannen.org/beslut/enskilt-beslut/?caseid=2308-163,,,,0,no claim extracted
-HO-043,Reclame Code Commissie (RCC),2024/00509,2025-01-09,Eneco,not upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=528443,48.0,MISLEADING_CLAIM,False,1,
-HO-044,Reclame Code Commissie (RCC),2021/00188,2021-06-16,Arla,not upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=304912,56.0,MISLEADING_CLAIM,False,1,
-HO-045,Reclame Code Commissie (RCC),2021/00002,2021-03-30,Shell,not upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=295388,57.0,MISLEADING_CLAIM,False,1,
-HO-046,Reclame Code Commissie (RCC),2019/00292,2019-07-12,Shell,not upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=249026,56.0,MISLEADING_CLAIM,False,1,
-HO-047,Reclame Code Commissie (RCC),2023/00600,2024-03-05,Shell,not upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=473703,48.0,MISLEADING_CLAIM,False,1,
-HO-048,Reclame Code Commissie (RCC),2020/00079,2020-03-11,KLM,not upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=268692,57.0,MISLEADING_CLAIM,False,1,
-HO-049,Reclame Code Commissie (RCC),2022/00542,2023-03-09,Vandebron,not upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=405766,46.0,MISLEADING_CLAIM,False,1,
-HO-050,Reclame Code Commissie (RCC),2021/00617,2022-05-12,Vattenfall,not upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=355306,36.0,UNVERIFIABLE_CLAIM,True,1,
-HO-051,"College van Beroep, Stichting Reclame Code (CVB)",2022/00001 - CVB,2022-06-29,Neste,not upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=347276,49.0,MISLEADING_CLAIM,False,2,
-HO-052,Reclame Code Commissie (RCC),2023/00257,2023-08-14,Bud,not upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=445093,38.0,UNVERIFIABLE_CLAIM,True,1,
-HO-053,Reclame Code Commissie (RCC),2022/00330,2022-08-08,Essent,not upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=385929,37.0,UNVERIFIABLE_CLAIM,True,1,
-HO-054,Reclame Code Commissie (RCC),2019/00241,2019-05-28,SNP Natuurreizen,not upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=247838,54.0,MISLEADING_CLAIM,False,1,
+HO-043,Reclame Code Commissie (RCC),2024/00509,2025-01-09,Eneco,not upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=528443,48.0,Not fully supported,False,1,
+HO-044,Reclame Code Commissie (RCC),2021/00188,2021-06-16,Arla,not upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=304912,56.0,Not fully supported,False,1,
+HO-045,Reclame Code Commissie (RCC),2021/00002,2021-03-30,Shell,not upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=295388,57.0,Not fully supported,False,1,
+HO-046,Reclame Code Commissie (RCC),2019/00292,2019-07-12,Shell,not upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=249026,56.0,Not fully supported,False,1,
+HO-047,Reclame Code Commissie (RCC),2023/00600,2024-03-05,Shell,not upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=473703,48.0,Not fully supported,False,1,
+HO-048,Reclame Code Commissie (RCC),2020/00079,2020-03-11,KLM,not upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=268692,57.0,Not fully supported,False,1,
+HO-049,Reclame Code Commissie (RCC),2022/00542,2023-03-09,Vandebron,not upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=405766,46.0,Not fully supported,False,1,
+HO-050,Reclame Code Commissie (RCC),2021/00617,2022-05-12,Vattenfall,not upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=355306,36.0,Not covered by public records,True,1,
+HO-051,"College van Beroep, Stichting Reclame Code (CVB)",2022/00001 - CVB,2022-06-29,Neste,not upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=347276,49.0,Not fully supported,False,2,
+HO-052,Reclame Code Commissie (RCC),2023/00257,2023-08-14,Bud,not upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=445093,38.0,Not covered by public records,True,1,
+HO-053,Reclame Code Commissie (RCC),2022/00330,2022-08-08,Essent,not upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=385929,37.0,Not covered by public records,True,1,
+HO-054,Reclame Code Commissie (RCC),2019/00241,2019-05-28,SNP Natuurreizen,not upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=247838,54.0,Not fully supported,False,1,
 HO-055,"College van Beroep, Stichting Reclame Code (CVB)",2023/00286 - CVB,2023-11-29,Eneco,not upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=447548,,,,0,no claim extracted
-HO-056,Reclame Code Commissie (RCC),2020/00521,2021-03-30,Neste,not upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=289345,46.0,MISLEADING_CLAIM,False,1,
-HO-057,Reclame Code Commissie (RCC),2026/00499,2026-11-09,RWE,upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=638623,55.0,MISLEADING_CLAIM,True,1,
-HO-058,Reclame Code Commissie (RCC),2023/00294,2023-12-19,Arla,partly upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=447157,54.0,MISLEADING_CLAIM,True,1,
-HO-059,Reclame Code Commissie (RCC),2023/00234,2023-08-14,Heineken Nederland,partly upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=444305,55.0,MISLEADING_CLAIM,True,1,
-HO-060,"College van Beroep, Stichting Reclame Code (CVB)",2022/00100 - CVB,2022-10-20,Shell,upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=365319,55.0,MISLEADING_CLAIM,True,1,
-HO-061,Reclame Code Commissie (RCC),2021/00576/A,2022-02-14,Shell,upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=350673,55.0,MISLEADING_CLAIM,True,1,
-HO-062,"College van Beroep, Stichting Reclame Code (CVB)",2023/00346 - CVB,2024-03-06,Shell,upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=445810,52.0,MISLEADING_CLAIM,True,1,
+HO-056,Reclame Code Commissie (RCC),2020/00521,2021-03-30,Neste,not upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=289345,46.0,Not fully supported,False,1,
+HO-057,Reclame Code Commissie (RCC),2026/00499,2026-11-09,RWE,upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=638623,55.0,Not fully supported,True,1,
+HO-058,Reclame Code Commissie (RCC),2023/00294,2023-12-19,Arla,partly upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=447157,54.0,Not fully supported,True,1,
+HO-059,Reclame Code Commissie (RCC),2023/00234,2023-08-14,Heineken Nederland,partly upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=444305,55.0,Not fully supported,True,1,
+HO-060,"College van Beroep, Stichting Reclame Code (CVB)",2022/00100 - CVB,2022-10-20,Shell,upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=365319,55.0,Not fully supported,True,1,
+HO-061,Reclame Code Commissie (RCC),2021/00576/A,2022-02-14,Shell,upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=350673,55.0,Not fully supported,True,1,
+HO-062,"College van Beroep, Stichting Reclame Code (CVB)",2023/00346 - CVB,2024-03-06,Shell,upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=445810,52.0,Not fully supported,True,1,
 HO-063,Reclame Code Commissie (RCC),2024/00168,2024-07-24,Shell,upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=481575,,,,0,no claim extracted
 HO-064,Reclame Code Commissie (RCC),2023/00159,2023-06-27,TUI,upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=435863,,,,0,no claim extracted
 HO-065,Reclame Code Commissie (RCC),2023/00446,2023-11-21,ING,partly upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=457358,,,,0,no claim extracted
 HO-066,Reclame Code Commissie (RCC),2020/00136,2020-07-13,KLM,upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=269836,,,,0,no claim extracted
-HO-067,Reclame Code Commissie (RCC),2025/00470,2025-11-24,Eneco,upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=590678,52.0,MISLEADING_CLAIM,True,1,
-HO-068,Reclame Code Commissie (RCC),2025/00295,2025-09-16,Corendon,upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=573039,54.0,MISLEADING_CLAIM,True,1,
-HO-069,Reclame Code Commissie (RCC),2019/00656,2019-11-25,Vattenfall,upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=259440,68.0,LIKELY_GREENWASHING,True,1,
-HO-070,Reclame Code Commissie (RCC),2022/00390,2022-11-08,Maastricht Aachen Airport,partly upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=395609,52.0,MISLEADING_CLAIM,True,1,
+HO-067,Reclame Code Commissie (RCC),2025/00470,2025-11-24,Eneco,upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=590678,52.0,Not fully supported,True,1,
+HO-068,Reclame Code Commissie (RCC),2025/00295,2025-09-16,Corendon,upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=573039,54.0,Not fully supported,True,1,
+HO-069,Reclame Code Commissie (RCC),2019/00656,2019-11-25,Vattenfall,upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=259440,68.0,Conflicts with records,True,1,
+HO-070,Reclame Code Commissie (RCC),2022/00390,2022-11-08,Maastricht Aachen Airport,partly upheld,https://www.reclamecode.nl/uitspraak/?uitspraakId=395609,52.0,Not fully supported,True,1,
