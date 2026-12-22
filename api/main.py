@@ -79,7 +79,7 @@ app = FastAPI(
         "Checks the climate claims of large European companies against public records. "
         "Local API for running the pipeline and reading traces; prasineindex.com serves no API."
     ),
-    version="2.0.0",
+    version="3.0.0",
     lifespan=_lifespan,
     docs_url="/docs",
     redoc_url="/redoc",
@@ -133,7 +133,7 @@ class HealthResponse(BaseModel):
 
     status: str
     database: str
-    version: str = "2.0.0"
+    version: str = "3.0.0"
 
 
 class ClaimResponse(BaseModel):

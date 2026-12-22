@@ -308,7 +308,7 @@ Where a company's score is raised to the lower bound of the band of its highest-
 
 Version 1, published in July 2026, has been replaced. Three of its assessments, of Ryanair, Glencore and BP, were withdrawn on 5 November 2026; the [corrections log](https://www.prasineindex.com/corrections) lists what changed. Reports are published to `docs/reports/` as Markdown.
 
-The scores of every published claim can be downloaded from the site as [CSV](https://www.prasineindex.com/data/prasine-index.csv) or [JSON](https://www.prasineindex.com/data/prasine-index.json), one row per claim. The version 2 assessments, published on 13 November 2026, are kept as release [v2.0.0](https://github.com/MartinBlomqvistDev/prasine-index/releases/tag/v2.0.0), archived at [doi.org/10.5281/zenodo.25341096](https://doi.org/10.5281/zenodo.25341096).
+The scores of every published claim can be downloaded from the site as [CSV](https://www.prasineindex.com/data/prasine-index.csv) or [JSON](https://www.prasineindex.com/data/prasine-index.json), one row per claim. The version 3 assessments, published on 22 December 2026, are kept as release [v3.0.0](https://github.com/MartinBlomqvistDev/prasine-index/releases/tag/v3.0.0). The version 2 assessments, published on 13 November 2026, are kept as release [v2.0.0](https://github.com/MartinBlomqvistDev/prasine-index/releases/tag/v2.0.0), archived at [doi.org/10.5281/zenodo.25341096](https://doi.org/10.5281/zenodo.25341096).
 
 ---
 

@@ -107,7 +107,8 @@ export default function CorrectionsPage() {
           </p>
           <p>
             Each company was sent its new assessment on {VERSION_3_ON} and invited to reply by{' '}
-            {VERSION_3_REPLY_BY}.
+            {VERSION_3_REPLY_BY}. The assessments are kept in the repository as{' '}
+            <a href="https://github.com/MartinBlomqvistDev/prasine-index/releases/tag/v3.0.0" target="_blank" rel="noopener">release v3.0.0</a>.
           </p>
 
           <h2 id="new-companies">{VERSION_3_ON}: SAS and Volvo Cars added</h2>
