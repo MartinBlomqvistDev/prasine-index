@@ -124,7 +124,7 @@ export default async function ReportPage({ params }: { params: Promise<{ slug: s
 
   const md = readFileSync(reportPath, 'utf-8')
   const r = parseReport(md)
-  const changes = changesFor(slug, r, md)
+  const changes = changesFor(slug, r)
   // A summary is written for one score; a new assessment must not keep an old summary.
   const swedish = SWEDISH_SUMMARIES[slug]
   if (swedish && swedish.score !== r.overallScore) {

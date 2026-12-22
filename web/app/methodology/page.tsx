@@ -1,4 +1,4 @@
-import { PUBLISHED_ON, openGraphFor } from '../../lib/site'
+import { VERSION_3_ON, openGraphFor } from '../../lib/site'
 
 export const metadata = {
   title: 'Methodology | Prasine Index',
@@ -24,7 +24,7 @@ const SOURCES: [string, string][] = [
   ['Official records', 'EU Emissions Trading System verified emissions, the E-PRTR pollutant register, the SBTi target register.'],
   ['Independent estimates', 'Climate TRACE estimates of the emissions of individual installations, which count as records about a claim.'],
   ['Enforcement records', 'Decisions by advertising regulators, consumer authorities, courts and the European Commission on environmental marketing, each checked twice against its official page, in two separate passes made with language-model agents, and quoted verbatim.'],
-  ['Company conduct and assessments', "LobbyMap (InfluenceMap.org), the EU Transparency Register, the Global Oil and Gas Exit List, the Global Coal Exit List, the Global Energy Monitor oil and gas, coal plant and gas infrastructure trackers, Banking on Climate Chaos, Climate Action 100+, TPI (data sourced from TPI Global Climate Transition Centre at the London School of Economics and Political Science, provided by LSEG, TPI's Data Partner) and CDP."],
+  ['Company conduct and assessments', "LobbyMap (InfluenceMap.org), the EU Transparency Register, the Global Oil and Gas Exit List, the Global Coal Exit List, the Global Energy Monitor oil and gas, coal plant and gas infrastructure trackers, Banking on Climate Chaos, Climate Action 100+, the Transition Pathway Initiative (TPI), left out of this version, and CDP."],
   ['Context', 'EU law from EUR-Lex: the provisions of the Unfair Commercial Practices Directive as amended by Directive (EU) 2024/825, quoted with the date it applies from and its scope, and short summaries of the CSRD and the EU ETS Directive; national totals from the EEA national inventories, Eurostat, EDGAR and Climate TRACE, which appear in a report only when the score relies on them; the EU Innovation Fund.'],
   ["The company's own material", 'The page or document the claim comes from, and up to two reports the page links to, such as the newest sustainability report and a transition plan, read for baseline, scope, targets, plan and verification.'],
 ]
@@ -50,8 +50,8 @@ export default function MethodologyPage() {
         <p style={{ color: 'var(--muted)', fontSize: 15, marginBottom: '3rem', lineHeight: 1.6 }}>
           How Prasine Index checks a company&apos;s climate claims: what it reads, how a claim is
           scored, what the findings mean, and what the scores cannot tell you. This page
-          describes version 2 of the method, used for the assessments published on{' '}
-          {PUBLISHED_ON}.
+          describes version 3 of the method, used for the assessments published on{' '}
+          {VERSION_3_ON}.
         </p>
 
         <div className="report-body">
@@ -63,8 +63,8 @@ export default function MethodologyPage() {
             specific they are. Up to seven are assessed, at most two of each type. Twenty-one
             open data sources and the company&apos;s own document are read for every claim. Many
             of the sources return no record for a given company. Two of them, CDP and the EU
-            Innovation Fund, have no data file in this version, so no report carries a record
-            from them. Each report lists the gaps that bear on its claim. The manifest file saved
+            Innovation Fund, have no data file in this version, and TPI was left out while Prasine
+            clarifies the terms for using its data. No report carries a record from these three. Each report lists the gaps that bear on its claim. The manifest file saved
             with each report in the repository lists a shortened SHA-256 fingerprint of each
             dataset file the assessment was run on.
           </p>
@@ -88,7 +88,8 @@ export default function MethodologyPage() {
             A language model reads the claim and the records and gives a score from 0 to 100: how
             far the records go against the claim. It also states which records contradict the
             claim and which support it. Fixed rules in code then decide which band the score may
-            reach. Each claim score comes with a range and a confidence. The range runs from the
+            reach. Each claim score comes with a range and a confidence, both from the run
+            whose score is used. The range runs from the
             lowest to the highest score the model finds plausible for the claim. The confidence is
             the model&apos;s own estimate of how sure its reading is.
           </p>
@@ -200,31 +201,64 @@ export default function MethodologyPage() {
 
           <h2 id="repeat-runs">Repeat runs</h2>
           <p>
-            On 11 December 2026 each of the 49 claims in the published assessments was scored
-            five more times, on the records each assessment used. Since the published scores
-            were made, the model&apos;s instructions and the way the records are set out for it
-            have been revised. These runs test the model as it is used now.
+            Each claim is scored five times and the median is its score. A claim counts as stable
+            when at least four of the five runs fall in the same band. In version 3, 54 of the 61
+            claims met that rule, and in 52 all five runs fell in the same band. The largest
+            difference between two runs of one claim was 46 points, for a Glencore claim that can
+            be read as a climate pledge or as a description of one. The report says so.
           </p>
           <p>
-            A claim counts as stable when at least four of its five runs fall in the same band.
-            This rule was set on 10 December, before any of the runs. Of the 49 claims, 43 met
-            it. In 37 of them, all five runs fell in the same band. The largest difference
-            between two runs of one claim was 27 points.
+            The score of every run is in the{' '}
+            <a href="https://github.com/MartinBlomqvistDev/prasine-index/blob/main/docs/version-3-runs.md" target="_blank" rel="noopener">repository</a>.
+            The{' '}
+            <a href="https://github.com/MartinBlomqvistDev/prasine-index/blob/main/docs/repeat-runs-2026-12-11.md" target="_blank" rel="noopener">results of the runs made on version 2</a>{' '}
+            on 11 December 2026 are still available.
+          </p>
+
+          <h2 id="regulators">Comparison with regulators&apos; decisions</h2>
+          <p>
+            Prasine&apos;s scoring was compared with 70 decisions on environmental advertising by
+            regulators and self-regulatory bodies in the United Kingdom, Sweden and the
+            Netherlands. The cases and the rule for agreement were fixed before any case was run.
+            A complaint that was upheld or partly upheld agrees with a score of 41 or higher, and
+            one that was not upheld agrees with a score of 40 or lower.
+          </p>
+          <ul>
+            <li>
+              In 25 cases the pipeline found no climate claim to score. They count as failures and
+              are not in the figures below.
+            </li>
+            <li>
+              In the other 45, the score agreed with the decision in 32, or 71% (95% confidence
+              interval 57% to 82%).
+            </li>
+            <li>
+              All 28 upheld or partly upheld cases agreed. Of the 17 that were not upheld, 4
+              agreed.
+            </li>
+          </ul>
+          <p>
+            <strong>What this shows.</strong> 41 of the 45 cases scored 41 or higher. Giving every
+            case such a score would have agreed in 62%, so the result is only slightly better than
+            that. The scoring separates poorly between advertising that regulators accepted and
+            advertising they did not.
           </p>
           <p>
-            Company bands changed more often than claim bands. A company&apos;s score never
-            falls below the lower bound of the band its highest-scoring claim is in. One claim
-            near a band boundary can therefore move the whole company into the next band. BP,
-            Glencore, IKEA and SSAB were in the same band in all five runs. Enel, H&amp;M,
-            &Oslash;rsted and Ryanair were in two bands. Each of them was in the higher band in
-            three or four of the five runs. In each case the published band is the lower of the
-            two.
+            After the result, the explanations for the 13 disagreements were read. In each, the
+            score rests mainly on details the sentence leaves out. The model was given the
+            advertised sentence without the rest of the advertisement or its page, which the
+            regulators had. In the company assessments it also reads the company&apos;s own page
+            and documents.
           </p>
           <p>
-            The scores of all 245 runs are in the{' '}
-            <a href="https://github.com/MartinBlomqvistDev/prasine-index/blob/main/docs/repeat-runs-2026-12-11.md" target="_blank" rel="noopener">repository</a>.
-            In the next version of the method, a claim&apos;s score will be the median of five
-            runs. Its report will list all five.
+            &ldquo;Not fully supported&rdquo; therefore means that the records and the wording
+            leave something open. It does not mean that a claim is misleading.
+          </p>
+          <p>
+            The <a href="https://github.com/MartinBlomqvistDev/prasine-index/blob/main/validation/holdout_cases.yaml" target="_blank" rel="noopener">cases</a>,{' '}
+            the <a href="https://github.com/MartinBlomqvistDev/prasine-index/blob/main/validation/HOLDOUT_PROTOCOL.md" target="_blank" rel="noopener">rule</a>{' '}
+            and <a href="https://github.com/MartinBlomqvistDev/prasine-index/blob/main/validation/holdout_results.md" target="_blank" rel="noopener">every score</a>{' '}
+            are in the repository.
           </p>
 
           <h2>Limits</h2>
@@ -234,20 +268,9 @@ export default function MethodologyPage() {
               no finding states that a company has broken any law.
             </li>
             <li>
-              A model&apos;s reading can vary between runs. With the version that made the
-              published scores, the claims that decide the bands of BP, Glencore and H&amp;M were
-              each scored three more times on the same records.
-              BP&apos;s two claims, published at 64 and 66, scored 65, 65 and 66, and 67, 67 and
-              66; Glencore&apos;s, published at 64, scored 66, 67 and 65. Each stayed in its band.
-              H&amp;M&apos;s claim, published at 20, scored 18, 20 and 22; at 22 the company score
-              would be raised to 21, in the next band. The claims by Ryanair and Enel that were
-              scored again on corrected records were scored four times: Ryanair&apos;s at 58, 62,
-              62 and 58, and Enel&apos;s at 24, 42, 42 and 43. Before the runs, the first run was
-              set as the claim&apos;s score, and it is the one published; in both cases it lies in
-              the lower band. Where the runs of a claim that decides a company&apos;s band fall in
-              two bands, the index publishes the lower band, and the report gives the runs. The claims that decide
-              the bands of IKEA, SSAB and &Oslash;rsted were not scored again with that version.
-              Small differences between companies should not be read as a ranking.
+              A model&apos;s reading can vary between runs, as the section on{' '}
+              <a href="#repeat-runs">repeat runs</a> shows. Small differences between companies
+              should not be read as a ranking.
             </li>
             <li>
               Records describe the past and cover what their sources cover. A gap in a source is
@@ -262,15 +285,14 @@ export default function MethodologyPage() {
 
           <h2>Models and code</h2>
           <p>
-            Claude Opus 5.5 scores the claims, Claude Sonnet 5.5 writes the reports and Claude
+            Claude Opus 5.6 scores the claims, Claude Sonnet 5.5 writes the reports and Claude
             Haiku 5.5 extracts the claims and reads the source documents. In the reports, the
             model that scores a claim is called the judge. Code generates the evidence list and
             the company record in each report from the records. Before publication each report
             was reviewed against its records and sources, in passes made with language-model
             agents; errors found in the text were corrected, and context was added to some
-            company records. The judge scored the claims on the records as first
-            written, except two claims, by Ryanair and Enel, that were scored again on corrected
-            records because the errors bore on their scores. One claim by Enel is not counted,
+            company records. Claims whose records were corrected in
+            that review were scored again on the corrected records. One claim by Enel is not counted,
             for the reason given in its report. The code is open source
             on{' '}
             <a href="https://github.com/MartinBlomqvistDev/prasine-index" target="_blank" rel="noopener">GitHub</a>.

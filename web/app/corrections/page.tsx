@@ -1,20 +1,15 @@
+import { findingFromString, loadReportSummaries, verdictFromScore } from '../../lib/parse-report'
 import {
-  assessedDates,
-  findingFromString,
-  loadPublishedReports,
-  loadReportSummaries,
-} from '../../lib/parse-report'
-import {
-  AWAITING_REASSESSMENT,
   PUBLISHED_ON,
   openGraphFor,
   PUBLISHED_SLUGS,
   VERSION_1_SCORES,
+  VERSION_2_SCORES,
+  VERSION_3_ON,
+  VERSION_3_REPLY_BY,
   WITHDRAWN_ON,
   WITHDRAWN_REASONS,
 } from '../../lib/site'
-
-const NUMBER_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
 
 export const metadata = {
   title: 'Corrections | Prasine Index',
@@ -31,19 +26,8 @@ export default function CorrectionsPage() {
   const summaries = loadReportSummaries(PUBLISHED_SLUGS).sort((a, b) =>
     a.company.localeCompare(b.company, 'en'),
   )
-  const awaiting = Object.entries(AWAITING_REASSESSMENT)
-  const count = NUMBER_WORDS[summaries.length] ?? String(summaries.length)
-  // The date of the assessments is read from the reports, as on the home page.
-  const assessedText = assessedDates(loadPublishedReports(PUBLISHED_SLUGS, AWAITING_REASSESSMENT))
-  // The companies whose version 1 assessments were withdrawn and that are back in the index,
-  // by the first word of their names ("Ryanair", "Glencore", "BP").
-  const returned = Object.entries(WITHDRAWN_REASONS)
-    .filter(([slug]) => PUBLISHED_SLUGS.includes(slug) && !(slug in AWAITING_REASSESSMENT))
-    .map(([, w]) => w.company.split(' ')[0])
-  const returnedText =
-    returned.length > 1
-      ? `${returned.slice(0, -1).join(', ')} and ${returned[returned.length - 1]}`
-      : returned.join('')
+  const eight = summaries.filter(s => s.slug in VERSION_2_SCORES)
+  const added = summaries.filter(s => !(s.slug in VERSION_2_SCORES))
 
   return (
     <>
@@ -67,18 +51,110 @@ export default function CorrectionsPage() {
         </p>
 
         <div className="report-body">
+          <h2 id="version-3">{VERSION_3_ON}: the eight assessments made again with version 3</h2>
+          <p>
+            The same 49 claims were assessed again. The rules for the bands and the company score
+            are those of version 2. Four things changed:
+          </p>
+          <ul>
+            <li>
+              Every score is now the median of five runs. In version 2 it was a single run.
+            </li>
+            <li>
+              Claude Opus 5.6 scores the claims, with the instructions already used in the repeat
+              runs of 11 December 2026. Version 2 used Claude Opus 5.5 and earlier instructions.
+            </li>
+            <li>
+              The sources were read again on 21 December 2026. Language-model agents then compared
+              the records with the companies&apos; own documents. A second set of agents checked
+              each proposed correction before it was made, and the corrected claims were scored
+              again. The corrections went in both directions.
+            </li>
+            <li>
+              The Transition Pathway Initiative (TPI) was left out while Prasine clarifies the
+              terms for using its data. In version 2 some of its assessments counted in the
+              companies&apos; favour.
+            </li>
+          </ul>
+          <p>
+            Of the 49 claims, 38 are in the same band as before. Five moved to a less favourable
+            band and six to a more favourable one. For most of them the records are the same and
+            the new runs weigh them differently.
+          </p>
+          <table className="dimension-table text-table" style={{ margin: '1.25rem 0' }}>
+            <thead>
+              <tr><th>Company</th><th>Version 2</th><th>Version 3</th><th>Finding</th></tr>
+            </thead>
+            <tbody>
+              {eight.map(({ company, slug, score, verdict }) => {
+                const before = verdictFromScore(VERSION_2_SCORES[slug]).label
+                const now = findingFromString(verdict).label
+                return (
+                  <tr key={slug}>
+                    <td><a href={`/reports/${slug}`}>{company}</a></td>
+                    <td>{VERSION_2_SCORES[slug]}</td>
+                    <td>{score}</td>
+                    <td>{now}{before !== now && ` (was ${before})`}</td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+          <p>
+            For H&amp;M, &Oslash;rsted and Ryanair, one claim decides the finding. A company score
+            never falls below the band of its highest-scoring claim. Without that rule the scores
+            would be 27, 24 and 55.
+          </p>
+          <p>
+            Each company was sent its new assessment on {VERSION_3_ON} and invited to reply by{' '}
+            {VERSION_3_REPLY_BY}.
+          </p>
+
+          <h2 id="new-companies">{VERSION_3_ON}: SAS and Volvo Cars added</h2>
+          <p>Two companies were assessed for the first time, with version 3.</p>
+          <table className="dimension-table text-table" style={{ margin: '1.25rem 0' }}>
+            <thead>
+              <tr><th>Company</th><th>Claims</th><th>Score</th><th>Finding</th></tr>
+            </thead>
+            <tbody>
+              {added.map(({ company, slug, claimCount, score, verdict }) => (
+                <tr key={slug}>
+                  <td><a href={`/reports/${slug}`}>{company}</a></td>
+                  <td>{claimCount}</td>
+                  <td>{score}</td>
+                  <td>{findingFromString(verdict).label}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p>
+            SAS&apos;s claims come from its corporate website. Volvo Cars&apos; come from its
+            Annual and Sustainability Report 2025. One claim decides the finding for Volvo Cars;
+            without the rule described above its score would be 34.
+          </p>
+          <p>
+            Both reports were checked against their sources before publication. The check found
+            that the records left out facts from the companies&apos; annual reports. The records
+            were corrected, and four of SAS&apos;s claims and two of Volvo Cars&apos; were scored
+            again. The published scores are from the second scoring.
+          </p>
+          <p>
+            Both companies were sent their assessments on {VERSION_3_ON} and invited to reply by{' '}
+            {VERSION_3_REPLY_BY}.
+          </p>
+
           <h2 id="repeat-runs">11 December 2026: repeat runs</h2>
           <p>
             Every claim in the published assessments was scored five more times, on the same
             records and with the judge&apos;s current instructions. Enel, H&amp;M, &Oslash;rsted
-            and Ryanair were each in two bands; their published bands are the lower ones. No
-            score changed. The <a href="/methodology#repeat-runs">methodology</a> gives the
-            results.
+            and Ryanair were each in two bands; their published bands were the lower ones. No
+            score changed. The scores of all 245 runs are in the{' '}
+            <a href="https://github.com/MartinBlomqvistDev/prasine-index/blob/main/docs/repeat-runs-2026-12-11.md" target="_blank" rel="noopener">repository</a>.
           </p>
 
           <h2 id="right-of-reply">10 December 2026: right of reply</h2>
           <p>
-            Each of the eight companies was sent its assessment on {PUBLISHED_ON}, the day of
+            Each of the eight companies was sent its version 2 assessment on {PUBLISHED_ON}, the day of
             publication, by email or, for Ryanair, through its investor relations contact form,
             and invited to reply by 20 November 2026. By 10 December 2026, no company had replied
             on the substance. A reply received later will be published here.
@@ -101,21 +177,13 @@ export default function CorrectionsPage() {
             </li>
           </ul>
 
-          <h2 id="version-2">
-            {PUBLISHED_ON}: {awaiting.length ? `${count} assessments` : `all ${count} assessments`}{' '}
-            republished
-          </h2>
+          <h2 id="version-2">{PUBLISHED_ON}: all eight assessments republished</h2>
           <p>
-            {awaiting.length
-              ? `${count.charAt(0).toUpperCase()}${count.slice(1)} assessments have`
-              : `The ${count} assessments have`}{' '}
-            been replaced by new ones made with version 2 of the method, described on the{' '}
-            <a href="/methodology">methodology page</a>.
-            {returned.length > 0 &&
-              ` ${returnedText}, withdrawn on ${WITHDRAWN_ON}, are back in the index.`}
-            {awaiting.length > 0 &&
-              ` The version 1 assessments of ${awaiting.map(([, c]) => c).join(' and ')} have been taken down until they are assessed again with version 2.`}{' '}
-            The main changes:
+            The eight assessments were replaced by new ones made with version 2 of the method,
+            kept in the repository as{' '}
+            <a href="https://github.com/MartinBlomqvistDev/prasine-index/releases/tag/v2.0.0" target="_blank" rel="noopener">release v2.0.0</a>.
+            BP, Glencore and Ryanair, withdrawn on {WITHDRAWN_ON}, came back into the index. The
+            main changes:
           </p>
           <ul>
             <li>
@@ -152,39 +220,32 @@ export default function CorrectionsPage() {
               The claims were collected again, for most companies from other pages or reports
               than in version 1.
             </li>
-            <li>Claude Opus 5.5 scores the claims; version 1 used Claude Opus 4.8.</li>
+            <li>Claude Opus 5.5 scored the claims; version 1 used Claude Opus 4.8.</li>
           </ul>
           <p>
             The version 2 scores rest on new rules and, for most of the companies, on claims taken
             from a different page or report. A change between the two columns reflects both.
           </p>
           <p>
-            One claim in the Enel assessment is not counted: it dates zero emissions to 2024,
+            One claim in the Enel assessment was not counted: it dates zero emissions to 2024,
             which Prasine reads as a misprint for 2040. Counted, it would have set Enel&apos;s
-            score at 61, &ldquo;Conflicts with records&rdquo;. The report says so under its table
+            score at 61, &ldquo;Conflicts with records&rdquo;. The report said so under its table
             of claims.
           </p>
           <table className="dimension-table text-table" style={{ margin: '1.25rem 0' }}>
             <thead>
-              <tr><th>Company</th><th>Version 1, July 2026</th><th>Version 2, {assessedText}</th></tr>
+              <tr><th>Company</th><th>Version 1, July 2026</th><th>Version 2, 6 and 12 November 2026</th></tr>
             </thead>
             <tbody>
-              {summaries.map(({ company, slug, score, verdict }) => (
+              {eight.map(({ company, slug }) => (
                 <tr key={slug}>
                   <td>{company}</td>
                   <td>
                     {WITHDRAWN_REASONS[slug] ? 'withdrawn' : (VERSION_1_SCORES[slug] ?? 'not assessed')}
                   </td>
                   <td>
-                    <a href={`/reports/${slug}`}>{score}, {findingFromString(verdict).label}</a>
+                    {VERSION_2_SCORES[slug]}, {verdictFromScore(VERSION_2_SCORES[slug]).label}
                   </td>
-                </tr>
-              ))}
-              {awaiting.map(([slug, company]) => (
-                <tr key={slug}>
-                  <td>{company}</td>
-                  <td>{WITHDRAWN_REASONS[slug] ? 'withdrawn' : (VERSION_1_SCORES[slug] ?? 'not assessed')}</td>
-                  <td>taken down, to be assessed again</td>
                 </tr>
               ))}
             </tbody>
