@@ -90,6 +90,7 @@ _DETAIL_COLUMNS = {
     "long_term_year": ("long_term_target_year",),
     "ba15_status": ("ba15_status",),
     "ba15_date": ("ba15_date",),
+    "status_reason": ("status_reason",),
 }
 
 # Status values that indicate a withdrawn/removed target.
@@ -512,8 +513,11 @@ def _build_summary(company_name: str, record: _SBTiRecord, is_sbti_claim: bool) 
             if "commitment" in record.status.lower()
             else "an earlier target as removed or no longer valid"
         )
+        reason = details.get("status_reason")
+        given = f', with the reason "{reason}"' if reason else ""
         return (
-            f"{entry}: status {status_display}. The SBTi register records {removed}{date_display}."
+            f"{entry}: status {status_display}. "
+            f"The SBTi register records {removed}{given}{date_display}."
         )
 
     if record.is_active:
@@ -555,7 +559,7 @@ def _build_summary(company_name: str, record: _SBTiRecord, is_sbti_claim: bool) 
 
 _STATUS_WORDS = {
     "validated targets": "validated",
-    "commitment to set targets": "committed, not yet set",
+    "commitment to set targets": 'listed as "Commitment to Set Targets", not validated',
     "commitment removed": "commitment removed",
     "targets set": "set",
 }
@@ -581,6 +585,13 @@ def describe_targets(raw_data: dict[str, object]) -> str:
     def field(key: str) -> str:
         return str(raw_data.get(key) or "")
 
+    statuses = {field(k).strip().lower() for k in ("status", "long_term_status", "net_zero_status")}
+    if statuses - {""} == {"commitment removed"}:
+        reason = f', with the reason "{field("status_reason")}"' if field("status_reason") else ""
+        return (
+            f"SBTi ({field('company')}): the commitment to set targets is listed as "
+            f"removed{reason}. The register shows no validated target."
+        )
     near = f"near-term targets {_status_words(field('status')) or 'unknown'}"
     if field("near_term_year"):
         near += f" for {_year(field('near_term_year'))}"

@@ -61,3 +61,20 @@ def test_an_installation_keeps_every_year_in_its_trend(monkeypatch: pytest.Monke
     summary = _summary(monkeypatch, _HISTORY, air=False)
     assert "left out of the trend" not in summary
     assert "from 2022 to 2025" in summary
+
+
+def test_the_2012_figure_is_explained_by_what_the_system_covered(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    air = _summary(monkeypatch, _HISTORY, air=True)
+    assert "in 2012 the system covered more flights" in air
+    assert "narrower reporting scope" not in air
+    even = [(year, 100.0) for year in range(2012, 2026)]
+    assert "narrower reporting scope" in _summary(monkeypatch, even, air=False)
+
+
+def test_a_shortened_history_is_not_called_full(monkeypatch: pytest.MonkeyPatch) -> None:
+    assert "Full history: 2012" in _summary(monkeypatch, _HISTORY, air=True)
+    shortened = _summary(monkeypatch, _HISTORY, air=False)
+    assert "Selected years: 2012" in shortened
+    assert "Full history" not in shortened
