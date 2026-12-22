@@ -44,7 +44,7 @@ export const AWAITING_REASSESSMENT: Record<string, string> = {}
 export const PUBLISHED_ON = '13 November 2026'
 
 // The date version 3 goes live, and the last day the companies are invited to reply by.
-export const VERSION_3_ON = '7 January 2027'
+export const VERSION_3_ON = '22 December 2026'
 export const VERSION_3_REPLY_BY = '14 January 2027'
 
 // A preview may show the placeholders; a build on the host must not.
