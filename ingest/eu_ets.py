@@ -373,6 +373,7 @@ def _build_evidence(
         else:
             trend_lines.append(f"{yr}: {em:,.0f} tCO2e")
     trend_summary = " | ".join(trend_lines)
+    history_label = "Full history" if display_history is history else "Selected years"
 
     supports_claim, confidence = _assess_emissions_vs_claim(
         claim_text=claim.raw_text,
@@ -436,7 +437,14 @@ def _build_evidence(
         if break_note:
             direction += break_note
         elif base_year != oldest_year:
-            direction += " (trend baseline 2013; earlier ETS phases had narrower reporting scope)"
+            # Industry reported less before 2013. For airlines it is the other way round:
+            # aviation joined in 2012 with more flights covered than from 2013.
+            direction += (
+                " (trend baseline 2013; in 2012 the system covered more flights, "
+                "so that year is not comparable)"
+                if aircraft
+                else " (trend baseline 2013; earlier ETS phases had narrower reporting scope)"
+            )
         direction += last_step + pandemic_note
 
     operator = _operator_name(display_id)
@@ -446,7 +454,7 @@ def _build_evidence(
         f"EU ETS verified emissions for {kind} {named}: "
         f"{most_recent_emissions:,.0f} tCO2e in {most_recent_year} "
         f"(trend: {direction}). "
-        f"Full history: {trend_summary}."
+        f"{history_label}: {trend_summary}."
     )
 
     return Evidence(
