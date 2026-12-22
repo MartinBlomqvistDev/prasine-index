@@ -123,6 +123,11 @@ class TestPractices:
             in record
         )
 
+    def test_a_source_left_out_is_not_reported_as_empty(self) -> None:
+        record = render_company_record([], tpi_read=False)
+        assert "No Climate Action 100+ assessment. The Transition Pathway Initiative" in record
+        assert "or TPI assessment" not in record
+
     def test_a_company_not_on_the_lists(self) -> None:
         record = render_company_record([])
         assert "nor the asset trackers record it as expanding supply" in record

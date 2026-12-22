@@ -48,6 +48,7 @@ TPI_ATTRIBUTION = (
     "Data sourced from TPI Global Climate Transition Centre at the London School of "
     "Economics and Political Science"
 )
+TPI_NOT_READ = "The Transition Pathway Initiative's assessments were not used for this assessment."
 TPI_MQ_ATTRIBUTION = f"{TPI_ATTRIBUTION}, provided by LSEG, TPI's Data Partner"
 # InfluenceMap's terms ask that "InfluenceMap.org" be credited as the source of LobbyMap
 # data; the SBTi's ask that the "Science Based Targets initiative" be credited.
@@ -480,7 +481,7 @@ def _targets(evidence: list[Evidence]) -> str:
     return text
 
 
-def _investors(evidence: list[Evidence]) -> str:
+def _investors(evidence: list[Evidence], tpi_read: bool = True) -> str:
     lines = []
     ca100 = _first(evidence, EvidenceSource.CA100)
     if ca100 is not None:
@@ -518,6 +519,9 @@ def _investors(evidence: list[Evidence]) -> str:
             f"({raw.get('mq_label')}{highest}{'; ' + mq_dates if mq_dates else ''}); "
             f"{performance}. {tpi_attribution(raw)}"
         )
+    if not tpi_read:
+        # A source left out of the run must not read as one that holds nothing.
+        return f"{' '.join(lines) or 'No Climate Action 100+ assessment.'} {TPI_NOT_READ}"
     return " ".join(lines) or "No Climate Action 100+ or TPI assessment."
 
 
@@ -593,7 +597,9 @@ def _track_record(evidence: list[Evidence], assessed_on: date | None = None) -> 
     )
 
 
-def render_company_record(evidence: Iterable[Evidence], assessed_on: date | None = None) -> str:
+def render_company_record(
+    evidence: Iterable[Evidence], assessed_on: date | None = None, tpi_read: bool = True
+) -> str:
     """Render the Company Record section of a company assessment.
 
     Args:
@@ -601,6 +607,7 @@ def render_company_record(evidence: Iterable[Evidence], assessed_on: date | None
         assessed_on: The date of the assessment, for the five-year window on
             enforcement findings. Pass the stored date when rendering a stored
             assessment; defaults to today, the date of a run in progress.
+        tpi_read: False when the run left out the Transition Pathway Initiative.
 
     Returns:
         The section body in Markdown.
@@ -624,6 +631,6 @@ def render_company_record(evidence: Iterable[Evidence], assessed_on: date | None
         f"- **New fossil fuel supply:** {fossil_line}",
         f"- **Verified emissions:** {_emissions(records)}",
         f"- **Targets:** {_targets(records)}",
-        f"- **Investor assessments:** {_investors(records)}",
+        f"- **Investor assessments:** {_investors(records, tpi_read)}",
     ]
     return "\n".join(lines)

@@ -249,6 +249,7 @@ def _write_outputs(
     results: list[PipelineResult],
     pipeline: Pipeline,
     not_counted: frozenset[int] = frozenset(),
+    skip_sources: frozenset[str] = frozenset(),
 ) -> None:
     """Write each claim's report, the canonical company report and the data manifest.
 
@@ -261,6 +262,7 @@ def _write_outputs(
         not_counted: Numbers of claims that get a report of their own but stay out
             of the company's score and table, such as a claim that rests on a
             misprint in the source.
+        skip_sources: The sources the run left out, which the report names.
     """
     _REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     slug = _slug(company_name)
@@ -319,7 +321,9 @@ def _write_outputs(
         # The date of the claim shown in full, whose report carries the
         # "Assessed:" line; scripts/render_company_records.py reads it back.
         company_record=render_company_record(
-            (e for r in results for e in r.evidence), assessed_on=best.assessed_on
+            (e for r in results for e in r.evidence),
+            assessed_on=best.assessed_on,
+            tpi_read="fetch_tpi" not in skip_sources,
         ),
     )
     manifest = build_manifest()
@@ -407,7 +411,9 @@ async def _finish(
             return
         if not_counted and len(results) != len(order):
             raise SystemExit("--not-counted needs every claim of the run to have a report")
-        _write_outputs(company_name, display_name, company_id, results, pipeline, not_counted)
+        _write_outputs(
+            company_name, display_name, company_id, results, pipeline, not_counted, skip_sources
+        )
     finally:
         await pipeline.aclose()
         await teardown_db()
@@ -580,7 +586,14 @@ async def run(
             print("No claims extracted, the page may be JS-rendered or contain no green claims.")
             return
 
-        _write_outputs(company_name, display_name, company_id, results, pipeline)
+        _write_outputs(
+            company_name,
+            display_name,
+            company_id,
+            results,
+            pipeline,
+            skip_sources=skip_sources,
+        )
 
     finally:
         summary = usage_summary()
