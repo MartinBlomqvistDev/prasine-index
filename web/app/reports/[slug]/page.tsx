@@ -78,7 +78,7 @@ function ReportFooter() {
   return (
     <footer>
       <div className="footer-inner">
-        <span>© 2026 Prasine Index, Martin Blomqvist</span>
+        <span>© 2027 Prasine Index, Martin Blomqvist</span>
         <div style={{ display: 'flex', gap: 20 }}>
           <a href="https://github.com/MartinBlomqvistDev/prasine-index" target="_blank" rel="noopener">GitHub</a>
           <a href="mailto:cm.blomqvist@gmail.com">Contact</a>

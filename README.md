@@ -6,7 +6,7 @@
 
 *Prasine*: from Latin/Greek *prasinus* (green).
 
-**Live at [prasineindex.com](https://www.prasineindex.com)**, with the assessments, the [methodology](https://www.prasineindex.com/methodology) and the [corrections log](https://www.prasineindex.com/corrections). Version 3 of the method was published on [DATE], with ten companies assessed on 21 and 22 December 2026.
+**Live at [prasineindex.com](https://www.prasineindex.com)**, with the assessments, the [methodology](https://www.prasineindex.com/methodology) and the [corrections log](https://www.prasineindex.com/corrections). Version 3 of the method was published on 7 January 2027, with ten companies assessed on 21 and 22 December 2026.
 
 ---
 
@@ -285,7 +285,7 @@ Writes one report per claim to `docs/reports/<slug>-<n>.md`. The company assessm
 
 ## Published Assessments
 
-Assessed with version 3 of the method and published on [prasineindex.com](https://www.prasineindex.com) on [DATE]. The eight companies from version 2 were assessed again on 21 December 2026, on the same 49 claims. SAS and Volvo Cars were assessed for the first time, on 22 December 2026. Each assessment covers up to seven claims. A model scores each claim five times against the records and the median is its score. Rules in code cap the score: above 60 requires a record about the claim itself, and above 80 an official record that shows the claim to be false. Each report includes a company record set beside the claims.
+Assessed with version 3 of the method and published on [prasineindex.com](https://www.prasineindex.com) on 7 January 2027. The eight companies from version 2 were assessed again on 21 December 2026, on the same 49 claims. SAS and Volvo Cars were assessed for the first time, on 22 December 2026. Each assessment covers up to seven claims. A model scores each claim five times against the records and the median is its score. Rules in code cap the score: above 60 requires a record about the claim itself, and above 80 an official record that shows the claim to be false. Each report includes a company record set beside the claims.
 
 Each report was reviewed before publication, and errors of fact and wording found in the review were corrected in the report. Claims whose records were corrected were scored again on the corrected records. One of Enel's claims is not counted: it sets zero emissions “by 2024”, while elsewhere Enel's report gives 2040 for the same targets, so Prasine reads “2024” as a misprint for 2040. TPI was left out of version 3 while the terms for using its data are clarified.
 

@@ -88,7 +88,7 @@ export default function AboutPage() {
           <h2>How to cite</h2>
           <p>
             Cite an assessment with the company, the date of the assessment, its address and the
-            date you accessed it, for example: Prasine Index (2026). [Company]: company
+            date you accessed it, for example: Prasine Index (2027). [Company]: company
             assessment, assessed [date]. [Address of the report]. Accessed [date].
           </p>
           <p>
@@ -144,7 +144,7 @@ export default function AboutPage() {
 
       <footer>
         <div className="footer-inner">
-          <span>© 2026 Prasine Index, Martin Blomqvist</span>
+          <span>© 2027 Prasine Index, Martin Blomqvist</span>
           <div style={{ display: 'flex', gap: 20 }}>
             <a href="https://github.com/MartinBlomqvistDev/prasine-index" target="_blank" rel="noopener">GitHub</a>
             <a href="mailto:cm.blomqvist@gmail.com">Contact</a>
