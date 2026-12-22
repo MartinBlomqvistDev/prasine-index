@@ -1,7 +1,16 @@
 import { readFileSync } from 'fs'
 import { join } from 'path'
 import { verdictFromScore, type ParsedReport } from './parse-report'
-import { PUBLISHED_ON, VERSION_1_SCORES, WITHDRAWN_ON, WITHDRAWN_REASONS } from './site'
+import {
+  PUBLISHED_ON,
+  VERSION_1_SCORES,
+  VERSION_2_SCORES,
+  VERSION_3_CHANGES,
+  VERSION_3_ON,
+  VERSION_3_REPLY_BY,
+  WITHDRAWN_ON,
+  WITHDRAWN_REASONS,
+} from './site'
 
 // The results file of the repeat runs, and the date they were made.
 const REPEAT_RUNS_FILE = 'repeat-runs-2026-12-11.md'
@@ -51,19 +60,39 @@ function listOfNumbers(values: number[]): string {
 }
 
 // Said under the list, so that a reader knows how old the records are.
-export const RECORDS_NOTE = `The records are those collected for the assessment. None has been collected again since publication on ${PUBLISHED_ON}.`
+export const RECORDS_NOTE = 'The records are those collected for the assessment. None has been collected again since it was published.'
 
 /**
  * The dated changes to one published assessment, newest first, built from the same facts
  * as the corrections log. The build fails when the repeat runs give no result for the
  * company, so a company added later cannot show an incomplete log.
  */
-export function changesFor(slug: string, r: ParsedReport, reportSource: string): Change[] {
-  const changes: Change[] = []
+export function changesFor(slug: string, r: ParsedReport): Change[] {
+  const sent = `The assessment was sent to the company on the day of publication, with an invitation to reply by ${VERSION_3_REPLY_BY}.`
+  const version2 = VERSION_2_SCORES[slug]
+  if (version2 === undefined) {
+    return [
+      {
+        date: VERSION_3_ON,
+        text: `First assessment of the company, published with version 3 of the method. ${sent}`,
+        more: { before: 'The ', label: 'corrections log', href: '/corrections#new-companies', after: ' describes how it was checked.' },
+      },
+    ]
+  }
+
+  const change = VERSION_3_CHANGES[slug]
+  if (!change) throw new Error(`No version 3 change for ${r.company} in lib/site.ts`)
+  const changes: Change[] = [
+    {
+      date: VERSION_3_ON,
+      text: `Assessed again with version 3 of the method. Version 2 scores are given in brackets. ${change} ${sent}`,
+      more: { before: 'The ', label: 'corrections log', href: '/corrections#version-3', after: ' sets out what changed in version 3.' },
+    },
+  ]
 
   const runs = repeatRunScores()[r.company]
   if (!runs || runs.length !== 5) throw new Error(`No repeat runs for ${r.company} in docs/${REPEAT_RUNS_FILE}`)
-  const published = verdictFromScore(r.overallScore).label
+  const published = verdictFromScore(version2).label
   const bands = runs.map(s => verdictFromScore(s).label)
   const others = [...new Set(bands.filter(b => b !== published))]
   const outcome =
@@ -73,17 +102,14 @@ export function changesFor(slug: string, r: ParsedReport, reportSource: string):
   changes.push({
     date: REPEAT_RUNS_ON,
     text: `Each claim was scored five more times, on the same records and with the judge's current instructions. The five runs gave company scores of ${listOfNumbers(runs)}. ${outcome} No score changed.`,
-    more: { before: 'The ', label: 'methodology', href: '/methodology#repeat-runs', after: ' gives the results for every company.' },
+    more: { before: 'The ', label: 'corrections log', href: '/corrections#repeat-runs', after: ' gives the results for every company.' },
   })
 
   const credits = [
-    reportSource.includes('Data sourced from TPI Global Climate Transition Centre')
-      ? "Records from TPI end with the attribution TPI asks for."
-      : '',
-    reportSource.includes('InfluenceMap') ? 'LobbyMap is named with its publisher, InfluenceMap.' : '',
-    reportSource.includes('Science Based Targets initiative')
-      ? 'The Science Based Targets initiative is named in full.'
-      : '',
+    // IKEA's version 2 report held no record from TPI.
+    slug === 'ikea-group' ? '' : 'Records from TPI end with the attribution TPI asks for.',
+    'LobbyMap is named with its publisher, InfluenceMap.',
+    'The Science Based Targets initiative is named in full.',
     QUOTATION_FIXES[slug] ?? '',
   ].filter(Boolean)
   if (credits.length) {

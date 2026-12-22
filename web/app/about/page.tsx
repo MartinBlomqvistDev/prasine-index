@@ -61,8 +61,8 @@ export default function AboutPage() {
             <a href="https://github.com/MartinBlomqvistDev/prasine-index/releases/tag/v2.0.0" target="_blank" rel="noopener">release v2.0.0</a>.
           </p>
           <p>
-            Each report lists the changes made to it, with their dates. The reports on SSAB and
-            H&amp;M open with a summary in Swedish. Questions about an assessment are answered by
+            Each report lists the changes made to it, with their dates. The reports on H&amp;M,
+            SAS, SSAB and Volvo Cars open with a summary in Swedish. Questions about an assessment are answered by
             email, at <a href="mailto:cm.blomqvist@gmail.com">cm.blomqvist@gmail.com</a>.
           </p>
 

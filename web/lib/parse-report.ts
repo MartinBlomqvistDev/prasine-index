@@ -517,6 +517,8 @@ const SECTOR_MAP: Record<string, string> = {
   'h-m-group':            'Fashion',
   'orsted-a-s':           'Renewables',
   'ssab-ab':              'Steel',
+  'scandinavian-airlines': 'Aviation',
+  'volvo-cars':           'Automotive',
 }
 
 export function loadReportSummaries(slugs: string[]): ReportSummary[] {

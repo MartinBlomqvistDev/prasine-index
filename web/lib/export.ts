@@ -2,7 +2,7 @@ import { detailClaimIndex, findingFromString, loadPublishedReports, loadReportSu
 import { AWAITING_REASSESSMENT, PUBLISHED_SLUGS, SITE_URL } from './site'
 
 // The method version the published assessments were made with.
-export const METHOD_VERSION = 2
+export const METHOD_VERSION = 3
 
 export const DATA_LICENCE =
   "Scores and findings: Prasine Index, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Quoted claims are the companies' own words."

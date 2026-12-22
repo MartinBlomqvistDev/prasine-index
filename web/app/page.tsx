@@ -70,8 +70,9 @@ export default function HomePage() {
               <li>
                 Every claim is checked against 21 open data sources and against its own source
                 document. Two of those sources, CDP and the EU Innovation Fund, hold no data in
-                this version. A model reads the records
-                and scores the claim. Fixed rules in code then set how far a score can go: above
+                this version, and the Transition Pathway Initiative was left out of it. A model
+                reads the records and scores the claim five times, and the median is the score.
+                Fixed rules in code then set how far a score can go: above
                 60 requires a record about the claim itself, and above 80 an official record that
                 shows it to be false.
               </li>
@@ -143,10 +144,10 @@ export default function HomePage() {
             </tbody>
           </table>
           <p className="index-note">
-            Scores from a model can vary between runs. When every claim was scored five more
-            times on 11 December 2026, Enel, H&amp;M, &Oslash;rsted and Ryanair were each in two
-            bands; their published bands are the lower ones. The{' '}
-            <a href="/methodology#repeat-runs">methodology</a> gives the runs. Small differences
+            Scores from a model can vary between runs. Each claim was scored five times, and for
+            54 of the 61 claims at least four of the five runs fell in the same band. The{' '}
+            <a href="/methodology#repeat-runs">methodology</a> gives the details, and a{' '}
+            <a href="/methodology#regulators">comparison with regulators&apos; decisions</a>. Small differences
             between companies should not be read as a ranking.
           </p>
           <ScoreComparison reports={published} assessedOn={assessedText} />
