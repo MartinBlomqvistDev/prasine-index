@@ -326,7 +326,8 @@ def _write_outputs(
             tpi_read="fetch_tpi" not in skip_sources,
         ),
     )
-    manifest = build_manifest()
+    # A fetch node is named after its source, as in fetch_tpi.
+    manifest = build_manifest({name.removeprefix("fetch_") for name in skip_sources})
     manifest_path = _REPORTS_DIR / f"{slug}-manifest.json"
     manifest_path.write_text(manifest.to_json(), encoding="utf-8")
     canonical = (

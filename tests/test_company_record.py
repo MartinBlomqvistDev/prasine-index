@@ -491,3 +491,18 @@ class TestFiveYearWindowFromTheAssessment:
         assert "one finding against its environmental marketing from the last five years" in (
             record
         )
+
+
+class TestOneRecordPerInstallation:
+    """An installation counts once, however many claims carry its record."""
+
+    def test_two_wordings_of_one_installation_are_summed_once(self) -> None:
+        short = _installation("DE_16", {2023: 1_000_000, 2024: 1_000_000, 2025: 1_000_000})
+        longer = _installation(
+            "DE_16", {2019: 2_000_000, 2023: 1_000_000, 2024: 1_000_000, 2025: 1_000_000}
+        )
+        longer = longer.model_copy(update={"summary": "The same record, with 2019."})
+        line = _emissions([short, longer])
+        assert "1 installation mapped" in line
+        assert "1.00 Mt CO2e in 2025" in line
+        assert "2.00 Mt CO2e in 2019" in line

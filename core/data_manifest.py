@@ -12,6 +12,7 @@ import glob
 import hashlib
 import json
 import subprocess
+from collections.abc import Collection
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -86,6 +87,10 @@ _PUBLIC_NAMES = {
 }
 
 
+# How a report writes a source that has no hash.
+_STATUS = {"not_present": "*not present*", "not_used": "*not used*"}
+
+
 @dataclass
 class DataManifest:
     """Snapshot of local bulk data file hashes at a given point in time.
@@ -93,7 +98,8 @@ class DataManifest:
     Attributes:
         generated_at: UTC timestamp when the manifest was built.
         sources: Maps source key to SHA-256 hex digest (first 16 chars),
-                 or "not_present" if the expected file was not found.
+                 "not_present" if the expected file was not found, or
+                 "not_used" if the run left the source out.
         code_commit: The commit of the code that ran, with "+changes" when the
                  pipeline code differed from it, or "" if unknown.
     """
@@ -123,14 +129,20 @@ def _sha256_prefix(path: Path, prefix_len: int = 16) -> str:
     return h.hexdigest()[:prefix_len]
 
 
-def build_manifest() -> DataManifest:
+def build_manifest(not_used: Collection[str] = ()) -> DataManifest:
     """Scan local data files and compute a SHA-256-based manifest.
+
+    Args:
+        not_used: Keys of sources the run left out, whose files may still be on disk.
 
     Returns:
         A :py:class:`DataManifest` with hashes for all found files.
     """
     sources: dict[str, str] = {}
     for key, base_dir, pattern in _PATTERNS:
+        if key in not_used:
+            sources[key] = "not_used"
+            continue
         matches = sorted(base_dir.glob(pattern))
         if not matches:
             sources[key] = "not_present"
@@ -201,7 +213,7 @@ def manifest_to_markdown(manifest: DataManifest) -> str:
         "| ------ | ---------------- |",
     ]
     for key, sha in manifest.sources.items():
-        status = f"`{sha}`" if sha != "not_present" else "*not present*"
+        status = _STATUS.get(sha, f"`{sha}`")
         lines.append(f"| {_PUBLIC_NAMES.get(key, key)} | {status} |")
     return "\n".join(lines)
 
