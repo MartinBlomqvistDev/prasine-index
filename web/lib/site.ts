@@ -44,8 +44,8 @@ export const AWAITING_REASSESSMENT: Record<string, string> = {}
 export const PUBLISHED_ON = '13 November 2026'
 
 // The date version 3 goes live, and the last day the companies are invited to reply by.
-export const VERSION_3_ON = '[DATE]'
-export const VERSION_3_REPLY_BY = '[REPLY DATE]'
+export const VERSION_3_ON = '7 January 2027'
+export const VERSION_3_REPLY_BY = '14 January 2027'
 
 // A preview may show the placeholders; a build on the host must not.
 if (process.env.VERCEL && `${VERSION_3_ON}${VERSION_3_REPLY_BY}`.includes('[')) {
@@ -79,7 +79,7 @@ export const VERSION_3_CHANGES: Record<string, string> = {
   'orsted-a-s':
     'Company score 41 (25). Ørsted says its nature-based projects will generate carbon credits corresponding to its remaining Scope 1 and 2 emissions. A text search of all 218 pages of its annual report found no figure for the volume of credits. The claim scored 48 (36). The claim on its net-zero target scored 14 (24).',
   'ryanair-holdings-plc':
-    'Company score 61 (55). The claim on a pathway to net zero scored 63 (58), which moves it to “Conflicts with records”. For a company-wide climate pledge, lobbying that LobbyMap rates D or lower counts as evidence against the claim, and Ryanair is rated D. Version 2 also read TPI\'s assessment, which counted in the company\'s favour. With that record included, five runs on 11 December gave 56, 62, 63, 63 and 63. Two pages the claims came from have changed since they were first read. One is no longer online, and the other no longer has the words “and bring us closer to our goal of net-zero carbon emissions by 2050”.',
+    'Company score 61 (55). The claim on a pathway to net zero scored 63 (58), which moves it to “Conflicts with records”. For a company-wide climate pledge, lobbying that LobbyMap rates D or lower counts as evidence against the claim, and Ryanair is rated D. Version 2 also read TPI\'s assessment, which counted in the company\'s favour. With that record included, five runs on 11 December 2026 gave 56, 62, 63, 63 and 63. Two pages the claims came from have changed since they were first read. One is no longer online, and the other no longer has the words “and bring us closer to our goal of net-zero carbon emissions by 2050”.',
   'ssab-ab':
     'Company score 45 (46). The claim about the forest machine maker Ponsse\'s aim of zero carbon emissions scored 43 (35). The page gives no target year, baseline or plan.',
 }

@@ -303,7 +303,7 @@ export default function MethodologyPage() {
       <footer>
         <div className="footer-inner">
           <div>
-            <span>Prasine Index, Martin Blomqvist, 2026</span>
+            <span>Prasine Index, Martin Blomqvist, 2027</span>
           </div>
           <div style={{ display: 'flex', gap: 24 }}>
             <a href="https://github.com/MartinBlomqvistDev/prasine-index" target="_blank" rel="noopener">GitHub</a>
