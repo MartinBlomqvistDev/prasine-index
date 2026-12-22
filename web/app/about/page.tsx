@@ -1,4 +1,4 @@
-import { PUBLISHED_ON, openGraphFor } from '../../lib/site'
+import { PUBLISHED_ON, VERSION_3_ON, openGraphFor } from '../../lib/site'
 
 export const metadata = {
   title: 'About | Prasine Index',
@@ -57,7 +57,9 @@ export default function AboutPage() {
             one row per claim, with its score and finding and those of the company. A claim is
             given as the report&apos;s table of claims shows it, shortened where the table shortens
             it. The claim a report sets out in detail is given in full.
-            The assessments as published on {PUBLISHED_ON} are kept in the repository as{' '}
+            The assessments published on {VERSION_3_ON} are kept in the repository as{' '}
+            <a href="https://github.com/MartinBlomqvistDev/prasine-index/releases/tag/v3.0.0" target="_blank" rel="noopener">release v3.0.0</a>.
+            Those of {PUBLISHED_ON} are{' '}
             <a href="https://github.com/MartinBlomqvistDev/prasine-index/releases/tag/v2.0.0" target="_blank" rel="noopener">release v2.0.0</a>.
           </p>
           <p>
