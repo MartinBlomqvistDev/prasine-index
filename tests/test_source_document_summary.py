@@ -1,10 +1,10 @@
-"""Tests for the end of a source document summary, which goes to the judge as it stands."""
+"""Tests for what a source document read hands on: its summary's end and its years."""
 
 from __future__ import annotations
 
 import pytest
 
-from ingest.source_document import _clean_summary
+from ingest.source_document import _clean_summary, _stated_year
 
 
 @pytest.mark.parametrize(
@@ -20,3 +20,10 @@ from ingest.source_document import _clean_summary
 )
 def test_clean_summary(text: str, expected: str) -> None:
     assert _clean_summary(text) == expected
+
+
+@pytest.mark.parametrize(
+    ("value", "expected"), [(2024, 2024), (0, None), (None, None), ("2024", None), (1899, None)]
+)
+def test_stated_year(value: object, expected: int | None) -> None:
+    assert _stated_year(value) == expected

@@ -389,6 +389,11 @@ the same as carbon removals. Record what the document says about each, as stated
 """
 
 
+def _stated_year(value: object) -> int | None:
+    """Return a year the document states, or None for a filler such as 0."""
+    return value if isinstance(value, int) and 1990 <= value <= 2100 else None
+
+
 def _clean_summary(text: str) -> str:
     """Remove what the tool call's own notation can leave at the end of a summary."""
     summary = text.strip().replace('\\"', '"')
@@ -665,8 +670,8 @@ async def fetch_source_document_data(
         "scope1_mt": extraction.get("scope1_mt"),
         "scope2_mt": extraction.get("scope2_mt"),
         "scope3_mt": extraction.get("scope3_mt"),
-        "emissions_year": extraction.get("emissions_year"),
-        "baseline_year": extraction.get("baseline_year"),
+        "emissions_year": _stated_year(extraction.get("emissions_year")),
+        "baseline_year": _stated_year(extraction.get("baseline_year")),
         "interim_targets": extraction.get("interim_targets", []),
         "relies_on_offset_credits": extraction.get("relies_on_offset_credits"),
         "removals_described": extraction.get("removals_described"),
@@ -701,9 +706,7 @@ async def fetch_source_document_data(
             source_url=claim.source_url,
             raw_data=raw_data,
             summary=summary,
-            data_year=extraction.get("emissions_year")
-            if isinstance(extraction.get("emissions_year"), int)
-            else None,
+            data_year=_stated_year(extraction.get("emissions_year")),
             supports_claim=supports_claim,
             confidence=confidence,
         )
