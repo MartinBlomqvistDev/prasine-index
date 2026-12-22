@@ -26,7 +26,7 @@ import os
 from pathlib import Path
 
 from core.logger import get_logger
-from ingest.name_matching import contains_name, fold_name
+from ingest.name_matching import contains_name, fold_name, registered_names
 from models.claim import Claim
 from models.evidence import Evidence, EvidenceSource, EvidenceType
 
@@ -203,8 +203,9 @@ def _lookup(company_name: str) -> _TRRecord | None:
     cache = _get_cache()
     norm = _normalise_name(company_name)
 
-    if norm in cache:
-        return cache[norm]
+    for registered in registered_names(norm):
+        if registered in cache:
+            return cache[registered]
 
     # Whole-word fallback
     if len(norm) >= 4 or "&" in norm:

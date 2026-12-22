@@ -12,7 +12,14 @@ from __future__ import annotations
 import re
 import unicodedata
 
-__all__ = ["contains_name", "fold_name", "names_overlap"]
+__all__ = ["contains_name", "fold_name", "names_overlap", "registered_names"]
+
+# Names a register files a company under that its own name does not contain, by the
+# company's name in lower case. Volvo Cars is not AB Volvo, the maker of trucks, so its
+# group companies are named here rather than matched on the word they share.
+_REGISTERED_NAMES: dict[str, tuple[str, ...]] = {
+    "volvo cars": ("volvo car corporation", "volvo personvagnar", "volvo car belgium"),
+}
 
 _TRANSLITERATE = str.maketrans({"ø": "o", "æ": "ae", "œ": "oe", "ß": "ss", "ł": "l", "đ": "d"})
 
@@ -35,6 +42,18 @@ def fold_name(name: str) -> str:
     text = "".join(ch for ch in text if not unicodedata.combining(ch))
     text = re.sub(r"\s*&\s*", "&", text.replace(".", ""))
     return " ".join(text.split())
+
+
+def registered_names(name: str) -> tuple[str, ...]:
+    """Return a company's normalised name followed by the other names registers use for it.
+
+    Args:
+        name: A company name, normalised as the calling module normalises names.
+
+    Returns:
+        The name itself first, then any further names it is registered under.
+    """
+    return (name, *_REGISTERED_NAMES.get(name, ()))
 
 
 def contains_name(haystack: str, needle: str) -> bool:

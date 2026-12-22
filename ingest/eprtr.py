@@ -23,7 +23,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from core.logger import get_logger
-from ingest.name_matching import contains_name
+from ingest.name_matching import contains_name, registered_names
 from models.claim import Claim
 from models.evidence import Evidence, EvidenceSource, EvidenceType
 
@@ -324,13 +324,14 @@ def _lookup(name: str) -> dict[int, list[_EprtrRecord]]:
 
     merged: dict[int, list[_EprtrRecord]] = defaultdict(list)
 
-    if norm in by_parent:
-        for year, records in by_parent[norm].items():
+    exact = registered_names(norm)
+    for registered in exact:
+        for year, records in by_parent.get(registered, {}).items():
             merged[year].extend(records)
 
     # Partial match: collect ALL keys where the company name appears as whole words
     for key, records_by_year in by_parent.items():
-        if key == norm:
+        if key in exact:
             continue  # already handled above
         # A short name such as "bp" matches only where a key starts with it, so that
         # "BP Europa SE" is found and "Aker BP" is not.
