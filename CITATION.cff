@@ -10,7 +10,7 @@ repository-code: "https://github.com/MartinBlomqvistDev/prasine-index"
 url: "https://www.prasineindex.com"
 license: MIT
 version: "3.0.0"
-doi: 10.5281/zenodo.25341095
+doi: 10.5281/zenodo.25533440
 date-released: 2026-12-22
 keywords:
   - climate claims
