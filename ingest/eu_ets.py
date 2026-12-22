@@ -53,6 +53,9 @@ _EUTL_LEGACY_CSV: Path = Path(
 # Number of most recent years to include in the trend summary.
 _YEARS_TO_RETRIEVE: int = 5
 
+# Years in which flying nearly stopped.
+_PANDEMIC_YEARS = frozenset({2020, 2021})
+
 # Module-level cache keyed by (registry_code, numeric_id): installation
 # numbers are only unique WITHIN a national registry (1,271 numeric IDs occur
 # in more than one country in the 2026 daily snapshot), so an unscoped key
@@ -356,7 +359,9 @@ def _build_evidence(
 
     # Full history for Judge: critical for long-period claims ("since 2006").
     # Show all years if ≤12, otherwise show oldest + most recent N years.
-    if len(history) <= 12:
+    # An airline's history is always shown whole, so that 2019 can be read beside today.
+    aircraft = _is_aircraft(display_id)
+    if len(history) <= 12 or aircraft:
         display_history = history
     else:
         display_history = [*history[:2], (-1, -1), *history[-(_YEARS_TO_RETRIEVE):]]
@@ -380,6 +385,14 @@ def _build_evidence(
     # "increase" that is a reporting-scope artefact, not real emissions growth.
     # The full history (including pre-2013 years) is still shown alongside.
     trend_base = [(y, e) for y, e in history if y >= 2013] or history
+    # Flights stopped in the pandemic, so a trend that starts from those years shows the
+    # recovery as growth. They stay in the history but not in an airline's trend.
+    pandemic_note = ""
+    if aircraft and any(y in _PANDEMIC_YEARS for y, _e in trend_base):
+        without = [(y, e) for y, e in trend_base if y not in _PANDEMIC_YEARS]
+        if without:
+            trend_base = without
+            pandemic_note = "; the pandemic years 2020 and 2021 are left out of the trend"
     # A change of more than half from one year to the next can come from a change
     # in what the installation reports, such as two permits merged into one, as
     # well as from a real change in emissions. The trend then starts after it. A
@@ -424,11 +437,11 @@ def _build_evidence(
             direction += break_note
         elif base_year != oldest_year:
             direction += " (trend baseline 2013; earlier ETS phases had narrower reporting scope)"
-        direction += last_step
+        direction += last_step + pandemic_note
 
     operator = _operator_name(display_id)
     named = f"{display_id} ({operator})" if operator else display_id
-    kind = "aircraft operator" if _is_aircraft(display_id) else "installation"
+    kind = "aircraft operator" if aircraft else "installation"
     summary = (
         f"EU ETS verified emissions for {kind} {named}: "
         f"{most_recent_emissions:,.0f} tCO2e in {most_recent_year} "
