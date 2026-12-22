@@ -405,6 +405,19 @@ def _emissions(evidence: list[Evidence]) -> str:
             histories.append((str(record.raw_data.get("installation_id") or ""), history))
     if not histories:
         return f"EU ETS: {_installations(len(records), noun)}, no verified emissions read."
+    # An installation that no longer reports would end the comparison in its last year,
+    # so it is left out of the sums and named.
+    latest = max(max(h) for _, h in histories)
+    ended = [(installation, max(h)) for installation, h in histories if max(h) < latest]
+    histories = [(installation, h) for installation, h in histories if max(h) == latest]
+    left_out = ""
+    if ended:
+        first, last = min(year for _, year in ended), max(year for _, year in ended)
+        when = f"for {first}" if first == last else f"between {first} and {last}"
+        left_out = (
+            f" Left out of the sums: {_named([installation for installation, _year in ended])}, "
+            f"which last reported {when}."
+        )
     # Only years in which every mapped installation reported, so that an
     # installation joining the scheme does not read as a change in emissions.
     every = sorted(set.intersection(*(set(h) for _, h in histories)))
@@ -412,7 +425,7 @@ def _emissions(evidence: list[Evidence]) -> str:
     if not common:
         return (
             f"EU ETS: {_installations(len(histories), noun)}, with no year in which all of them "
-            "report verified emissions."
+            f"report verified emissions.{left_out}"
         )
 
     def total(year: int) -> str:
@@ -422,7 +435,7 @@ def _emissions(evidence: list[Evidence]) -> str:
     line = (
         f"EU ETS verified emissions for {count} {noun}{'' if count == 1 else 's'} mapped to the "
         f"company by name, which may not be all of its {noun}s: "
-        f"{'; '.join(total(year) for year in reversed(common))}."
+        f"{'; '.join(total(year) for year in reversed(common))}.{left_out}"
     )
     # A longer view, so that three years are not read alone. The pandemic years are no
     # base: flights and output fell for a year, which says nothing about the trend.

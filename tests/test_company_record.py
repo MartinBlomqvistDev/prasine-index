@@ -336,6 +336,30 @@ class TestEmissions:
             "which may not be all of its aircraft operators: 10 t CO2e in 2025;"
         )
 
+    def test_an_installation_that_stopped_reporting_does_not_end_the_sum(self) -> None:
+        line = _emissions(
+            [
+                _installation("SE_1", {2021: 9.0, 2022: 8.0, 2023: 7.0, 2024: 6.0, 2025: 5.0}),
+                _installation("IE_2", {2021: 1.0, 2022: 1.0}),
+            ]
+        )
+        assert "1 installation mapped" in line
+        assert "5 t CO2e in 2025; 6 t CO2e in 2024; 7 t CO2e in 2023." in line
+        assert "Left out of the sums: IE_2, which last reported for 2022." in line
+
+    def test_names_the_years_when_several_stopped_reporting(self) -> None:
+        line = _emissions(
+            [
+                _installation("SE_1", {2023: 7.0, 2024: 6.0, 2025: 5.0}),
+                _installation("SE_2", {2018: 1.0}),
+                _installation("SE_3", {2022: 1.0}),
+            ]
+        )
+        assert (
+            "Left out of the sums: SE_2 and SE_3, which last reported between 2018 and 2022."
+            in line
+        )
+
 
 class TestComparisonSum:
     """A comparison sum taken before a step in a series says it is not like for like."""
