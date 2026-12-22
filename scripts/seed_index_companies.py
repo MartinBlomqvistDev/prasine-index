@@ -79,6 +79,20 @@ INDEX_COMPANIES: tuple[_IndexCompany, ...] = (
     _IndexCompany(
         "Ørsted A/S", "DK", "Utilities", (r"\børsted\b", r"\borsted\b", r"\bdong energy\b")
     ),
+    # Listed by installation: "sas" is also a French company form, and AB Volvo, the
+    # maker of trucks, is another company.
+    _IndexCompany(
+        "Scandinavian Airlines",
+        "SE",
+        "Airlines",
+        verified_installations=("SE_200082", "IE_216742"),
+    ),
+    _IndexCompany(
+        "Volvo Cars",
+        "SE",
+        "Automotive",
+        verified_installations=("BE_190", "SE_502", "SE_201625"),
+    ),
 )
 
 
