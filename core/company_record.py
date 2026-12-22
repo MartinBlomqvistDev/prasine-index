@@ -366,9 +366,27 @@ def _not_like_for_like(before: list[_Break], common: list[int]) -> str:
     )
 
 
+def _one_per_installation(records: list[Evidence]) -> list[Evidence]:
+    """Keep one record of each installation, the one with the longest series.
+
+    The claims of a run can word the same installation's record differently, which
+    :py:func:`_unique` does not see as a repeat, and its emissions would be summed twice.
+    """
+
+    def years(record: Evidence) -> int:
+        return len(record.raw_data.get("verified_emissions") or [])
+
+    kept: dict[str, Evidence] = {}
+    for number, record in enumerate(records):
+        key = str(record.raw_data.get("installation_id") or f"unnamed {number}")
+        if key not in kept or years(record) > years(kept[key]):
+            kept[key] = record
+    return list(kept.values())
+
+
 def _emissions(evidence: list[Evidence]) -> str:
     """Return the verified emissions line, with a longer view and any breaks in a series."""
-    records = [e for e in evidence if e.source == EvidenceSource.EU_ETS]
+    records = _one_per_installation([e for e in evidence if e.source == EvidenceSource.EU_ETS])
     if not records:
         return "No EU ETS installations mapped for this assessment."
     noun = (

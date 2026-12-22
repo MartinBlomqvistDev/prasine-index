@@ -96,3 +96,9 @@ class TestManifestMatchesIngestPaths:
         monkeypatch.setattr(data_manifest, "_commit", lambda: "")
         sources = build_manifest().sources
         assert sources["gcpt"] == hashlib.sha256(b"read").hexdigest()[:16]
+
+
+def test_a_source_left_out_of_the_run_is_not_listed_as_read() -> None:
+    manifest = build_manifest({"tpi"})
+    assert manifest.sources["tpi"] == "not_used"
+    assert "| Transition Pathway Initiative | *not used* |" in manifest_to_markdown(manifest)
