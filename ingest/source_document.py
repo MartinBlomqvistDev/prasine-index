@@ -389,6 +389,18 @@ the same as carbon removals. Record what the document says about each, as stated
 """
 
 
+def _clean_summary(text: str) -> str:
+    """Remove what the tool call's own notation can leave at the end of a summary."""
+    summary = text.strip().replace('\\"', '"')
+    # A list's closing bracket after the last sentence, where the summary opened none.
+    if summary.endswith('"]') and summary.count("]") > summary.count("["):
+        summary = summary[:-1].rstrip()
+    # A summary that ends on a quotation mark it never opened is cut, not quoting.
+    if summary.count('"') % 2 and summary.endswith('"'):
+        summary = summary[:-1].rstrip()
+    return summary
+
+
 async def fetch_source_document_data(
     claim: Claim,
     client: anthropic.AsyncAnthropic,
@@ -635,10 +647,7 @@ async def fetch_source_document_data(
     extraction: dict[str, Any] = tool_block.input
     supports_claim: bool | None = extraction.get("supports_claim")
     confidence: float = float(extraction.get("confidence", 0.70))
-    summary: str = str(extraction["summary"]).strip().replace('\\"', '"')
-    # A summary that ends on a quotation mark it never opened is cut, not quoting.
-    if summary.count('"') % 2 and summary.endswith('"'):
-        summary = summary[:-1].rstrip()
+    summary = _clean_summary(str(extraction["summary"]))
     missing_plan_elements: list[str] = extraction.get("missing_plan_elements", [])
     unread = [url for url in linked_urls if url not in linked_read and url not in _no_document]
     if more_url and not more_read:
