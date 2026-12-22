@@ -377,6 +377,21 @@ RULINGS: tuple[Ruling, ...] = (
         archive_url="https://web.archive.org/web/20251108164000/https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_25_2608/IP_25_2608_EN.pdf",
     ),
     Ruling(
+        companies=("SAS", "SAS AB", "Scandinavian Airlines", "Scandinavian Airlines System"),
+        party_as_named="SAS",
+        authority="European Commission and CPC network",
+        country="EU",
+        decision_date="2025-11-06",
+        case_reference="IP/25/2608",
+        ruling_type="COMMITMENTS",
+        claim_type="EMISSIONS_REDUCTION",
+        description="SAS is one of 21 airlines that committed to change environmental claims the CPC network of national consumer authorities considered misleading. The Commission's table marks SAS Committed to resolve on four identified practices, including claims about future environmental targets such as net zero, Partly resolved on “green” terminology and implicit environmental claims, and N/A on offsetting through climate projects and on comparisons.",
+        outcome="commitments; the Commission's table marks SAS as having agreed to change four practices, among them claims about future environmental targets such as net zero, as having addressed only part of what the authorities asked on unclear “green” wording, and N/A on two, among them offsetting through climate projects; no finding of a breach and no fine",
+        quote="Air Baltic, Air Dolomiti, Air France, Austrian Airlines, Brussels Airlines, Eurowings, Easyjet, Finnair, KLM, Lufthansa, Luxair, Norwegian, Ryanair, SAS, SWISS, TAP, Transavia France, Transavia CV, Volotea, Vueling, and Wizz Air all agreed to introduce changes in their practices.",
+        source_url="https://ec.europa.eu/commission/presscorner/detail/en/ip_25_2608",
+        archive_url="https://web.archive.org/web/20251108164000/https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_25_2608/IP_25_2608_EN.pdf",
+    ),
+    Ruling(
         companies=(
             "Shell",
             "Shell plc",
